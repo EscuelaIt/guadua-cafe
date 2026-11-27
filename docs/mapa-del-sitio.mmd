@@ -1,0 +1,55 @@
+flowchart TD
+    %% Nodo Raíz
+    N1["<b>1. Inicio (Portada del Club Guadua)</b><br/><i>Laura, Diego, Nuria</i>"]
+
+    %% Nivel 1
+    N2["<b>2. Elige tu café (Suscripción)</b><br/><i>Laura, Diego</i>"]
+    N3["<b>3. Tienda de café (Compra puntual)</b><br/>[DESPUÉS DEL VERANO] <i>Laura, Diego</i>"]
+    N4["<b>4. Café para oficinas (Plan Pro)</b><br/>Con formulario de presupuesto<br/><i>Nuria</i>"]
+    N5["<b>5. Finalizar compra (Checkout)</b><br/><i>Laura, Diego</i>"]
+    N6["<b>6. Mi cuenta / Área de socio (WooCommerce)</b><br/>Saltar, pausar, cambiar plan y molienda<br/><i>Laura, Diego, Nuria</i>"]
+    N7["<b>7. El Tostadero y proceso</b><br/>[OPCIONAL] <i>Laura, Diego</i>"]
+    N8["<b>8. Preguntas frecuentes (FAQ)</b><br/><i>Laura, Diego, Nuria</i>"]
+    N9["<b>9. Páginas legales y condiciones</b><br/>Suscripción, Pro, envíos y devoluciones<br/><i>Laura, Diego, Nuria</i>"]
+    N10["<b>10. Blog</b><br/>[DESPUÉS DEL VERANO]"]
+
+    %% Nivel 2
+    N2_1["<b>2.1 Descubre</b><br/>250 g · blends de la casa · 14 €/mes<br/><i>Laura</i>"]
+    N2_2["<b>2.2 Habitual</b><br/>500 g · orígenes que rotan · 24 €/mes<br/><i>Laura</i>"]
+    N2_3["<b>2.3 Reserva</b><br/>500 g · micro-lotes y ediciones limitadas · 34 €/mes<br/><i>Diego</i>"]
+    N2_4["<b>2.4 Ficha de café</b><br/>Café del mes de cada plan<br/><i>Laura, Diego</i>"]
+    N4_1["<b>4.1 Pro con máquina</b><br/>Desde 89 €/mes · 12 meses · solo en la provincia"]
+    N4_2["<b>4.2 Pro solo café</b><br/>Por presupuesto · sin permanencia"]
+
+    %% Conexiones Nivel 0 -> Nivel 1
+    N1 --> N2
+    N1 -.-> N3
+    N1 --> N4
+    N1 --> N5
+    N1 --> N6
+    N1 -.-> N7
+    N1 --> N8
+    N1 --> N9
+    N1 -.-> N10
+
+    %% Conexiones Nivel 1 -> Nivel 2
+    N2 --> N2_1
+    N2 --> N2_2
+    N2 --> N2_3
+    N2_1 --> N2_4
+    N2_2 --> N2_4
+    N2_3 --> N2_4
+    N3 -.-> N2_4
+    N4 --> N4_1
+    N4 --> N4_2
+
+    %% Estilos
+    classDef esencial fill:#F9F7F2,stroke:#5C4033,stroke-width:2px,color:#2C1E16
+    classDef subnivel fill:#EFECE6,stroke:#8B5A2B,stroke-width:1.5px,color:#2C1E16
+    classDef opcional fill:#FFFFFF,stroke:#A09388,stroke-width:1.5px,stroke-dasharray: 5 5,color:#6E6259
+    classDef fase2 fill:#F2F2F2,stroke:#8C8C8C,stroke-width:1.5px,stroke-dasharray: 2 4,color:#6E6259
+
+    class N1,N2,N4,N5,N6,N8,N9 esencial
+    class N2_1,N2_2,N2_3,N2_4,N4_1,N4_2 subnivel
+    class N7 opcional
+    class N3,N10 fase2
