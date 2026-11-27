@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe portada · Guadua Café</title>
+<style>
+  :root {
+    --negro: #222;
+    --gris-oscuro: #555;
+    --gris: #999;
+    --gris-claro: #ccc;
+    --gris-fondo: #eee;
+    --blanco: #fff;
+    --texto: 16px;
+    --titular: 24px;
+    --ancho: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: var(--texto);
+    line-height: 1.5;
+    color: var(--negro);
+    background: var(--blanco);
+  }
+  h1, h2, h3 { font-size: var(--titular); line-height: 1.25; font-weight: 700; }
+  h3 { font-size: var(--texto); }
+  a { color: inherit; }
+  ul { list-style: none; }
+
+  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 16px; }
+
+  /* Bloques numerados */
+  .bloque {
+    position: relative;
+    border-bottom: 1px dashed var(--gris);
+    padding: 48px 0;
+  }
+  .bloque:nth-of-type(even) { background: var(--gris-fondo); }
+  .numero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--negro);
+    color: var(--blanco);
+    font-weight: 700;
+  }
+  .bloque > .contenedor > h2 { margin-bottom: 24px; }
+
+  /* Imagen de relleno: rectángulo gris con una X y etiqueta */
+  .img {
+    position: relative;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 1px), var(--gris) calc(50% - 1px), var(--gris) calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(to bottom right, transparent calc(50% - 1px), var(--gris) calc(50% - 1px), var(--gris) calc(50% + 1px), transparent calc(50% + 1px)),
+      var(--gris-claro);
+    border: 1px solid var(--gris);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    padding: 16px;
+  }
+  .img span {
+    background: var(--blanco);
+    border: 1px solid var(--gris);
+    padding: 4px 8px;
+    text-align: center;
+  }
+  .img-alta { min-height: 280px; }
+
+  /* Botones y enlaces */
+  .boton {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--negro);
+    color: var(--blanco);
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+  }
+  .boton-sec {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid var(--negro);
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+  }
+  .enlace { text-decoration: underline; }
+  .nota { color: var(--gris-oscuro); }
+
+  /* Rejillas */
+  .rejilla { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .tarjeta {
+    border: 1px solid var(--gris);
+    background: var(--blanco);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tarjeta .boton, .tarjeta .boton-sec { margin-top: auto; }
+
+  /* Cabecera */
+  .cabecera { border-bottom: 1px solid var(--gris); padding: 12px 0; }
+  .cabecera .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .logo {
+    border: 1px solid var(--gris);
+    background: var(--gris-claro);
+    padding: 4px 12px;
+  }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .nav .solo-escritorio { display: none; }
+  .nav .oficinas { border: 2px solid var(--negro); padding: 4px 8px; text-decoration: none; font-weight: 700; }
+  .menu { border: 1px solid var(--gris); padding: 4px 8px; }
+
+  /* Bloque 1 */
+  .hero { display: grid; gap: 24px; }
+  .hero-texto { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .sello { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sello span { border: 1px solid var(--gris); padding: 2px 8px; background: var(--blanco); }
+
+  /* Bloque 2 */
+  .pasos { counter-reset: paso; }
+  .paso { display: flex; gap: 12px; align-items: flex-start; }
+  .paso-num {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--negro);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .centrado { margin-top: 24px; }
+
+  /* Bloque 3 */
+  .destacada { border: 2px solid var(--negro); }
+  .etiqueta { align-self: flex-start; background: var(--negro); color: var(--blanco); padding: 2px 8px; }
+
+  /* Bloque 5 */
+  .lista-control li { border-left: 4px solid var(--negro); padding: 8px 12px; background: var(--blanco); }
+
+  /* Bloque 6 */
+  .condiciones li { padding: 4px 0; border-bottom: 1px solid var(--gris-claro); }
+
+  /* Bloque 8 */
+  .faq li { border: 1px solid var(--gris); background: var(--blanco); padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; }
+  .acciones-final { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }
+
+  /* Pie */
+  .pie { padding: 32px 0; background: var(--gris-claro); }
+  .pie .rejilla { gap: 8px; }
+
+  /* Escritorio */
+  @media (min-width: 768px) {
+    .nav .solo-escritorio { display: inline; }
+    .menu { display: none; }
+    .hero { grid-template-columns: 1fr 1fr; align-items: center; }
+    .img-alta { min-height: 400px; }
+    .rejilla-2 { grid-template-columns: repeat(2, 1fr); }
+    .rejilla-3 { grid-template-columns: repeat(3, 1fr); }
+    .rejilla-4 { grid-template-columns: repeat(4, 1fr); }
+    .pasos .paso { flex-direction: column; }
+    .bloque { padding: 64px 0; }
+    .pie .rejilla { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <span class="logo">[Logo Guadua Café]</span>
+    <nav class="nav" aria-label="Principal">
+      <a class="solo-escritorio" href="planes.html">[Planes]</a>
+      <a class="solo-escritorio" href="#b2">[Cómo funciona]</a>
+      <a class="solo-escritorio" href="#b8">[Tienda]</a>
+      <a class="oficinas" href="#b6">[Café para oficinas]</a>
+      <a class="solo-escritorio" href="#">[Mi cuenta]</a>
+      <span class="menu">[☰ Menú]</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. Primera pantalla -->
+  <section class="bloque" id="b1">
+    <span class="numero">1</span>
+    <div class="contenedor hero">
+      <div class="hero-texto">
+        <h1>[Titular: qué es el club en una frase]</h1>
+        <p>[Subtítulo: café recién tostado cada mes en casa, tú eliges plan y molienda]</p>
+        <div class="sello">
+          <span>[Desde 14 €/mes]</span>
+          <span>[Envío incluido]</span>
+          <span>[Sin permanencia]</span>
+        </div>
+        <a class="boton" href="planes.html">[Botón: Elige tu café]</a>
+      </div>
+      <div class="img img-alta"><span>[Foto de producto: bolsa y caja de envío con una taza preparada]</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Cómo funciona -->
+  <section class="bloque" id="b2">
+    <span class="numero">2</span>
+    <div class="contenedor">
+      <h2>[Titular: cómo funciona el club]</h2>
+      <ol class="rejilla rejilla-4 pasos">
+        <li class="paso"><span class="paso-num">1</span><div><h3>[Eliges plan y molienda]</h3><p>[Descripción breve del paso]</p></div></li>
+        <li class="paso"><span class="paso-num">2</span><div><h3>[Tostamos el lunes]</h3><p>[Descripción breve del paso]</p></div></li>
+        <li class="paso"><span class="paso-num">3</span><div><h3>[Lo recibes esa semana]</h3><p>[Envío el martes, solo península]</p></div></li>
+        <li class="paso"><span class="paso-num">4</span><div><h3>[Lo cambias o pausas cuando quieras]</h3><p>[Hasta el sábado antes del tueste]</p></div></li>
+      </ol>
+      <div class="centrado"><a class="boton" href="planes.html">[Botón: Elige tu café]</a></div>
+    </div>
+  </section>
+
+  <!-- 3. Los tres planes -->
+  <section class="bloque" id="b3">
+    <span class="numero">3</span>
+    <div class="contenedor">
+      <h2>[Titular: elige tu plan]</h2>
+      <div class="rejilla rejilla-3">
+        <article class="tarjeta destacada">
+          <span class="etiqueta">[Etiqueta: para probar]</span>
+          <h3>[Descubre]</h3>
+          <p>[250 g · blends de la casa]</p>
+          <p><strong>[14 €/mes · envío incluido]</strong></p>
+          <p>[Para quién es, en una línea]</p>
+          <a class="boton" href="planes.html?plan=descubre">[Botón: Elegir Descubre]</a>
+        </article>
+        <article class="tarjeta">
+          <h3>[Habitual]</h3>
+          <p>[500 g · orígenes que van rotando]</p>
+          <p><strong>[24 €/mes · envío incluido]</strong></p>
+          <p>[Para quién es, en una línea]</p>
+          <a class="boton-sec" href="planes.html?plan=habitual">[Botón: Elegir Habitual]</a>
+        </article>
+        <article class="tarjeta">
+          <h3>[Reserva]</h3>
+          <p>[500 g · micro-lotes y ediciones limitadas]</p>
+          <p><strong>[34 €/mes · envío incluido]</strong></p>
+          <p>[Para quién es, en una línea]</p>
+          <a class="boton-sec" href="planes.html?plan=reserva">[Botón: Elegir Reserva]</a>
+        </article>
+      </div>
+      <p class="nota centrado">[Nota: sin permanencia, baja desde la web]</p>
+    </div>
+  </section>
+
+  <!-- 4. El café de este mes -->
+  <section class="bloque" id="b4">
+    <span class="numero">4</span>
+    <div class="contenedor">
+      <h2>[Titular: el café de este mes]</h2>
+      <div class="rejilla rejilla-3">
+        <article class="tarjeta">
+          <div class="img"><span>[Foto: bolsa del café de Descubre]</span></div>
+          <h3>[Nombre del blend · Descubre]</h3>
+          <p>[Sabor en pocas palabras]</p>
+          <p>[Va bien con: método de preparación]</p>
+          <a class="enlace" href="#">[Enlace: Ver ficha]</a>
+        </article>
+        <article class="tarjeta">
+          <div class="img"><span>[Foto: bolsa del café de Habitual]</span></div>
+          <h3>[Nombre del origen · Habitual]</h3>
+          <p>[Sabor en pocas palabras]</p>
+          <p>[Va bien con: método de preparación]</p>
+          <a class="enlace" href="#">[Enlace: Ver ficha]</a>
+        </article>
+        <article class="tarjeta">
+          <div class="img"><span>[Foto: bolsa del micro-lote de Reserva]</span></div>
+          <h3>[Nombre del lote · Reserva]</h3>
+          <p>[Sabor en pocas palabras]</p>
+          <p class="nota">[Origen · finca · proceso · fecha de tueste]</p>
+          <a class="enlace" href="#">[Enlace: Ver ficha]</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tú decides cada mes -->
+  <section class="bloque" id="b5">
+    <span class="numero">5</span>
+    <div class="contenedor">
+      <h2>[Titular: tú decides cada mes]</h2>
+      <ul class="rejilla rejilla-2 lista-control">
+        <li>[Saltar un envío]</li>
+        <li>[Pausar hasta 2 meses]</li>
+        <li>[Cambiar de plan o de molienda]</li>
+        <li>[Darse de baja desde la web, sin llamar]</li>
+      </ul>
+      <p class="centrado">[Fecha límite: sábado anterior al tueste, 23:59 · aviso por email antes de cada envío]</p>
+      <p class="centrado"><a class="enlace" href="#">[Enlace: Condiciones de suscripción]</a></p>
+    </div>
+  </section>
+
+  <!-- 6. Café para oficinas -->
+  <section class="bloque" id="b6">
+    <span class="numero">6</span>
+    <div class="contenedor">
+      <h2>[Titular: café para oficinas]</h2>
+      <div class="rejilla rejilla-2">
+        <article class="tarjeta">
+          <h3>[Pro con máquina]</h3>
+          <ul class="condiciones">
+            <li>[Desde 89 €/mes]</li>
+            <li>[Máquina, café, consumibles y mantenimiento]</li>
+            <li>[12 meses · sin fianza]</li>
+            <li>[Asistencia en 48 h laborables]</li>
+            <li>[Solo en la provincia de: pendiente]</li>
+          </ul>
+        </article>
+        <article class="tarjeta">
+          <h3>[Pro solo café]</h3>
+          <ul class="condiciones">
+            <li>[Por presupuesto]</li>
+            <li>[Para oficinas con máquina propia o fuera de la provincia]</li>
+            <li>[Sin permanencia]</li>
+          </ul>
+        </article>
+      </div>
+      <div class="centrado"><a class="boton" href="#">[Botón: Ver café para oficinas]</a></div>
+    </div>
+  </section>
+
+  <!-- 7. Quién tuesta -->
+  <section class="bloque" id="b7">
+    <span class="numero">7</span>
+    <div class="contenedor">
+      <h2>[Titular: quién tuesta y de dónde viene el café]</h2>
+      <div class="rejilla rejilla-2">
+        <div class="img img-alta"><span>[Foto: el tostador en el tostadero]</span></div>
+        <div class="tarjeta">
+          <p>[Párrafo: quién es el equipo del tostadero]</p>
+          <p>[Párrafo: las fincas del Eje Cafetero a las que se compra]</p>
+          <p>[Párrafo: por qué se llama Guadua]</p>
+          <div class="img"><span>[Foto: secadero de guadua en la finca]</span></div>
+          <a class="enlace" href="#">[Enlace: Instagram @guaduacafe]</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Preguntas frecuentes y compra suelta -->
+  <section class="bloque" id="b8">
+    <span class="numero">8</span>
+    <div class="contenedor">
+      <h2>[Titular: preguntas frecuentes]</h2>
+      <ul class="rejilla faq">
+        <li><span>[¿Qué molienda elijo?]</span><span>[+]</span></li>
+        <li><span>[¿Cuánto dura una bolsa?]</span><span>[+]</span></li>
+        <li><span>[¿Enviáis a toda España? Solo península]</span><span>[+]</span></li>
+        <li><span>[¿Cuándo se cobra?]</span><span>[+]</span></li>
+        <li><span>[¿Cómo me doy de baja?]</span><span>[+]</span></li>
+      </ul>
+      <div class="acciones-final">
+        <a class="boton" href="planes.html">[Botón: Elige tu café]</a>
+        <a class="enlace" href="#">[Enlace secundario: Comprar una bolsa suelta en la tienda]</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <ul class="rejilla">
+      <li>[Logo y contacto]</li>
+      <li>[Enlaces: planes, oficinas, tienda, mi cuenta]</li>
+      <li>[Enlaces legales: condiciones de suscripción, del Pro, envíos y devoluciones]</li>
+      <li>[Instagram @guaduacafe]</li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

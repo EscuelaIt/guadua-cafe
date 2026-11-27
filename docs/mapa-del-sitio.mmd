@@ -1,29 +1,67 @@
 flowchart TD
     %% Nodo Raíz
-    N1["<b>1. Inicio (Portada del Club Guadua)</b><br/><i>Laura, Diego, Nuria</i>"]
+    N1["<b>1. Inicio (Portada del Club Guadua)</b><br/>Incluye bloque «Cómo funciona»<br/><i>Laura, Diego, Nuria</i>"]
 
     %% Nivel 1
-    N2["<b>2. Elige tu café (Suscripción)</b><br/><i>Laura, Diego</i>"]
+    N2["<b>2. Elige tu café (Suscripción)</b><br/>Flujo en 3 pasos con indicador de progreso<br/><i>Laura, Diego</i>"]
     N3["<b>3. Tienda de café (Compra puntual)</b><br/>[DESPUÉS DEL VERANO] <i>Laura, Diego</i>"]
-    N4["<b>4. Café para oficinas (Plan Pro)</b><br/>Con formulario de presupuesto<br/><i>Nuria</i>"]
+    N3_0["<b>3.0 Tienda actual (WooCommerce)</b><br/>Sin rediseño hasta después del verano<br/><i>Laura</i>"]
+    N4["<b>4. Café para oficinas (Plan Pro)</b><br/>Condiciones antes del formulario · qué cubre el mantenimiento<br/>Comparativa de modalidades · cómo funciona · FAQ Pro<br/><i>Nuria</i>"]
     N5["<b>5. Finalizar compra (Checkout)</b><br/><i>Laura, Diego</i>"]
-    N6["<b>6. Mi cuenta / Área de socio (WooCommerce)</b><br/>Saltar, pausar, cambiar plan y molienda<br/><i>Laura, Diego, Nuria</i>"]
+    N6["<b>6. Mi cuenta / Área de socio (WooCommerce)</b><br/>Próximo envío, cargo y fecha límite<br/><i>Laura, Diego, Nuria</i>"]
     N7["<b>7. El Tostadero y proceso</b><br/>[OPCIONAL] <i>Laura, Diego</i>"]
     N8["<b>8. Preguntas frecuentes (FAQ)</b><br/><i>Laura, Diego, Nuria</i>"]
     N9["<b>9. Páginas legales y condiciones</b><br/>Suscripción, Pro, envíos y devoluciones<br/><i>Laura, Diego, Nuria</i>"]
     N10["<b>10. Blog</b><br/>[DESPUÉS DEL VERANO]"]
+    N11["<b>11. Emails y documentos</b><br/>Fuera de la web<br/><i>Laura, Diego, Nuria</i>"]
+    N12["<b>12. Asistencia técnica</b><br/>Cómo avisar de una avería · 48 h laborables<br/><i>Nuria</i>"]
 
-    %% Nivel 2
+    %% Nivel 2 — Paso 1: Elige plan
     N2_1["<b>2.1 Descubre</b><br/>250 g · blends de la casa · 14 €/mes<br/><i>Laura</i>"]
     N2_2["<b>2.2 Habitual</b><br/>500 g · orígenes que rotan · 24 €/mes<br/><i>Laura</i>"]
     N2_3["<b>2.3 Reserva</b><br/>500 g · micro-lotes y ediciones limitadas · 34 €/mes<br/><i>Diego</i>"]
-    N2_4["<b>2.4 Ficha de café</b><br/>Café del mes de cada plan<br/><i>Laura, Diego</i>"]
-    N4_1["<b>4.1 Pro con máquina</b><br/>Desde 89 €/mes · 12 meses · solo en la provincia"]
+    N2_4["<b>2.4 Ficha de café</b><br/>URL propia por café · sabor y método primero<br/>Datos completos y fecha de tueste · nota del tostador<br/>Estado agotado o «solo en Reserva» · CTA al plan<br/><i>Laura, Diego</i>"]
+    N2_7["<b>2.7 Ayudas para elegir plan</b><br/>«¿Cuánto te dura?» · «¿No sabes cuál?»<br/>Comparativa de rotación Habitual / Reserva<br/><i>Laura, Diego</i>"]
+
+    %% Nivel 2 — Pasos 2 y 3
+    N2_5["<b>2.5 Paso 2: ¿Cómo preparas el café?</b><br/>Molienda propuesta por método · extras opcionales<br/>Guía visual de cafeteras<br/><i>Laura, Diego</i>"]
+    N2_6["<b>2.6 Paso 3: Resumen</b><br/>Precio con envío · tu primera caja · fecha límite<br/>Renovación y avisos · sin permanencia<br/><i>Laura, Diego</i>"]
+
+    %% Nivel 2 — Checkout
+    N5_1["<b>5.1 Entrar o crear cuenta</b><br/><i>Laura, Diego</i>"]
+    N5_2["<b>5.2 Aviso: solo península</b><br/>Opción de dejar el email<br/><i>Laura, Diego, Nuria</i>"]
+    N5_3["<b>5.3 Error de pago</b><br/>Reintento sin perder el carrito"]
+    N5_4["<b>5.4 Confirmación: bienvenida al club</b><br/>1.ª caja · fecha límite del 2.º envío · área de socio<br/><i>Laura, Diego</i>"]
+
+    %% Nivel 2 — Plan Pro
+    N4_1["<b>4.1 Pro con máquina</b><br/>Desde 89 €/mes · 12 meses · sin fianza · solo en la provincia"]
     N4_2["<b>4.2 Pro solo café</b><br/>Por presupuesto · sin permanencia"]
+    N4_3["<b>4.3 Formulario de presupuesto</b><br/>CP · personas · ¿máquina? · consumo con «No lo sé»<br/><i>Nuria</i>"]
+    N4_4["<b>4.4 Aviso: en tu zona solo Pro solo café</b><br/>Al escribir el código postal<br/><i>Nuria</i>"]
+    N4_5["<b>4.5 Confirmación de la solicitud</b><br/>Plazo de respuesta · resumen · condiciones clave<br/><i>Nuria</i>"]
+    N4_6["<b>4.6 Condiciones para administración</b><br/>Descargables o para compartir<br/><i>Nuria</i>"]
+
+    %% Nivel 2 — Área de socio
+    N6_1["<b>6.1 Saltar envío</b><br/>Confirmación: a qué envío afecta<br/><i>Laura, Diego</i>"]
+    N6_2["<b>6.2 Pausar 1 o 2 meses</b><br/>Confirmación con fecha de reanudación<br/><i>Laura, Diego</i>"]
+    N6_3["<b>6.3 Cambiar plan, molienda, dirección o extras</b><br/>Confirmación: a qué envío afecta<br/><i>Laura, Diego</i>"]
+    N6_4["<b>6.4 Darse de baja</b><br/>Confirmación: a qué envío afecta<br/><i>Laura, Diego</i>"]
+    N6_5["<b>6.5 Historial de cafés recibidos</b><br/>Enlace a cada ficha<br/><i>Diego</i>"]
+    N6_6["<b>6.6 Acceso directo desde email</b><br/>Enlace seguro a la acción, sin login completo<br/><i>Diego</i>"]
+    N6_7["<b>6.7 Cuenta Pro</b><br/>Pedidos y facturas · cambios de contrato con el tostadero<br/><i>Nuria</i>"]
+
+    %% Nivel 2 — Emails y documentos
+    N11_1["<b>11.1 Confirmación de alta</b>"]
+    N11_2["<b>11.2 Aviso antes de la fecha límite</b><br/>Café del mes y enlace a «Saltar este envío»"]
+    N11_3["<b>11.3 Pásate al club</b><br/>Tras una compra puntual"]
+    N11_4["<b>11.4 Confirmación de acción</b><br/>Saltar, pausar, cambiar o baja"]
+    N11_5["<b>11.5 Confirmación de solicitud Pro</b><br/>Reenviable a administración"]
+    N11_6["<b>11.6 Propuesta Pro</b><br/>Plantilla coherente con la web · reenviable"]
 
     %% Conexiones Nivel 0 -> Nivel 1
     N1 --> N2
     N1 -.-> N3
+    N1 --> N3_0
     N1 --> N4
     N1 --> N5
     N1 --> N6
@@ -32,24 +70,77 @@ flowchart TD
     N1 --> N9
     N1 -.-> N10
 
-    %% Conexiones Nivel 1 -> Nivel 2
+    %% Flujo de suscripción
     N2 --> N2_1
     N2 --> N2_2
     N2 --> N2_3
+    N2 --> N2_7
     N2_1 --> N2_4
     N2_2 --> N2_4
     N2_3 --> N2_4
     N3 -.-> N2_4
+    N2_4 -.-> N2
+    N2_1 --> N2_5
+    N2_2 --> N2_5
+    N2_3 --> N2_5
+    N2_5 --> N2_6
+    N2_6 --> N5
+    N2_6 -.-> N9
+
+    %% Checkout
+    N5 --> N5_1
+    N5 --> N5_2
+    N5 --> N5_3
+    N5 --> N5_4
+    N5_1 -.-> N6
+    N5_4 --> N6
+
+    %% Plan Pro
     N4 --> N4_1
     N4 --> N4_2
+    N4 --> N4_6
+    N4 --> N4_3
+    N4_3 --> N4_4
+    N4_3 -.-> N5_2
+    N4_3 --> N4_5
+    N4 -.-> N9
+    N4 --> N12
+
+    %% Área de socio
+    N6 --> N6_1
+    N6 --> N6_2
+    N6 --> N6_3
+    N6 --> N6_4
+    N6 --> N6_5
+    N6 --> N6_6
+    N6 --> N6_7
+    N6_5 -.-> N2_4
+    N6_7 --> N12
+
+    %% Emails y documentos
+    N5_4 --> N11
+    N4_5 --> N11
+    N11 --> N11_1
+    N11 --> N11_2
+    N11 --> N11_3
+    N11 --> N11_4
+    N11 --> N11_5
+    N11 --> N11_6
+    N3_0 -.-> N11_3
+    N11_3 -.-> N2
+    N11_2 -.-> N6_6
+    N6_6 -.-> N6_1
+    N11_2 -.-> N2_4
 
     %% Estilos
     classDef esencial fill:#F9F7F2,stroke:#5C4033,stroke-width:2px,color:#2C1E16
     classDef subnivel fill:#EFECE6,stroke:#8B5A2B,stroke-width:1.5px,color:#2C1E16
     classDef opcional fill:#FFFFFF,stroke:#A09388,stroke-width:1.5px,stroke-dasharray: 5 5,color:#6E6259
     classDef fase2 fill:#F2F2F2,stroke:#8C8C8C,stroke-width:1.5px,stroke-dasharray: 2 4,color:#6E6259
+    classDef email fill:#EEF3F0,stroke:#5F7F6B,stroke-width:1.5px,color:#2C1E16
 
-    class N1,N2,N4,N5,N6,N8,N9 esencial
-    class N2_1,N2_2,N2_3,N2_4,N4_1,N4_2 subnivel
+    class N1,N2,N3_0,N4,N5,N6,N8,N9,N12 esencial
+    class N2_1,N2_2,N2_3,N2_4,N2_5,N2_6,N2_7,N4_1,N4_2,N4_3,N4_4,N4_5,N4_6,N5_1,N5_2,N5_3,N5_4,N6_1,N6_2,N6_3,N6_4,N6_5,N6_6,N6_7 subnivel
     class N7 opcional
     class N3,N10 fase2
+    class N11,N11_1,N11_2,N11_3,N11_4,N11_5,N11_6 email
