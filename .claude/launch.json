@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "propuestas",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "docs/guia-de-marca/presentacion-propuestas"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "guia-de-marca",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--directory",
+        "docs/guia-de-marca"
+      ],
+      "port": 8766
+    }
+  ]
+}

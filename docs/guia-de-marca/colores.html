@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colores · Guadua Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-principal: #E26A4E;
+    --color-principal-hover: #EB7E60;
+    --color-secundario: #C99A3B;
+    --color-acento: #7C9A62;
+    --color-fondo: #241D18;
+    --color-superficie: #30271F;
+    --color-texto: #E4D9C6;
+    --color-texto-secundario: #B5A891;
+    --color-exito: #8DB872;
+    --color-aviso: #EBC15E;
+    --color-error: #EC7F86;
+
+    --linea: rgba(228, 217, 198, 0.16);
+    --linea-fuerte: rgba(228, 217, 198, 0.28);
+    --radio: 10px;
+    --fuente-titulos: "Bricolage Grotesque", Georgia, serif;
+    --fuente-texto: "Figtree", system-ui, sans-serif;
+    --fuente-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-texto);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pagina {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 96px 32px 128px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-bottom: 12px; }
+  h3 {
+    font-family: var(--fuente-texto);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+    margin-bottom: 20px;
+  }
+
+  .entradilla {
+    max-width: 640px;
+    margin-top: 24px;
+    font-size: 1.2rem;
+    color: var(--color-texto-secundario);
+  }
+
+  .bloque {
+    margin-top: 112px;
+    padding-top: 40px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .bloque > p.intro {
+    max-width: 640px;
+    color: var(--color-texto-secundario);
+    margin-bottom: 40px;
+  }
+
+  /* ---------- Muestras ---------- */
+
+  .grupo + .grupo { margin-top: 56px; }
+
+  .muestras {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .muestra {
+    background: var(--color-superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .muestra__color {
+    height: 152px;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .muestra__cuerpo {
+    padding: 20px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .muestra__nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .hex {
+    position: relative;
+    align-self: flex-start;
+    font-family: var(--fuente-mono);
+    font-size: 0.95rem;
+    color: var(--color-texto);
+    background: transparent;
+    border: 1px solid var(--linea-fuerte);
+    border-radius: 6px;
+    padding: 2px 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .hex:hover { border-color: var(--color-secundario); }
+  .hex:focus-visible,
+  .boton:focus-visible,
+  .copiar:focus-visible {
+    outline: 2px solid var(--color-secundario);
+    outline-offset: 2px;
+  }
+
+  .aviso-copiado {
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--fuente-texto);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-exito);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .aviso-copiado.visible { opacity: 1; }
+
+  .muestra__uso {
+    font-size: 0.95rem;
+    color: var(--color-texto-secundario);
+    margin-top: 6px;
+  }
+
+  /* ---------- Proporción ---------- */
+
+  .proporcion {
+    display: flex;
+    height: 88px;
+    border-radius: var(--radio);
+    overflow: hidden;
+    border: 1px solid var(--linea-fuerte);
+  }
+
+  .proporcion__tramo { display: flex; }
+  .proporcion__tramo span { flex: 1; }
+  .proporcion__tramo + .proporcion__tramo { border-left: 2px solid var(--color-fondo); }
+
+  .proporcion__leyenda {
+    display: flex;
+    margin-top: 16px;
+  }
+  .proporcion__leyenda div {
+    padding-right: 12px;
+    font-size: 0.95rem;
+    color: var(--color-texto-secundario);
+  }
+  .proporcion__leyenda strong {
+    display: block;
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    line-height: 1.2;
+  }
+
+  /* ---------- Combinaciones ---------- */
+
+  .tabla-envoltorio { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+    padding: 0 16px 14px 0;
+    border-bottom: 1px solid var(--linea-fuerte);
+  }
+
+  td {
+    padding: 16px 16px 16px 0;
+    border-bottom: 1px solid var(--linea);
+    vertical-align: middle;
+  }
+
+  .ejemplo {
+    padding: 18px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--linea);
+    font-size: 1.05rem;
+    font-weight: 500;
+    min-width: 260px;
+  }
+
+  .pareja {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    min-width: 180px;
+  }
+  .pareja code {
+    font-family: var(--fuente-mono);
+    font-size: 0.85rem;
+  }
+
+  .ratio {
+    font-family: var(--fuente-mono);
+    font-size: 1.05rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .etiqueta {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  .etiqueta--apto { color: var(--color-exito); }
+  .etiqueta--grande { color: var(--color-aviso); }
+  .etiqueta--no { color: var(--color-error); }
+
+  /* ---------- Así sí / Así no ---------- */
+
+  .comparar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .caso {
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--color-superficie);
+  }
+
+  .caso__muestra {
+    min-height: 240px;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .caso__muestra p.titular {
+    font-family: var(--fuente-titulos);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .caso__texto {
+    padding: 20px 24px 24px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .caso__veredicto {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .caso--si .caso__veredicto { color: var(--color-exito); }
+  .caso--no .caso__veredicto { color: var(--color-error); }
+
+  .caso__texto p:last-child {
+    font-size: 0.95rem;
+    color: var(--color-texto-secundario);
+  }
+
+  .boton {
+    align-self: flex-start;
+    font-family: var(--fuente-texto);
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer;
+    background: var(--color-principal);
+    color: var(--color-fondo);
+    transition: background 0.15s;
+  }
+  .boton:hover { background: var(--color-principal-hover); }
+
+  .boton--contorno {
+    background: transparent;
+    color: var(--color-texto);
+    border: 1.5px solid var(--color-secundario);
+  }
+  .boton--contorno:hover { background: rgba(201, 154, 59, 0.12); }
+
+  .fila-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .caso--no .caso__muestra {
+    background: var(--color-principal);
+    color: var(--color-texto);
+  }
+
+  /* ---------- Código ---------- */
+
+  .codigo {
+    position: relative;
+    background: var(--color-superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+  }
+
+  .codigo__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px 14px 24px;
+    border-bottom: 1px solid var(--linea);
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+  }
+
+  .copiar {
+    font-family: var(--fuente-texto);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    background: transparent;
+    border: 1px solid var(--linea-fuerte);
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .copiar:hover { border-color: var(--color-secundario); }
+  .copiar.hecho { color: var(--color-exito); border-color: var(--color-exito); }
+
+  pre {
+    margin: 0;
+    padding: 24px;
+    overflow-x: auto;
+    font-family: var(--fuente-mono);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--color-texto);
+  }
+  pre .comentario { color: var(--color-texto-secundario); }
+  pre .valor { color: var(--color-secundario); }
+
+  .solo-lectores {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* ---------- Móvil ---------- */
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .pagina { padding: 56px 16px 88px; }
+    .bloque { margin-top: 72px; padding-top: 32px; }
+    .muestras { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .muestra__color { height: 104px; }
+    .muestra__cuerpo { padding: 14px 14px 18px; }
+    .muestra__nombre { font-size: 1.05rem; }
+    .aviso-copiado { left: 0; top: auto; bottom: calc(100% + 4px); transform: none; }
+
+    .proporcion { height: 64px; }
+    .proporcion__leyenda strong { font-size: 1.25rem; }
+    .proporcion__leyenda div { font-size: 0.8rem; }
+
+    /* La tabla pasa a tarjetas apiladas */
+    table, thead, tbody, tr, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tr { padding: 20px 0; border-bottom: 1px solid var(--linea); }
+    td { border: 0; padding: 0; }
+    td + td { margin-top: 12px; }
+    .ejemplo { min-width: 0; }
+    td.celda-resultado { display: flex; align-items: center; gap: 12px; }
+
+    .caso__muestra { padding: 32px 20px; min-height: 200px; }
+    pre { padding: 18px 16px; font-size: 0.8rem; }
+  }
+
+  @media (max-width: 380px) {
+    .muestras { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+  <!-- 1. Título -->
+  <header>
+    <h1>Colores</h1>
+    <p class="entradilla">Una paleta oscura y cálida, de café tostado y madera, donde el color se reserva para lo que importa: la terracota solo para la acción principal, la panela para las fechas y el texto en arena para que todo se lea sin esfuerzo.</p>
+  </header>
+
+  <!-- 2. Muestras -->
+  <section class="bloque" aria-labelledby="t-muestras">
+    <h2 id="t-muestras">La paleta</h2>
+    <p class="intro">Haz clic en un código para copiarlo.</p>
+    <div id="grupos"></div>
+  </section>
+
+  <!-- 3. Proporción -->
+  <section class="bloque" aria-labelledby="t-proporcion">
+    <h2 id="t-proporcion">Proporción recomendada</h2>
+    <p class="intro">En cada pantalla, los neutros ocupan la mayor parte. El principal y el secundario marcan la acción y las fechas, y el acento aparece solo en detalles.</p>
+    <div class="proporcion" id="proporcion" role="img" aria-label="60 % neutros, 30 % principal y secundario, 10 % acento"></div>
+    <div class="proporcion__leyenda" id="proporcion-leyenda"></div>
+  </section>
+
+  <!-- 4. Combinaciones -->
+  <section class="bloque" aria-labelledby="t-combinaciones">
+    <h2 id="t-combinaciones">Combinaciones de texto y fondo</h2>
+    <p class="intro">Estas son las combinaciones permitidas. La ratio de contraste se calcula en la propia página con la fórmula de WCAG 2 a partir de los códigos hexadecimales.</p>
+    <div class="tabla-envoltorio">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Ejemplo</th>
+            <th scope="col">Texto / fondo</th>
+            <th scope="col">Contraste</th>
+          </tr>
+        </thead>
+        <tbody id="combinaciones"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. Así sí / Así no -->
+  <section class="bloque" aria-labelledby="t-uso">
+    <h2 id="t-uso">Así sí, así no</h2>
+    <p class="intro">La terracota funciona porque es escasa. En cuanto ocupa una superficie grande deja de señalar la acción.</p>
+    <div class="comparar">
+      <article class="caso caso--si">
+        <div class="caso__muestra">
+          <p class="titular">El café de este mes ya está tostado</p>
+          <div class="fila-botones">
+            <button class="boton" type="button">Elige tu café</button>
+            <button class="boton boton--contorno" type="button">Ver planes</button>
+          </div>
+        </div>
+        <div class="caso__texto">
+          <p class="caso__veredicto"><span aria-hidden="true">✓</span> Así sí</p>
+          <p>Un solo botón terracota sobre el fondo oscuro, con el texto en tostado oscuro (<span data-ratio="#241D18|#E26A4E"></span>). Destaca a la primera y se lee bien a cualquier tamaño. La acción secundaria va en contorno de panela.</p>
+        </div>
+      </article>
+
+      <article class="caso caso--no">
+        <div class="caso__muestra">
+          <p class="titular">El café de este mes ya está tostado</p>
+          <p>Suscríbete y recíbelo el martes en casa.</p>
+        </div>
+        <div class="caso__texto">
+          <p class="caso__veredicto"><span aria-hidden="true">✕</span> Así no</p>
+          <p>Una sección entera en terracota. Parece un banner de oferta, el botón principal deja de destacar y el texto en arena se queda en <span data-ratio="#E4D9C6|#E26A4E"></span>, por debajo de lo legible.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Variables CSS -->
+  <section class="bloque" aria-labelledby="t-codigo">
+    <h2 id="t-codigo">Variables CSS</h2>
+    <p class="intro">Para desarrollo. Pega este bloque en la hoja de estilos base de la web.</p>
+    <div class="codigo">
+      <div class="codigo__cabecera">
+        <span>colores.css</span>
+        <button class="copiar" type="button" id="copiar-codigo">Copiar todo</button>
+      </div>
+      <pre><code id="codigo-css"></code></pre>
+    </div>
+  </section>
+
+  <p class="solo-lectores" aria-live="polite" id="anuncio"></p>
+</main>
+
+<script>
+  // ---------- Datos ----------
+
+  const COLORES = {
+    principal:          { nombre: "Cereza terracota", hex: "#E26A4E", variable: "--color-principal",         uso: "Solo el botón principal de cada pantalla." },
+    secundario:         { nombre: "Panela",           hex: "#C99A3B", variable: "--color-secundario",        uso: "Fecha de tueste, sábado límite, dibujos a mano, enlaces y foco." },
+    acento:             { nombre: "Verde hoja",       hex: "#7C9A62", variable: "--color-acento",            uso: "Datos de origen y finca, en poca cantidad." },
+    fondo:              { nombre: "Tostado oscuro",   hex: "#241D18", variable: "--color-fondo",             uso: "Fondo general y texto del botón principal." },
+    superficie:         { nombre: "Grano",            hex: "#30271F", variable: "--color-superficie",        uso: "Tarjetas, tablas de planes, ficha de café y área de socio." },
+    texto:              { nombre: "Arena",            hex: "#E4D9C6", variable: "--color-texto",             uso: "Texto principal, titulares y precios. Nunca como fondo." },
+    textoSecundario:    { nombre: "Arena apagada",    hex: "#B5A891", variable: "--color-texto-secundario",  uso: "Variante del texto: notas, etiquetas y líneas finas." },
+    exito:              { nombre: "Brote",            hex: "#8DB872", variable: "--color-exito",             uso: "Suscripción activa, cambio guardado, pedido enviado." },
+    aviso:              { nombre: "Maíz",             hex: "#EBC15E", variable: "--color-aviso",             uso: "Suscripción pausada, envío saltado, plazos a punto de cerrar." },
+    error:              { nombre: "Grosella",         hex: "#EC7F86", variable: "--color-error",             uso: "Errores de formulario, pago rechazado, suscripción cancelada." }
+  };
+
+  const GRUPOS = [
+    { titulo: "Principal",  claves: ["principal"] },
+    { titulo: "Secundario", claves: ["secundario"] },
+    { titulo: "Acento",     claves: ["acento"] },
+    { titulo: "Neutros",    claves: ["fondo", "superficie", "texto", "textoSecundario"] },
+    { titulo: "Estados",    claves: ["exito", "aviso", "error"] }
+  ];
+
+  // Combinaciones permitidas: [texto, fondo]
+  const COMBINACIONES = [
+    ["texto", "fondo"],
+    ["texto", "superficie"],
+    ["textoSecundario", "fondo"],
+    ["textoSecundario", "superficie"],
+    ["secundario", "fondo"],
+    ["secundario", "superficie"],
+    ["acento", "fondo"],
+    ["acento", "superficie"],
+    ["fondo", "secundario"],
+    ["fondo", "principal"],
+    ["exito", "fondo"],
+    ["exito", "superficie"],
+    ["aviso", "fondo"],
+    ["aviso", "superficie"],
+    ["error", "fondo"],
+    ["error", "superficie"]
+  ];
+
+  const FRASE = "Tu café de especialidad, recién tostado cada lunes";
+
+  // ---------- Contraste WCAG 2 ----------
+
+  function luminancia(hex) {
+    const limpio = hex.replace("#", "");
+    const canales = [0, 2, 4].map(i => parseInt(limpio.slice(i, i + 2), 16) / 255);
+    const lineales = canales.map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    return 0.2126 * lineales[0] + 0.7152 * lineales[1] + 0.0722 * lineales[2];
+  }
+
+  function contraste(hexA, hexB) {
+    const a = luminancia(hexA);
+    const b = luminancia(hexB);
+    const claro = Math.max(a, b);
+    const oscuro = Math.min(a, b);
+    return (claro + 0.05) / (oscuro + 0.05);
+  }
+
+  function formatoRatio(ratio) {
+    return ratio.toFixed(2).replace(".", ",") + ":1";
+  }
+
+  function etiqueta(ratio) {
+    if (ratio >= 4.5) return { texto: "Apto para texto", clase: "etiqueta--apto" };
+    if (ratio >= 3)   return { texto: "Solo texto grande", clase: "etiqueta--grande" };
+    return { texto: "No apto", clase: "etiqueta--no" };
+  }
+
+  // ---------- Portapapeles ----------
+
+  async function copiar(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch (e) {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      area.remove();
+      return ok;
+    }
+  }
+
+  const anuncio = document.getElementById("anuncio");
+  function anunciar(texto) {
+    anuncio.textContent = "";
+    requestAnimationFrame(() => { anuncio.textContent = texto; });
+  }
+
+  // ---------- 2. Muestras ----------
+
+  const contenedorGrupos = document.getElementById("grupos");
+
+  GRUPOS.forEach(grupo => {
+    const bloque = document.createElement("div");
+    bloque.className = "grupo";
+    bloque.innerHTML = `<h3>${grupo.titulo}</h3>`;
+
+    const rejilla = document.createElement("div");
+    rejilla.className = "muestras";
+
+    grupo.claves.forEach(clave => {
+      const c = COLORES[clave];
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "muestra";
+      tarjeta.innerHTML = `
+        <div class="muestra__color" style="background:${c.hex}"></div>
+        <div class="muestra__cuerpo">
+          <p class="muestra__nombre">${c.nombre}</p>
+          <button class="hex" type="button" aria-label="Copiar ${c.hex}">
+            ${c.hex}<span class="aviso-copiado" aria-hidden="true">Copiado</span>
+          </button>
+          <p class="muestra__uso">${c.uso}</p>
+        </div>`;
+
+      const boton = tarjeta.querySelector(".hex");
+      const aviso = tarjeta.querySelector(".aviso-copiado");
+      let temporizador;
+      boton.addEventListener("click", async () => {
+        const ok = await copiar(c.hex);
+        aviso.textContent = ok ? "Copiado" : "No se pudo copiar";
+        aviso.classList.add("visible");
+        anunciar(ok ? `${c.hex} copiado` : "No se pudo copiar");
+        clearTimeout(temporizador);
+        temporizador = setTimeout(() => aviso.classList.remove("visible"), 1400);
+      });
+
+      rejilla.appendChild(tarjeta);
+    });
+
+    bloque.appendChild(rejilla);
+    contenedorGrupos.appendChild(bloque);
+  });
+
+  // ---------- 3. Proporción ----------
+
+  const TRAMOS = [
+    { peso: 60, titulo: "Neutros",                  claves: ["fondo", "superficie", "texto"] },
+    { peso: 30, titulo: "Principal y secundario",   claves: ["principal", "secundario"] },
+    { peso: 10, titulo: "Acento",                   claves: ["acento"] }
+  ];
+
+  const barra = document.getElementById("proporcion");
+  const leyenda = document.getElementById("proporcion-leyenda");
+
+  TRAMOS.forEach(t => {
+    const tramo = document.createElement("div");
+    tramo.className = "proporcion__tramo";
+    tramo.style.flex = `0 0 ${t.peso}%`;
+    tramo.title = `${t.titulo}: ${t.peso} %`;
+    t.claves.forEach(clave => {
+      const franja = document.createElement("span");
+      franja.style.background = COLORES[clave].hex;
+      franja.title = `${COLORES[clave].nombre} ${COLORES[clave].hex}`;
+      tramo.appendChild(franja);
+    });
+    barra.appendChild(tramo);
+
+    const item = document.createElement("div");
+    item.style.flex = `0 0 ${t.peso}%`;
+    item.innerHTML = `<strong>${t.peso} %</strong>${t.titulo}`;
+    leyenda.appendChild(item);
+  });
+
+  // ---------- 4. Combinaciones ----------
+
+  const cuerpoTabla = document.getElementById("combinaciones");
+
+  COMBINACIONES.forEach(([claveTexto, claveFondo]) => {
+    const texto = COLORES[claveTexto];
+    const fondo = COLORES[claveFondo];
+    const ratio = contraste(texto.hex, fondo.hex);
+    const nivel = etiqueta(ratio);
+
+    const fila = document.createElement("tr");
+    fila.innerHTML = `
+      <td><div class="ejemplo" style="color:${texto.hex};background:${fondo.hex}">${FRASE}</div></td>
+      <td class="pareja">${texto.nombre} <code>${texto.hex}</code><br>sobre ${fondo.nombre} <code>${fondo.hex}</code></td>
+      <td class="celda-resultado">
+        <span class="ratio">${formatoRatio(ratio)}</span><br>
+        <span class="etiqueta ${nivel.clase}">${nivel.texto}</span>
+      </td>`;
+    cuerpoTabla.appendChild(fila);
+  });
+
+  // Ratios citadas en el texto de «Así sí / Así no»
+  document.querySelectorAll("[data-ratio]").forEach(el => {
+    const [a, b] = el.dataset.ratio.split("|");
+    el.textContent = formatoRatio(contraste(a, b));
+  });
+
+  // ---------- 6. Variables CSS ----------
+
+  const lineasCss = [":root {"];
+  const secciones = [
+    ["Marca", ["principal", "secundario", "acento"]],
+    ["Neutros", ["fondo", "superficie", "texto", "textoSecundario"]],
+    ["Estados", ["exito", "aviso", "error"]]
+  ];
+  secciones.forEach(([titulo, claves], i) => {
+    if (i > 0) lineasCss.push("");
+    lineasCss.push(`  /* ${titulo} */`);
+    claves.forEach(clave => {
+      const c = COLORES[clave];
+      lineasCss.push(`  ${c.variable}: ${c.hex}; /* ${c.nombre} */`);
+      if (clave === "principal") {
+        lineasCss.push(`  --color-principal-hover: #EB7E60;`);
+      }
+    });
+  });
+  lineasCss.push("", "  /* Botón principal */",
+                 "  --boton-fondo: var(--color-principal);",
+                 "  --boton-texto: var(--color-fondo);", "}");
+  const textoCss = lineasCss.join("\n");
+
+  const escapar = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  document.getElementById("codigo-css").innerHTML = textoCss
+    .split("\n")
+    .map(linea => escapar(linea)
+      .replace(/(\/\*.*?\*\/)/g, '<span class="comentario">$1</span>')
+      .replace(/: (#[0-9A-Fa-f]{6}|var\([^)]+\));/, ': <span class="valor">$1</span>;'))
+    .join("\n");
+
+  const botonCodigo = document.getElementById("copiar-codigo");
+  let temporizadorCodigo;
+  botonCodigo.addEventListener("click", async () => {
+    const ok = await copiar(textoCss);
+    botonCodigo.textContent = ok ? "Copiado" : "No se pudo copiar";
+    botonCodigo.classList.toggle("hecho", ok);
+    anunciar(ok ? "Variables CSS copiadas" : "No se pudo copiar");
+    clearTimeout(temporizadorCodigo);
+    temporizadorCodigo = setTimeout(() => {
+      botonCodigo.textContent = "Copiar todo";
+      botonCodigo.classList.remove("hecho");
+    }, 1600);
+  });
+</script>
+</body>
+</html>
