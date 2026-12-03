@@ -4,7 +4,9 @@
 
 ## 1. Esencia
 
-**PENDIENTE.** No hay una frase de esencia aprobada. Candidata, tomada de la dirección final: *«El tostadero de al lado: el producto va delante, el origen va detrás, y nada grita.»*
+**«Como comprarle el café al vecino que lo tuesta.»**
+
+Esta frase no se publica en la web. Sirve para decidir: ante cualquier duda, la pregunta es «¿esto lo haría el vecino que tuesta?». Las urgencias falsas y los banners de oferta no pasan. Preguntar «¿cómo preparas el café en casa?», dar el precio con el envío incluido y la baja a un clic sí pasan.
 
 ## 2. Personalidad
 

@@ -11,11 +11,15 @@
 | Comercial | Cereza terracota `#E26A4E` | Terracota cocida `#80361E`, más profunda y menos roja |
 | Complementario | Verde hoja + Panela | Verde oliva `#55612D` (uno solo) |
 
-**Se mantiene igual:** personalidad, concepto de logotipo, tipografías y escala, fotografía centrada en el producto, un solo botón comercial por pantalla y «nada grita».
+**Se mantiene igual:** personalidad, concepto de logotipo, esencia, tipografías y escala, fotografía centrada en el producto, un solo botón comercial por pantalla y «nada grita».
 
 ## 1. Esencia
 
-**PENDIENTE**, igual que en la versión 1. Candidata: *«El tostadero de al lado: el producto va delante, el origen va detrás, y nada grita.»*
+**«Como comprarle el café al vecino que lo tuesta.»**
+
+Esta frase no se publica en la web. Sirve para decidir: ante cualquier duda, la pregunta es «¿esto lo haría el vecino que tuesta?». Las urgencias falsas y los banners de oferta no pasan. Preguntar «¿cómo preparas el café en casa?», dar el precio con el envío incluido y la baja a un clic sí pasan.
+
+Es la misma en las dos versiones.
 
 ## 2. Personalidad
 
