@@ -20,4 +20,7 @@
 
   
   <use href="#mitad-derecha" transform="translate(894.5, 0) scale(-1, 1)" />
+
+  <!-- Unión en T bajo el punto (pieza asimétrica, solo en el lado izquierdo) -->
+  <path id="union-t" d="M430.6 185.2L448.3 199.9L463.8 185.6L499.4 209L431.8 277.3L401.1 247.8L416.3 233.1L395.7 208.5Z" fill="#83955F" stroke="#83955F" stroke-width="3" stroke-linejoin="round" />
 </svg>
