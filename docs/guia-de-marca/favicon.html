@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guadua Café · Favicon</title>
+<link rel="icon" href="logos/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#241D18; color:#E4D9C6; font-family:'Bricolage Grotesque',sans-serif; padding:clamp(24px,5vw,64px); }
+  h1 { font-weight:600; margin:0 0 8px; } p.lead { opacity:.7; margin:0 0 40px; max-width:70ch; line-height:1.5; }
+  .row { display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; padding:20px 0; border-top:1px solid rgba(228,217,198,.14); }
+  .row h2 { font-size:16px; font-weight:600; margin:0 0 4px; } .row p { margin:0; font-size:13px; opacity:.7; line-height:1.4; }
+  .row > div:first-child { flex:0 0 200px; } .sizes { flex:1 1 360px; position:relative; padding-top:30px !important; display:flex; gap:18px; align-items:end; padding:16px; border-radius:6px; }
+  .light { background:#F3EFE8; } .dark { background:#3a3631; }
+  .sizes img { display:block; }
+  .sizes::before { content:attr(data-l); position:absolute; top:8px; left:16px; font-size:12px; opacity:.6; } .light::before { color:#241D18; } 
+</style>
+</head>
+<body>
+<h1>Favicon · comparativa</h1>
+<p class="lead">Tamaños reales en pantalla: 16, 32, 64 y 180 px, sobre fondo claro y oscuro de navegador. La pequeña está pensada para la pestaña (16–48 px) y la grande para los iconos de móvil (180, 192 y 512 px).</p>
+<script>
+const v=[['v1 · descartada','Varas de 4 unidades, sin tirantes y con el nudo grande.','logos/favicon-v1.svg'],
+         ['Pequeña · favicon.svg','Varas de 2,6, con tirantes interiores y el nudo reducido. Para la pestaña del navegador.','logos/favicon.svg'],
+         ['Grande · favicon-grande.svg','Varas de 2,2, con cortes de caña y el nudo en la proporción del logotipo. Para los PNG de móvil.','logos/favicon-grande.svg']];
+for (const [t,d,f] of v) {
+  const imgs=[16,32,64,180].map(s=>`<img src="${f}" width="${s}" height="${s}" alt="">`).join('');
+  document.body.insertAdjacentHTML('beforeend',`<div class="row"><div><h2>${t}</h2><p>${d}</p></div><div class="sizes light" data-l="Fondo claro">${imgs}</div><div class="sizes dark" data-l="Fondo oscuro">${imgs}</div></div>`);
+}
+</script>
+</body>
+</html>
