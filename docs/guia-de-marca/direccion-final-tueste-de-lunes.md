@@ -1,6 +1,6 @@
 # Dirección final · Tueste de lunes, versión de casa
 
-> Propuesta de la guía de marca. Parte de los [atributos y la dirección de arte](atributos-y-direccion-de-arte.md). Toma como base la [dirección 2 · Tueste de lunes](direccion-creativa-2-tueste-de-lunes.md), elegida por Marta, e incorpora sus matices y lo que pidió de [Sobremesa](direccion-creativa-3-sobremesa.md) y [Secadero](direccion-creativa-1-secadero.md). Atributos que más empuja: **Franca** y **Cuidada**, con **Cercana** en el tono y **Arraigada** en la ficha de cada café.
+> Propuesta de la guía de marca. Parte de los [atributos y la dirección de arte](atributos-y-direccion-de-arte.md). Toma como base la dirección 2 · Tueste de lunes, elegida por Marta, e incorpora sus matices y lo que pidió de las direcciones Sobremesa y Secadero. En diciembre de 2026, con la incorporación del diseñador, la dirección pasa a **fondos claros**: crema de base y espresso en bandas. Paleta completa en [paleta de color para web](paleta-de-color-web.md). Atributos que más empuja: **Franca** y **Cuidada**, con **Cercana** en el tono y **Arraigada** en la ficha de cada café.
 
 ## 1. Nombre
 
@@ -8,15 +8,15 @@
 
 ## 2. La idea
 
-La marca sigue hablando como la etiqueta de un lote recién tostado: fecha, peso, precio y plazo, dichos sin rodeos y en grande. Pero ya no es un taller frío. Es el tostadero de al lado, con el producto bien iluminado sobre madera oscura, mucho aire alrededor y alguien que te ayuda a elegir con un dibujo de tu cafetera. El producto va delante, el origen va detrás, y nada grita.
+La marca sigue hablando como la etiqueta de un lote recién tostado: fecha, peso, precio y plazo, dichos sin rodeos y en grande. Pero ya no es un taller frío. Es el tostadero de al lado: una mesa de casa en crema cálido, el producto bien iluminado con luz lateral, mucho aire alrededor y alguien que te ayuda a elegir con un dibujo de tu cafetera. El producto va delante, el origen va detrás, y nada grita.
 
 ## 3. Qué cambia respecto a Tueste de lunes
 
 | Lo que pidió Marta | Cómo lo resolvemos |
 |---|---|
-| «El fondo casi negro y la luz dura pueden quedar fríos» | El fondo pasa de carbón a un marrón tostado cálido. La luz del bodegón es lateral y suave, no cenital. Más espacio entre bloques y una sola idea por bloque. |
-| «El rojo, con cuidado: si está en precios y CTA, parece promoción» | El rojo se suaviza hacia la terracota y se usa **solo** en el botón principal. Los precios van en el color del texto, grandes y tabulares. La fecha de tueste y el sábado límite pasan a panela. |
-| «Webs limpias, con mucha foto de producto» | La fotografía de producto es la protagonista de la portada, de la elección de café y de la caja. Fondos lisos y oscuros, sin atrezo. |
+| «El fondo casi negro y la luz dura pueden quedar fríos» | El fondo pasa a Crema natural, cálido y nunca blanco. Lo oscuro se queda en bandas espresso (cabecera, pie, línea del mes). La luz del bodegón es lateral y suave, no cenital. Más espacio entre bloques y una sola idea por bloque. |
+| «El rojo, con cuidado: si está en precios y CTA, parece promoción» | El rojo se cuece hacia una terracota profunda y se usa **solo** en la acción de comprar. Los precios van en espresso, grandes y tabulares. La fecha de tueste y el sábado límite van en un sello de panela. |
+| «Webs limpias, con mucha foto de producto» | La fotografía de producto es la protagonista de la portada, de la elección de café y de la caja. Fondos lisos y claros (lino, kraft, cerámica mate), sin atrezo. |
 | «Que no parezca una gran cadena» | Fotos propias del tostadero, dibujos a mano y un tono que habla de tú a tú. Nada de sellos estándar, banners de oferta ni fotos de stock. |
 | De Sobremesa: los dibujos de cafeteras y el tono «te ayudamos» | Dibujos a mano de las cafeteras para elegir la molienda y microcopy cercano en el flujo de suscripción. |
 | De Secadero: las fotos de finca y manos | Solo en la ficha de cada café y en la página del tostadero, siempre detrás del producto. |
@@ -24,17 +24,16 @@ La marca sigue hablando como la etiqueta de un lote recién tostado: fecha, peso
 
 ## 4. Paleta y fuentes
 
-| Color | Hex | Papel |
-|---|---|---|
-| Tostado oscuro | `#241D18` | Fondo principal. Más cálido que el carbón de la propuesta. |
-| Grano | `#30271F` | Tarjetas, tablas de planes, ficha de café y área de socio |
-| Cereza terracota | `#D4573F` | **Solo** el botón principal («Elige tu café», «Suscribirme»). Texto del botón en tostado oscuro. |
-| Panela | `#C99A3B` | Fecha de tueste, sábado límite, dibujos a mano y subrayados |
-| Verde hoja | `#7C9A62` | Estados positivos (suscripción activa, cambio confirmado) |
-| Arena | `#E4D9C6` | Texto principal y precios. Nunca se usa como fondo. |
-| Arena apagada | `#B5A891` | Texto secundario, notas y líneas finas |
+| Rol | Color | Hex | Papel |
+|---|---|---|---|
+| Fondo | Crema natural | `#F3EADA` | Fondo general. Nunca blanco. |
+| Superficie | Crema honda | `#E8DAC2` | Tarjetas, tablas de planes, ficha de café y área de socio. |
+| Texto | Espresso | `#2B1D16` | Texto, titulares y precios. También las bandas oscuras. |
+| Acción | Terracota cocida | `#80361E` | **Solo** la acción de comprar («Elige tu café», «Suscribirme»), con texto crema. |
+| Secundario | Verde oliva | `#55612D` | Origen, sello de lote, antetítulos, enlaces y varas del logotipo. |
+| Acento | Panela | `#C99A3B` | Sello de la fecha de tueste y del sábado límite, con texto espresso. |
 
-Contrastes comprobados sobre el fondo principal: arena 11,9:1, arena apagada 7,1:1, panela 6,5:1, verde hoja 5,3:1. El botón principal tiene un contraste de 4,1:1 con el fondo y con su texto. Por eso su texto va en semibold y a 19 px o más, para cumplir AA como texto grande.
+Texto secundario en Espresso suave (`#64503F`). Estados, variantes para bandas y contrastes en la [paleta de color para web](paleta-de-color-web.md). Contrastes clave sobre crema: espresso 13,6:1, espresso suave 6,4:1, oliva 5,6:1 y el botón terracota con texto crema 7,1:1 (AAA).
 
 - **Titulares y cifras grandes:** Bricolage Grotesque
 - **Textos e interfaz:** Figtree
@@ -48,13 +47,13 @@ Bricolage Grotesque se queda para titulares y cifras grandes («14 €», «Lune
 
 **Fotografía.** Hay tres capas, por orden de importancia:
 
-1. **Producto (protagonista).** Bodegón limpio y nítido sobre madera oscura o kraft oscuro, con luz lateral cálida y sombras suaves. Las bolsas de 250 g y 500 g a escala y comparables, las moliendas en fila, la caja de envío abierta y el café servido. Mucho aire alrededor del producto. Es la mayoría de las fotos de la web.
-2. **Tostadero.** El tostador trabajando, el tambor, la bandeja de enfriado y las manos pesando bolsas. Luz cálida y real, sin posados. Cuenta el lunes de tueste.
-3. **Origen (apoyo).** Fincas, camas de secado y manos de los cafeteros, con el tratamiento documental de Secadero. Solo en la ficha de cada café y en la página del tostadero.
+1. **Producto (protagonista).** Bodegón limpio y nítido sobre lino crudo, kraft claro, cerámica mate o madera media, con luz lateral cálida y sombras presentes. La bolsa y el café servido son la mancha oscura de la foto. Las bolsas de 250 g y 500 g a escala y comparables, las moliendas en fila, la caja de envío abierta y el café servido. Mucho aire alrededor del producto. Es la mayoría de las fotos de la web.
+2. **Tostadero.** El tostador trabajando, el tambor, la bandeja de enfriado y las manos pesando bolsas. Luz cálida y real, sin posados. Cuenta el lunes de tueste. Pueden ser fotos oscuras: van dentro de bandas espresso.
+3. **Origen (apoyo).** Fincas, camas de secado y manos de los cafeteros, en tono documental. Solo en la ficha de cada café y en la página del tostadero.
 
 Lista para la sesión de enero de 2027: bolsas a escala, las cinco moliendas, caja abierta desde arriba, una taza por método, el tostador en el tueste y retratos de manos del equipo.
 
-**Ilustración.** Dibujos a mano en trazo de tinta, color panela o arena sobre fondo oscuro, ligeramente imperfectos: italiana, filtro, prensa, espresso y la bolsa del mes. Se usan donde el usuario tiene que decidir (método y molienda) y en los mensajes de ayuda. Los estados de la cuenta (pausado, saltado, enviado) y la línea del mes (sábado límite → lunes tueste → martes envío) mantienen pictogramas de línea fina, sencillos y sin decoración.
+**Ilustración.** Dibujos a mano en trazo de tinta espresso sobre crema (o panela sobre las bandas espresso), ligeramente imperfectos: italiana, filtro, prensa, espresso y la bolsa del mes. Se usan donde el usuario tiene que decidir (método y molienda) y en los mensajes de ayuda. Los estados de la cuenta (pausado, saltado, enviado) y la línea del mes (sábado límite → lunes tueste → martes envío) mantienen pictogramas de línea fina, sencillos y sin decoración.
 
 ## 7. Tono
 
@@ -68,38 +67,51 @@ Se mantiene la claridad de Tueste de lunes: lo importante primero, el precio con
 
 ## 9. Lo que no hacemos
 
-- Fondos negros puros ni luz dura cenital en toda la web.
+- Fondos blancos ni negros puros, ni luz dura cenital.
+- Fondos oscuros en toda la página: lo oscuro va en bandas espresso.
 - Rojo en precios, etiquetas de oferta o fechas.
 - La tipografía Young Serif.
 - Fotos de origen en la portada o tapando el producto.
 
 ## 10. Próxima entrega
 
-Como pidió Marta, la próxima entrega aplica esta dirección a la **portada** y a una **ficha de café** de muestra, para ver convivir el bodegón oscuro con los dibujos a mano.
+Como pidió Marta, la próxima entrega aplica esta dirección a la **portada** y a una **ficha de café** de muestra, para ver convivir el bodegón sobre crema con los dibujos a mano y las bandas espresso.
 
 ## 11. Prompt para el moodboard
 
-> Lo dejo en inglés porque los generadores de imagen suelen responder mejor así.
+Prompt para Gemini. Lo dejo en inglés porque los generadores de imagen suelen responder mejor así. Pide un collage en cuadrícula de 3 × 3, describe cada pieza, nombra los colores con palabras y no con códigos, fija el estilo fotográfico, lista lo que hay que evitar y prohíbe cualquier texto escrito.
+
+Los colores siguen la [paleta](paleta-de-color-web.md): Crema natural y Crema honda de fondo, Espresso para el texto y las bandas, Verde oliva para el origen, Panela para la fecha de tueste y Terracota cocida solo en un detalle. La tipografía (Bricolage Grotesque, Figtree e IBM Plex Mono) no aparece como letras, porque el moodboard no lleva texto. Se traslada a las formas: bloques rotundos, esquinas suavemente redondeadas y el ritmo de filas de una etiqueta de lote.
 
 ```text
-Create a brand moodboard as a tidy collage arranged in a clean 3x3 grid of nine equal square tiles, separated by thin dark gutters. Theme: a small, independent specialty coffee roaster with an honest and clear identity built around roast-day labels, where clean product photography is the hero and warm hand-drawn touches make it feel close and human. Overall mood: clean, warm, frank, crafted, generous negative space, dark but never cold.
+Create a square brand moodboard image (1:1) for a small, independent specialty coffee roaster. Arrange it as a tidy collage in a clean 3x3 grid of nine equal square tiles, separated by thin warm cream gutters, with a slightly wider cream margin around the whole grid.
+
+Brand mood: clean, warm, frank and crafted. A homely kitchen table rather than a café chain. Light and airy but never cold or clinical. Generous negative space, one idea per tile. The roast date (roasted on Monday, shipped on Tuesday) is the heart of the brand.
+
+Graphic language: confident and slightly chunky like a modern grotesque roast label, friendly with softly rounded corners, and orderly like the evenly spaced rows of a coffee lot label. Express this only through shapes, proportions and layout, never through letters.
 
 Tiles:
-1. Two matte dark coffee bags of different sizes standing side by side on a dark walnut wood surface, soft warm side light, clean composition with lots of empty space around them, clearly showing the size difference, no lettering.
-2. Five small heaps of ground coffee in a row, from whole bean to very fine, on dark kraft paper, shot from directly above, soft warm light.
-3. An open dark kraft shipping box seen from above, with a coffee bag and paper filters neatly inside, on a dark wooden table.
-4. Hand-drawn ink illustrations of home coffee makers (moka pot, pour-over dripper, French press, espresso cup) in warm golden ochre lines, slightly imperfect, on a deep warm brown background.
-5. A roaster in a small workshop pouring freshly roasted beans into a cooling tray, warm natural light, a little smoke rising, candid and unposed.
-6. A single cup of freshly brewed coffee next to a moka pot on a dark wooden table, warm side light, calm and clean, plenty of negative space.
-7. Weathered hands of a coffee farmer holding ripe coffee cherries, documentary style, shallow depth of field, warm and slightly desaturated.
-8. A minimal timeline diagram made of thin warm sand-coloured dots and lines on a dark brown background, with one dot highlighted in golden ochre, no numbers or words.
-9. Abstract colour swatch tile: flat blocks in the brand colours arranged like a roast label grid, with one small block in terracotta red.
+1. Two matte espresso-brown coffee bags, one small and one large, standing side by side on raw natural linen. Soft warm side light from the left with gentle visible shadows. Lots of empty space around them; the size difference is obvious. Bags are plain, with no print.
+2. Five small heaps of coffee in a row on light kraft paper, from whole beans to very fine powder, shot from directly above. Soft warm light, even spacing, like a tidy specimen row.
+3. An open light kraft shipping box seen from above on a medium-tone wooden table. Inside, a plain espresso-brown coffee bag and a stack of paper filters, neatly placed.
+4. Hand-drawn ink illustrations of four home coffee makers (moka pot, pour-over dripper, French press, small espresso cup) in deep espresso-brown lines on warm cream paper. Slightly imperfect, confident strokes, evenly spaced like a friendly chooser.
+5. A roaster in a small workshop pouring freshly roasted beans from the drum into a round cooling tray. Candid and unposed, warm natural light, a little smoke. This is the darkest tile: deep shadows and warm highlights, framed like a dark espresso-brown band.
+6. A single cup of freshly brewed coffee in a matte stoneware cup next to a moka pot, on a linen tablecloth. Warm side light, calm, plenty of negative space.
+7. Weathered hands of a coffee farmer holding ripe red coffee cherries. Documentary style, shallow depth of field, warm and slightly desaturated. A green leafy background softly out of focus.
+8. A minimal timeline on a deep espresso-brown band: a thin warm cream line with three small cream dots, one of them a larger dot in golden cane-sugar ochre. Flat graphic design, no numbers or words.
+9. A flat roast-label composition: mostly warm cream, with a slightly deeper cream panel, a rounded rectangle stamp in golden cane-sugar ochre, a thin column of evenly spaced espresso-brown horizontal rules like blank data rows on a lot label, a small muted olive-green tag, and one very small block of deep baked terracotta. Flat colour, no letters.
 
-Colours, described in words: warm dark roasted-coffee brown as the dominant tone, slightly lighter coffee-bean brown for panels, warm sand for highlights and lines, golden cane-sugar ochre for illustrations and dates, a muted leaf green used sparingly, and a soft cherry-terracotta red used only in one small accent.
+Colours, described in words:
+- Warm natural cream as the dominant background of the whole moodboard, and a slightly deeper honey-tinted cream for panels.
+- Deep espresso brown for drawings, coffee bags, lines and the dark band.
+- Muted olive green, used sparingly for origin details.
+- Golden cane-sugar ochre, only for the roast-date stamp and the highlighted dot.
+- Deep baked terracotta, a calm brick red rather than a bright red, in one tiny accent only.
+Rough balance: about two thirds cream, a quarter espresso brown, and small touches of olive, ochre and terracotta.
 
-Photography style: clean product photography on dark warm surfaces, soft warm side light, gentle shadows, high sharpness on the product, generous negative space, honest and explanatory, objects at true relative scale; supporting documentary shots of the roastery and coffee farms with natural warm light.
+Photography style: clean, sharp product photography on light warm surfaces (raw linen, light kraft paper, matte stoneware, medium-tone wood). Soft warm side light with present but gentle shadows. Products at true relative scale, honest and explanatory, with generous negative space. The coffee bags and the coffee itself are the main dark shapes. Supporting documentary shots of the roastery and the coffee farm use natural warm light and real, unposed people.
 
-Avoid: pure black backgrounds, hard overhead studio light, cold industrial or tech aesthetics, white or light backgrounds, bright minimalist Scandinavian aesthetics, corporate coffee chain look, sale banners or promotional styling, stock photography, posed models, retro 1970s styling, glossy luxury look, gradients, Colombian souvenir clichés (hats, mules, flags), oversaturated colours.
+Avoid: pure white backgrounds, cold greys, flat shadowless light, bright Scandinavian minimalism (pale wood, marble, glossy white ceramics), dark moody low-key backgrounds across the whole board, cold industrial or tech aesthetics, corporate coffee-chain look, sale banners or promotional styling, stock photography, posed models, retro 1970s styling, glossy luxury look, gradients, neon or oversaturated colours, bright red, Colombian souvenir clichés (hats, mules, flags).
 
-Do not include any written text, letters, numbers, logos or labels anywhere in the image.
+Do not include any written text, letters, numbers, logos, brand marks or labels with writing anywhere in the image.
 ```

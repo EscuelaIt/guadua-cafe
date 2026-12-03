@@ -9,20 +9,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --color-principal: #E26A4E;
-    --color-principal-hover: #EB7E60;
-    --color-secundario: #C99A3B;
-    --color-acento: #7C9A62;
-    --color-fondo: #241D18;
-    --color-superficie: #30271F;
-    --color-texto: #E4D9C6;
-    --color-texto-secundario: #B5A891;
-    --color-exito: #8DB872;
-    --color-aviso: #EBC15E;
-    --color-error: #EC7F86;
+    --color-accion: #80361E;            /* Terracota cocida */
+    --color-accion-hover: #6A2C19;
+    --color-accion-pulsado: #5E2716;
+    --color-secundario: #55612D;        /* Verde oliva */
+    --color-acento: #C99A3B;            /* Panela */
+    --color-fondo: #F3EADA;             /* Crema natural */
+    --color-superficie: #E8DAC2;        /* Crema honda */
+    --color-texto: #2B1D16;             /* Espresso */
+    --color-texto-secundario: #64503F;  /* Espresso suave */
+    --color-fondo-oscuro: #2B1D16;      /* Espresso, bandas */
+    --color-accion-sobre-oscuro: #E59876;
+    --color-accion-sobre-oscuro-hover: #EAA584;
+    --color-secundario-sobre-oscuro: #A3AD6B;
+    --color-texto-sobre-oscuro: #F3EADA;
+    --color-exito: #2D6544;             /* Cafetal */
+    --color-aviso: #7E520A;             /* Miel */
+    --color-error: #9A2D48;             /* Grosella */
 
-    --linea: rgba(228, 217, 198, 0.16);
-    --linea-fuerte: rgba(228, 217, 198, 0.28);
+    --linea: rgba(43, 29, 22, 0.14);
+    --linea-fuerte: rgba(43, 29, 22, 0.26);
     --radio: 10px;
 
     --fuente-titulos: "Bricolage Grotesque", Georgia, serif;
@@ -35,7 +41,7 @@
     --texto-cifra: clamp(2.5rem, 2.086rem + 1.768vw, 3.5rem);
     --texto-base: 1.0625rem;
     --texto-pequeno: 0.875rem;
-    --texto-boton: 1.0625rem;
+    --texto-boton: 1.125rem;
     --texto-dato: 0.9375rem;
   }
   @media (min-width: 1024px) {
@@ -56,7 +62,6 @@
     font-family: var(--fuente-texto);
     font-size: var(--texto-base);
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
   }
 
   .pagina {
@@ -88,7 +93,7 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-texto-secundario);
+    color: var(--color-secundario);
     margin-bottom: 20px;
     line-height: 1.4;
   }
@@ -199,7 +204,7 @@
   .selector button:focus-visible,
   .boton:focus-visible,
   .boton-sec:focus-visible {
-    outline: 2px solid var(--color-secundario);
+    outline: 2px solid var(--color-texto);
     outline-offset: 2px;
   }
 
@@ -245,25 +250,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
+    min-height: 52px;
     padding: 12px 26px;
     border: 0;
     border-radius: 8px;
-    background: var(--color-principal);
+    background: var(--color-accion);
     color: var(--color-fondo);
     font: 600 var(--px, 18px)/1.2 var(--fuente-texto);
     letter-spacing: 0.01em;
     cursor: pointer;
     transition: background 0.15s;
   }
-  .boton:hover { background: var(--color-principal-hover); }
+  .boton:hover { background: var(--color-accion-hover); }
+  .boton:active { background: var(--color-accion-pulsado); }
 
   .boton-sec {
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
+    min-height: 52px;
     padding: 12px 24px;
-    border: 1.5px solid var(--color-secundario);
+    border: 1.5px solid var(--color-texto);
     border-radius: 8px;
     background: transparent;
     color: var(--color-texto);
@@ -280,8 +286,31 @@
     gap: 4px 20px;
   }
   .ficha-dato dt { color: var(--color-texto-secundario); }
-  .ficha-dato dd.fecha { color: var(--color-secundario); }
-  .ficha-dato dd.origen { color: var(--color-acento); }
+  .ficha-dato dd.origen { color: var(--color-secundario); }
+  /* La fecha de tueste va en sello: relleno panela con texto espresso */
+  .ficha-dato dd.fecha {
+    justify-self: start;
+    background: var(--color-acento);
+    color: var(--color-texto);
+    padding: 0 8px;
+    border-radius: 4px;
+  }
+
+  /* Banda espresso: para ver la tipografía sobre un bloque oscuro */
+  .banda {
+    margin-top: 40px;
+    background: var(--color-fondo-oscuro);
+    color: var(--color-texto-sobre-oscuro);
+    border-radius: var(--radio);
+    padding: 40px 32px;
+    display: grid;
+    gap: 16px;
+  }
+  .banda .antetitulo { color: var(--color-secundario-sobre-oscuro); margin-bottom: 0; }
+  .banda__fecha { font-family: var(--fuente-mono); font-size: var(--texto-dato); color: var(--color-acento); }
+  .banda .boton { background: var(--color-accion-sobre-oscuro); color: var(--color-texto); justify-self: start; }
+  .banda .boton:hover { background: var(--color-accion-sobre-oscuro-hover); }
+  .banda .boton:focus-visible { outline-color: var(--color-texto-sobre-oscuro); }
 
   .nota-escala {
     margin-top: 20px;
@@ -317,7 +346,7 @@
   .caja--mal .caja__etiqueta .mono { color: var(--color-error); }
 
   .rejilla {
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--paso) - 1px), rgba(201,154,59,0.22) calc(var(--paso) - 1px), rgba(201,154,59,0.22) var(--paso));
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--paso) - 1px), rgba(43,29,22,0.12) calc(var(--paso) - 1px), rgba(43,29,22,0.12) var(--paso));
   }
 
   /* ---------- Caracteres ---------- */
@@ -454,7 +483,7 @@
   <section class="bloque" aria-labelledby="t-pesos">
     <p class="antetitulo">1 · Familias y pesos</p>
     <h2 class="seccion-titulo" id="t-pesos">Tres fuentes, tres pesos como máximo</h2>
-    <p class="intro">Nada de pesos de 300 o menos: sobre el tostado oscuro los trazos finos pierden contraste. Bricolage Grotesque nunca baja de 22 px.</p>
+    <p class="intro">Nada de pesos de 300 o menos: sobre crema los trazos finos pierden contraste y el texto se ve lavado. Bricolage Grotesque nunca baja de 22 px.</p>
 
     <div class="familias">
       <article class="familia">
@@ -543,10 +572,10 @@
         <p class="nivel__muestra m-pequeno">Envío incluido a toda la península. Las Baleares, Canarias, Ceuta y Melilla tienen un suplemento que te indicamos antes de pagar.</p>
       </div>
 
-      <div class="nivel" data-movil="17" data-escritorio="18">
+      <div class="nivel" data-movil="18" data-escritorio="18">
         <div class="nivel__meta">
           <span class="nivel__nombre">Botones</span>
-          <span class="nivel__datos">Figtree 600<br><strong class="px">18 px</strong> · línea 1,2<br>alto mínimo 48 px</span>
+          <span class="nivel__datos">Figtree 600<br><strong class="px">18 px</strong> · línea 1,2<br>alto mínimo 52 px</span>
         </div>
         <div class="nivel__muestra botones">
           <button type="button" class="boton">Elige tu café</button>
@@ -571,18 +600,26 @@
           <dt>Origen</dt><dd class="origen">Huila, Colombia</dd>
           <dt>Proceso</dt><dd>Lavado</dd>
           <dt>Altitud</dt><dd>1.750 m</dd>
-          <dt>Tueste</dt><dd class="fecha">Lunes 1 dic. 2026</dd>
+          <dt>Tueste</dt><dd class="fecha">Lunes 7 dic. 2026</dd>
         </dl>
       </div>
     </div>
     <p class="nota-escala">En escritorio cada nivel es aproximadamente 1,5 veces el anterior. En móvil el salto baja a ≈1,35 para que el H1 no ocupe media pantalla.</p>
+
+    <div class="banda" aria-label="Ejemplo de tipografía sobre una banda espresso">
+      <p class="antetitulo">Café del mes · Huila, Colombia</p>
+      <h3 class="m-h2" style="--px: 40px;">Tostado el lunes, enviado el martes</h3>
+      <p class="m-texto" style="--px: 18px;">En las bandas espresso la escala es la misma. Solo cambia el color: texto crema, antetítulos en oliva claro y fechas en panela.</p>
+      <p class="banda__fecha">Próximo tueste · lunes 4 ene. 2027</p>
+      <button type="button" class="boton">Suscribirme · 14 €/mes</button>
+    </div>
   </section>
 
   <!-- 3. Interlineado -->
   <section class="bloque" aria-labelledby="t-linea">
     <p class="antetitulo">3 · Altura de línea</p>
     <h2 class="seccion-titulo" id="t-linea">Titulares apretados, texto con aire</h2>
-    <p class="intro">Los titulares van a 1,05–1,1 para que dos líneas se lean como una sola idea. El texto corrido va a 1,6: sobre fondo oscuro el texto claro «brilla» y pide más espacio.</p>
+    <p class="intro">Los titulares van a 1,05–1,1 para que dos líneas se lean como una sola idea. El texto corrido va a 1,6: con líneas de unos 66 caracteres, el ojo encuentra sin esfuerzo el principio de la siguiente.</p>
 
     <div class="interlineado">
       <div class="caja">
@@ -609,7 +646,7 @@
         <tbody>
           <tr><td>H1 · H2</td><td class="mono">1,05 · 1,1</td><td>Bricolage tiene ascendentes cortos. Con más, un titular de dos líneas parece dos frases.</td></tr>
           <tr><td>H3</td><td class="mono">1,2</td><td>Una o dos líneas que conviven con texto.</td></tr>
-          <tr><td>Texto corrido</td><td class="mono">1,6</td><td>Lectura cómoda sobre fondo oscuro, con 60–72 caracteres por línea.</td></tr>
+          <tr><td>Texto corrido</td><td class="mono">1,6</td><td>Lectura cómoda con 60–72 caracteres por línea.</td></tr>
           <tr><td>Texto pequeño y datos</td><td class="mono">1,5</td><td>Líneas cortas.</td></tr>
           <tr><td>Botones</td><td class="mono">1,2</td><td>Una línea. La altura la da el relleno.</td></tr>
         </tbody>
@@ -666,7 +703,7 @@
   <section class="bloque" aria-labelledby="t-legibilidad">
     <p class="antetitulo">5 · Tamaños pequeños</p>
     <h2 class="seccion-titulo" id="t-legibilidad">Legibilidad en pequeño</h2>
-    <p class="intro">Cada fuente de 12 a 16 px en Arena apagada sobre el fondo, que es el caso más exigente de la web.</p>
+    <p class="intro">Cada fuente de 12 a 16 px en Espresso suave sobre Crema honda, que es el caso más exigente de la web.</p>
 
     <div class="legibilidad">
       <div class="caso caja">
@@ -699,7 +736,7 @@
           <div><span>15</span><span style="font-size: 15px; color: var(--color-texto);">Huila · 1.750 m · 14,00 €</span></div>
           <div><span>16</span><span style="font-size: 16px; color: var(--color-texto);">Huila · 1.750 m · 14,00 €</span></div>
         </div>
-        <p class="desc">Fina y de ojo medio: a 13 px o menos, sobre Grano, pierde fuerza. Mínimo 15 px y peso 400 o 500. Si en la ficha de café se ve débil, se cambia por Red Hat Mono.</p>
+        <p class="desc">Fina y de ojo medio: a 13 px o menos, en Espresso suave sobre crema, se ve lavada. Mínimo 15 px y peso 400 o 500. Si en la ficha de café se ve débil, se cambia por Red Hat Mono.</p>
       </div>
     </div>
 
@@ -710,20 +747,20 @@
           <dt>Origen</dt><dd class="origen">Huila, Colombia</dd>
           <dt>Proceso</dt><dd>Lavado</dd>
           <dt>Altitud</dt><dd>1.750 m</dd>
-          <dt>Tueste</dt><dd class="fecha">Lunes 1 dic. 2026</dd>
+          <dt>Tueste</dt><dd class="fecha">Lunes 7 dic. 2026</dd>
         </dl>
       </div>
       <div class="caja" style="border-color: var(--color-secundario);">
-        <h3>Alternativa: Red Hat Mono · 13 px</h3>
+        <h3>Sustituta: Red Hat Mono · 13 px</h3>
         <dl class="ficha-dato" style="font-family: 'Red Hat Mono', monospace;">
           <dt>Origen</dt><dd class="origen">Huila, Colombia</dd>
           <dt>Proceso</dt><dd>Lavado</dd>
           <dt>Altitud</dt><dd>1.750 m</dd>
-          <dt>Tueste</dt><dd class="fecha">Lunes 1 dic. 2026</dd>
+          <dt>Tueste</dt><dd class="fecha">Lunes 7 dic. 2026</dd>
         </dl>
       </div>
     </div>
-    <p class="nota-escala">Red Hat Mono mantiene el aire de etiqueta sobria, sin sonar a código, y tiene el ojo más grande: a 15 px se lee como Plex Mono a 16–17 px. Es variable (300–700) e incluye ñ, tildes, ¿ y ¡. Se usaría con los mismos pesos y tamaños. Bricolage y Figtree no necesitan alternativa.</p>
+    <p class="nota-escala">Red Hat Mono mantiene el aire de etiqueta sobria, sin sonar a código, y tiene el ojo más grande: a 15 px se lee como Plex Mono a 16–17 px. Es variable (300–700) e incluye ñ, tildes, ¿ y ¡. Se usaría con los mismos pesos y tamaños. Bricolage y Figtree no necesitan sustituta.</p>
   </section>
 
   <!-- 6. Código -->
@@ -743,7 +780,7 @@
   --texto-h3: clamp(1.375rem, 1.22rem + 0.663vw, 1.75rem);   /* 22 → 28 px */
   --texto-base: 1.0625rem;   /* 17 px → 18 px desde 1024 px */
   --texto-pequeno: 0.875rem; /* 14 px → 15 px desde 1024 px */
-  --texto-boton: 1.0625rem;  /* 17 px → 18 px desde 1024 px */
+  --texto-boton: 1.125rem;   /* 18 px en todos los tamaños */
 
   --linea-titulo: 1.1;
   --linea-texto: 1.6;

@@ -19,7 +19,7 @@ Archivos listos para copiar a la **raíz** de la web (para que respondan en `/fa
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#241D18">
+<meta name="theme-color" content="#F3EADA">
 ```
 
 Si los archivos no van en la raíz, cambia las rutas aquí y también en `site.webmanifest`.

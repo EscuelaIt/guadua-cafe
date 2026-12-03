@@ -16,7 +16,8 @@ Reglas generales:
 
 - Bricolage Grotesque **nunca baja de 22 px**. Por debajo pierde su gracia y se lee peor que Figtree.
 - IBM Plex Mono **solo para datos**, nunca para frases. Si algo se lee como una frase, va en Figtree.
-- El texto va siempre en Arena o Arena apagada sobre fondo oscuro. Nada de pesos finos (300 o menos): sobre fondo oscuro los trazos finos «se comen» y pierden contraste.
+- El texto va siempre en Espresso o Espresso suave sobre Crema natural o Crema honda. Nada de pesos finos (300 o menos): sobre crema los trazos finos pierden contraste y, en tamaños pequeños, el texto se ve lavado.
+- Titulares y precios van en Espresso. Antetítulos y datos de origen, en Verde oliva. La fecha de tueste («Tostado el lunes 7 dic.») va en un sello Panela con texto Espresso. Los colores están en la [paleta de color para web](paleta-de-color-web.md).
 
 ## 1. Pesos
 
@@ -47,7 +48,7 @@ Bricolage Grotesque es variable y tiene eje de **tamaño óptico** (`opsz` 12–
 | **400** | Regular | Datos de lote: origen, finca, proceso, altitud, tueste, fecha |
 | **500** | Medium | Cifras de las tablas de planes y cabeceras de tabla |
 
-Con dos pesos basta. El 300 (Light) queda descartado: sobre el tostado oscuro y a tamaño de dato es demasiado fino.
+Con dos pesos basta. El 300 (Light) queda descartado: a tamaño de dato es demasiado fino y sobre crema se ve gris y lavado.
 
 ## 2. Escala de tamaños
 
@@ -60,7 +61,7 @@ En píxeles. «Móvil» es el valor a 375 px de ancho y «Escritorio» el valor 
 | **H3** | Bricolage 500 | 22 px | 28 px | 1,2 | 0 |
 | **Texto** | Figtree 400 | 17 px | 18 px | 1,6 | 0 |
 | **Texto pequeño** | Figtree 400 | 14 px | 15 px | 1,5 | 0,01 em |
-| **Botones** | Figtree 600 | 17 px | 18 px | 1,2 | 0,01 em |
+| **Botones** | Figtree 600 | 18 px | 18 px | 1,2 | 0,01 em |
 
 Estilos de apoyo (no son parte de la escala, pero aparecen en la web):
 
@@ -72,8 +73,8 @@ Estilos de apoyo (no son parte de la escala, pero aparecen en la web):
 
 Por qué estos números:
 
-- **Texto a 17–18 px.** La base de 16 px del navegador se queda pequeña para Figtree sobre fondo oscuro y para Nuria, que lee las condiciones con calma. 17 px en móvil ya es la base que usa `colores.html`.
-- **Botones a 17 px como mínimo.** La paleta pide Figtree semibold a 17 px o más en el botón principal. En móvil el botón ocupa todo el ancho y mide al menos 48 px de alto.
+- **Texto a 17–18 px.** La base de 16 px del navegador se queda pequeña para leer con comodidad textos largos (la historia de la finca, las condiciones) y para Nuria, que lee las condiciones con calma. 17 px en móvil ya es la base que usa `colores.html`.
+- **Botones a 18 px en todos los tamaños.** La paleta pide Figtree semibold a 18 px en el botón principal, también en móvil: es la acción más importante de la pantalla. En móvil el botón ocupa todo el ancho y mide al menos 52 px de alto.
 - **Texto pequeño nunca por debajo de 14 px.** Es para notas («envío incluido», «puedes pausarla cuando quieras»). Lo que importa no va en pequeño.
 - **Saltos entre niveles claros.** En escritorio cada nivel es aproximadamente 1,5 veces el anterior. En móvil el salto se reduce (≈1,35) para que un H1 no ocupe media pantalla.
 
@@ -83,7 +84,7 @@ Por qué estos números:
 |---|---|---|
 | **Titulares** (H1, H2) | **1,05–1,1** | Bricolage tiene mayúsculas y ascendentes cortos. Con más interlineado los titulares de dos líneas se separan y parecen dos frases. |
 | Subtítulos (H3) | 1,2 | Suelen ser de una o dos líneas y conviven con texto. |
-| **Texto corrido** | **1,6** | Cómodo sobre fondo oscuro, donde el texto claro «brilla» y pide más aire. Ancho de línea entre 60 y 72 caracteres (`max-width: 66ch`). |
+| **Texto corrido** | **1,6** | Lectura cómoda: con líneas largas, el aire ayuda a encontrar el principio de la siguiente. Ancho de línea entre 60 y 72 caracteres (`max-width: 66ch`). |
 | Texto pequeño y datos | 1,5 | Algo más apretado porque son líneas cortas. |
 | Botones | 1,2 | Una sola línea. La altura la da el relleno, no el interlineado. |
 
@@ -119,20 +120,20 @@ Un aviso práctico: si alguna vez se carga la fuente con el parámetro `&text=` 
 | Fuente | ¿Problemas en pequeño? | Qué hacemos |
 |---|---|---|
 | **Bricolage Grotesque** | Sí, por debajo de 20 px. Sus terminales recortados y sus formas estrechas se emborronan. | No se usa en pequeño. El mínimo es 22 px (H3). En tamaños pequeños siempre va Figtree. |
-| **Figtree** | No. Ojo grande, formas abiertas y buen espaciado. Se lee bien a 14 px sobre fondo oscuro. | Se mantiene. Solo hay que evitar el 300 y no bajar de 14 px. |
-| **IBM Plex Mono** | Algo. Es fina y de ojo medio: a 13 px o menos, en Arena apagada sobre Grano, los trazos pierden fuerza. | Se mantiene con dos condiciones: **mínimo 15 px** y **peso 400 o 500**. Si en las pruebas de la ficha de café se sigue viendo débil, se cambia por la alternativa. |
+| **Figtree** | No. Ojo grande, formas abiertas y buen espaciado. Se lee bien a 14 px en Espresso suave sobre crema. | Se mantiene. Solo hay que evitar el 300 y no bajar de 14 px. |
+| **IBM Plex Mono** | Algo. Es fina y de ojo medio: a 13 px o menos, en Espresso suave sobre Crema honda, los trazos pierden fuerza y se ve lavada. | Se mantiene con dos condiciones: **mínimo 15 px** y **peso 400 o 500**. Si en las pruebas de la ficha de café se sigue viendo débil, se cambia por la sustituta. |
 
-### Alternativa para IBM Plex Mono: Red Hat Mono
+### Sustituta para IBM Plex Mono: Red Hat Mono
 
 Si los datos de lote se leen mal en móvil, la sustituta es **[Red Hat Mono](https://fonts.google.com/specimen/Red+Hat+Mono)**:
 
 - Mismo estilo: monoespaciada sobria y técnica, de aire «etiqueta», sin el tono de código de programación de otras monos.
 - **Ojo más grande** que Plex Mono, así que a 15 px se lee como Plex a 16–17 px.
-- Trazo algo más firme, que aguanta mejor sobre fondo oscuro.
+- Trazo algo más firme, que mantiene el contraste en tamaños pequeños sobre crema.
 - Es variable (300–700) e incluye ñ, tildes, ¿ y ¡.
 - Se usaría con los mismos pesos (400 y 500) y los mismos tamaños.
 
-Para Bricolage Grotesque y Figtree no hace falta alternativa. Bricolage no se usa en pequeño, y Figtree ya es la opción legible.
+Para Bricolage Grotesque y Figtree no hace falta sustituta. Bricolage no se usa en pequeño, y Figtree ya es la opción legible.
 
 ## 6. Implementación
 
@@ -174,7 +175,7 @@ Solo se cargan los pesos de este documento. `display=swap` muestra el texto con 
   /* Texto, botones y datos (móvil) */
   --texto-base: 1.0625rem;  /* 17 px */
   --texto-pequeno: 0.875rem;/* 14 px */
-  --texto-boton: 1.0625rem; /* 17 px */
+  --texto-boton: 1.125rem;  /* 18 px */
   --texto-dato: 0.9375rem;  /* 15 px */
 
   /* Alturas de línea */

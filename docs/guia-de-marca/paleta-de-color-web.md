@@ -1,12 +1,16 @@
 # Paleta de color para web · Guadua Café
 
-> Documento de la guía de marca. Desarrolla la paleta de la [dirección final · Tueste de lunes, versión de casa](direccion-final-tueste-de-lunes.md) para usarla en la web.
+> Documento de la guía de marca y **referencia única de color**: si otro documento no coincide con este, manda este. Versión visual: [colores.html](colores.html). Parte de la [dirección final · Tueste de lunes, versión de casa](direccion-final-tueste-de-lunes.md).
 
 ## Punto de partida
 
-La web es oscura y cálida: fondos de café tostado, texto en arena y nunca blanco ni negro puro. El color se usa con moderación. La terracota es solo para la acción principal, la panela para fechas y dibujos, y el resto lo hacen la tipografía y el espacio.
+La web es **clara y cálida**: fondo crema de mesa de casa, texto en espresso y nunca blanco ni negro puro. Lo oscuro existe, pero en **bandas espresso** con intención (cabecera, pie, línea del mes, bloque de suscripción), no como fondo general.
 
-Respecto a la dirección final hay un ajuste: **la terracota se aclara un poco** (de `#D4573F` a `#E26A4E`). Con el tono original, el texto del botón se quedaba en 4,1:1 y solo cumplía AA como texto grande. Con el nuevo llega a 5,1:1, así que el botón se lee bien a cualquier tamaño y sigue siendo la misma cereza terracota.
+La paleta parte de la propuesta del diseñador (Espresso, Crema, Terracota y Verde oliva) y la ordena con los **roles** de siempre: acción, secundario, acento, neutros y estados. Las variables CSS nombran el rol (para qué sirve) y la guía da a cada color un nombre de marca (cómo se llama). Así, si un tono cambia, el código no.
+
+El color se usa con moderación. La terracota es solo para la acción que lleva a comprar, el oliva para el origen y los enlaces, la panela para las fechas, y el resto lo hacen la tipografía, el espresso y el espacio.
+
+Proporción aproximada en una pantalla: **crema 65 %** (natural y honda), **espresso 25 %**, **oliva 5 %**, **terracota 3 %**, **panela 2 %**.
 
 ## 1. La paleta
 
@@ -14,33 +18,47 @@ Respecto a la dirección final hay un ajuste: **la terracota se aclara un poco**
 
 | Rol | Nombre | Hex | Para qué se usa |
 |---|---|---|---|
-| **Principal** | Cereza terracota | `#E26A4E` | **Solo** el botón principal de cada pantalla («Elige tu café», «Suscribirme», «Confirmar cambios»). No se usa en precios, fechas, etiquetas ni textos. |
-| **Secundario** | Panela | `#C99A3B` | Fecha de tueste, sábado límite, dibujos a mano de las cafeteras, subrayado de enlaces, borde del botón secundario y anillo de foco. |
-| **Acento** | Verde hoja | `#7C9A62` | Detalles de origen y arraigo: datos de finca y región en la ficha de cada café, sello de lote y página del tostadero. En poca cantidad y nunca en mensajes de estado. |
+| **Acción** | Terracota cocida | `#80361E` | **Solo** lo que lleva a comprar: el botón principal de cada pantalla («Elige tu café», «Suscribirme», «Confirmar cambios»), el contador del carrito y la etiqueta «Recomendado». Nunca en precios, fechas, titulares ni textos. Hover `#6A2C19`, pulsado `#5E2716`. |
+| **Secundario** | Verde oliva | `#55612D` | El «de dónde»: datos de finca y región, sello de lote, antetítulos, subrayado de enlaces y varas del logotipo. Nunca en botones ni en mensajes de estado. |
+| **Acento** | Panela | `#C99A3B` | El «cuándo»: **relleno** del sello de fecha de tueste y del sábado límite, siempre con texto espresso encima. Sobre bandas espresso, también fechas, punto activo de la línea del mes y dibujos a mano. **Nunca como texto ni como línea sobre crema.** |
+
+¿Por qué la panela, si el diseñador no la incluía? Porque separa dos cosas que la marca quiere contar por separado: **cuándo** se tuesta (panela) y **de dónde** viene (oliva). Si las dos van en oliva, la fecha de tueste, que es el mensaje más propio de Guadua, se pierde entre los datos de origen.
 
 ### Neutros
 
 | Rol | Nombre | Hex | Para qué se usa |
 |---|---|---|---|
-| **Fondo** | Tostado oscuro | `#241D18` | Fondo general de la web. Es también el color del texto del botón principal. |
-| **Superficie** | Grano | `#30271F` | Tarjetas, tablas de planes, ficha de café, área de socio, menús y modales. |
-| **Texto** | Arena | `#E4D9C6` | Texto principal, titulares y precios. Nunca se usa como fondo. |
+| **Fondo** | Crema natural | `#F3EADA` | Fondo general de la web. Texto sobre el botón principal y sobre las bandas espresso. Nunca se sustituye por blanco. |
+| **Superficie** | Crema honda | `#E8DAC2` | Tarjetas, tablas de planes, ficha de café, área de socio, formularios, menús y modales. |
+| **Texto** | Espresso | `#2B1D16` | Texto principal, titulares, precios, iconos, dibujos a mano sobre crema, logotipo en una tinta, anillo de foco y borde del botón secundario. |
+| **Fondo oscuro** | Espresso | `#2B1D16` | Las bandas: cabecera, pie, línea del mes y bloque de suscripción. Mismo color que el texto, con otra variable para que el código diga qué está haciendo. |
 
-Como apoyo del texto se mantiene **Arena apagada** (`#B5A891`) para texto secundario, notas, etiquetas de formulario y líneas finas. No cuenta como color de la paleta, es una variante de Arena.
+Como apoyo del texto se mantiene **Espresso suave** (`#64503F`) para texto secundario, notas, etiquetas de formulario y líneas finas. No cuenta como color de la paleta: es una variante de Espresso.
+
+### Variantes para bandas espresso
+
+Sobre espresso, la terracota cocida y el oliva no se leen (1,9:1 y 2,4:1). Por eso cada rol tiene su versión **sobre oscuro**. No son colores nuevos de la paleta, sino el mismo rol aclarado.
+
+| Rol | Nombre | Hex | Para qué se usa |
+|---|---|---|---|
+| Acción sobre oscuro | Terracota clara | `#E59876` | Botón principal dentro de una banda, con texto espresso. Hover `#EAA584`. |
+| Secundario sobre oscuro | Oliva claro | `#A3AD6B` | Origen, antetítulos y enlaces dentro de una banda. |
+| Acento sobre oscuro | Panela | `#C99A3B` | La panela no cambia: sobre espresso funciona como texto (6,3:1). |
+| Texto sobre oscuro | Crema natural | `#F3EADA` | Texto, titulares y varas del logotipo dentro de una banda. |
 
 ### Estados
 
 | Rol | Nombre | Hex | Para qué se usa |
 |---|---|---|---|
-| **Éxito** | Brote | `#8DB872` | Suscripción activa, cambio guardado, pedido enviado. |
-| **Aviso** | Maíz | `#EBC15E` | Suscripción pausada, envío saltado, «quedan 2 días para cambiar el café de este mes». |
-| **Error** | Grosella | `#EC7F86` | Errores de formulario, pago rechazado, suscripción cancelada. |
+| **Éxito** | Cafetal | `#2D6544` | Suscripción activa, cambio guardado, pedido enviado. |
+| **Aviso** | Miel | `#7E520A` | Suscripción pausada, envío saltado, «quedan 2 días para cambiar el café de este mes». |
+| **Error** | Grosella | `#9A2D48` | Errores de formulario, pago rechazado, suscripción cancelada. |
 
 Por qué estos tonos:
 
-- **Brote** es un verde de la misma familia que Verde hoja, pero más claro. Así «verde = todo bien» sigue funcionando y no se confunde con los datos de origen.
-- **Maíz** es más claro y amarillo que Panela, para que un aviso no se lea como una fecha de tueste.
-- **Grosella** tira a rosa y se separa de la terracota. Un error nunca se tiene que parecer al botón de comprar, y el rojo-naranja queda reservado para la acción.
+- **Cafetal** es un verde más frío y profundo que el oliva. «Verde = todo bien» sigue funcionando y no se confunde con los datos de origen.
+- **Miel** es un ocre oscuro que se lee como texto. La panela nunca es texto sobre crema, así que un aviso no se confunde con una fecha de tueste.
+- **Grosella** tira a vino y se separa de la terracota. Un error nunca se tiene que parecer al botón de comprar.
 - Los estados **nunca van solos**. Siempre llevan icono de línea fina y texto («Pausada hasta el 12 de enero»), para quien no distinga bien los colores.
 
 ## 2. Combinaciones de texto y fondo
@@ -51,72 +69,107 @@ Ratios calculados con la fórmula de contraste de WCAG 2.1. Referencias: **AA** 
 
 | Texto | Fondo | Contraste | Nivel | Uso |
 |---|---|---|---|---|
-| Arena `#E4D9C6` | Tostado oscuro `#241D18` | 11,9:1 | AAA | Texto principal, titulares y precios |
-| Arena `#E4D9C6` | Grano `#30271F` | 10,5:1 | AAA | Texto dentro de tarjetas y tablas |
-| Arena apagada `#B5A891` | Tostado oscuro `#241D18` | 7,1:1 | AAA | Texto secundario y notas |
-| Arena apagada `#B5A891` | Grano `#30271F` | 6,3:1 | AA | Notas en tarjetas y etiquetas de formulario |
-| Panela `#C99A3B` | Tostado oscuro `#241D18` | 6,5:1 | AA | Fecha de tueste, sábado límite, enlaces destacados |
-| Panela `#C99A3B` | Grano `#30271F` | 5,7:1 | AA | Fecha de tueste en la ficha y en el área de socio |
-| Verde hoja `#7C9A62` | Tostado oscuro `#241D18` | 5,3:1 | AA | Datos de origen |
-| Verde hoja `#7C9A62` | Grano `#30271F` | 4,6:1 | AA (justo) | Datos de origen en la ficha. Mejor en IBM Plex Mono a 16 px o más. |
-| Tostado oscuro `#241D18` | Panela `#C99A3B` | 6,5:1 | AA | Sello pequeño «Tostado el lunes 1 dic.» |
+| Espresso `#2B1D16` | Crema natural `#F3EADA` | 13,6:1 | AAA | Texto principal, titulares y precios |
+| Espresso `#2B1D16` | Crema honda `#E8DAC2` | 11,8:1 | AAA | Texto dentro de tarjetas y tablas |
+| Espresso suave `#64503F` | Crema natural | 6,4:1 | AA | Texto secundario y notas |
+| Espresso suave `#64503F` | Crema honda | 5,5:1 | AA | Notas en tarjetas y etiquetas de formulario |
+| Verde oliva `#55612D` | Crema natural | 5,6:1 | AA | Origen, antetítulos, enlaces |
+| Verde oliva `#55612D` | Crema honda | 4,9:1 | AA | Datos de origen en la ficha |
+| Espresso `#2B1D16` | Panela `#C99A3B` | 6,3:1 | AA | Sello «Tostado el lunes 7 dic.» y sábado límite |
+
+### Sobre bandas espresso
+
+| Texto | Fondo | Contraste | Nivel | Uso |
+|---|---|---|---|---|
+| Crema natural `#F3EADA` | Espresso `#2B1D16` | 13,6:1 | AAA | Texto y titulares en cabecera, pie y bandas |
+| Oliva claro `#A3AD6B` | Espresso | 6,8:1 | AA | Origen y antetítulos en bandas |
+| Panela `#C99A3B` | Espresso | 6,3:1 | AA | Fechas, línea del mes y dibujos a mano en bandas |
+| Espresso | Terracota clara `#E59876` | 7,0:1 | AAA | Texto del botón principal dentro de una banda |
 
 ### Estados
 
 | Texto | Fondo | Contraste | Nivel |
 |---|---|---|---|
-| Brote `#8DB872` | Tostado oscuro / Grano | 7,3:1 / 6,4:1 | AAA / AA |
-| Maíz `#EBC15E` | Tostado oscuro / Grano | 9,8:1 / 8,6:1 | AAA |
-| Grosella `#EC7F86` | Tostado oscuro / Grano | 6,3:1 / 5,5:1 | AA |
+| Cafetal `#2D6544` | Crema natural / Crema honda | 5,8:1 / 5,0:1 | AA |
+| Miel `#7E520A` | Crema natural / Crema honda | 5,7:1 / 4,9:1 | AA |
+| Grosella `#9A2D48` | Crema natural / Crema honda | 6,2:1 / 5,4:1 | AA |
 
-Los mensajes de estado van como texto de color sobre el fondo o la superficie, con un borde izquierdo del mismo color. No se usan cajas rellenas de color.
+Los mensajes de estado van como texto de color sobre la superficie, con un borde izquierdo del mismo color. No se usan cajas rellenas de color.
 
 ### Combinaciones que no usamos
 
 | Texto | Fondo | Contraste | Por qué |
 |---|---|---|---|
-| Arena `#E4D9C6` | Cereza terracota `#E26A4E` | 2,4:1 | No llega ni a texto grande. El botón lleva el texto en tostado oscuro. |
-| Cereza terracota | Cualquier fondo, como texto | — | La terracota es solo para el botón. Como texto parecería una oferta. |
-| Cualquier texto | Arena | — | La marca no usa fondos claros. |
+| Panela | Crema natural / Crema honda | 2,2:1 / 1,9:1 | No se lee. La panela sobre crema es solo relleno, con texto espresso encima. |
+| Terracota cocida | Espresso | 1,9:1 | Dentro de una banda se usa Terracota clara. |
+| Verde oliva | Espresso | 2,4:1 | Dentro de una banda se usa Oliva claro. |
+| Terracota cocida | Cualquier fondo, como texto | — | La terracota es solo para la acción. Como texto parecería una oferta. |
+| Cualquier color | Blanco `#FFFFFF` | — | La marca no usa blanco. El fondo más claro es Crema natural. |
 
 ## 3. El botón principal
 
+Tiene que dar confianza antes que llamar la atención. Un rojo vivo se asocia a alerta, oferta o error, así que la terracota se «cuece»: más profunda, menos roja y con el texto crema en 7,1:1.
+
 | Elemento | Colores | Contraste | Qué consigue |
 |---|---|---|---|
-| Botón sobre el fondo | Cereza terracota sobre Tostado oscuro | 5,1:1 | Destaca claramente (para elementos de interfaz basta con 3:1). Es la única mancha de color vivo en la pantalla. |
-| Botón sobre una tarjeta | Cereza terracota sobre Grano | 4,5:1 | Destaca también dentro de tablas de planes y fichas. |
-| Texto del botón | Tostado oscuro sobre Cereza terracota | 5,1:1 | Cumple AA para texto normal. Recomendado en Figtree semibold a 17 px o más. |
-| Hover y foco | Fondo `#EB7E60`, texto Tostado oscuro | 6,1:1 | Al pasar el ratón el botón se aclara un poco, sin cambiar de tono. El foco de teclado añade un anillo de 2 px en Panela separado 2 px del botón. |
+| Botón sobre el fondo | Terracota cocida sobre Crema natural | 7,1:1 | Es la única mancha de color intenso de la pantalla. |
+| Botón sobre una tarjeta | Terracota cocida sobre Crema honda | 6,2:1 | Destaca también en tablas de planes y fichas. |
+| Texto del botón | Crema natural sobre Terracota cocida | 7,1:1 | AAA. Figtree semibold a 18 px. |
+| Hover y pulsado | `#6A2C19` y `#5E2716`, texto crema | 8,9:1 y 9,9:1 | El botón **se oscurece**, nunca se aclara. |
+| Foco | Anillo Espresso de 2 px, separado 2 px | 13,6:1 | Sobre bandas, el anillo es crema. |
+| Desactivado | Fondo Crema honda, texto Espresso suave | 5,5:1 | Sin terracota: si no se puede pulsar, no vende. |
+| Botón en una banda | Terracota clara `#E59876`, texto Espresso | 7,0:1 | Hover `#EAA584`. |
 
 Para que el botón principal siga destacando:
 
 - Hay **un solo botón terracota por pantalla**, o por bloque si la página es larga.
-- El **botón secundario** es de contorno: borde de 1,5 px en Panela, texto en Arena y fondo transparente.
+- El **botón secundario** es de contorno: borde de 1,5 px en Espresso, texto Espresso y fondo transparente. En bandas, borde y texto crema.
+- Medidas: 52 px de alto mínimo, 28 px de margen lateral, texto que dice lo que pasa al pulsar («Suscribirme · 14 €/mes»).
+- En los botones que cobran, una **línea de tranquilidad** debajo («Sin permanencia · pausa o cancela cuando quieras»), en Figtree 14 px y Espresso suave.
 - Ningún otro elemento grande usa colores vivos cerca del botón: ni fotos con rojos saturados ni etiquetas de color.
 
-## 4. Variables CSS
+## 4. El color en el logotipo
+
+| Versión | Varas | Nudo | Nombre |
+|---|---|---|---|
+| **Principal, sobre crema** | Verde oliva `#55612D` | Terracota cocida `#80361E` | Espresso `#2B1D16` |
+| Sobre espresso | Crema natural `#F3EADA` | Terracota clara `#E59876` | Crema natural |
+| Una tinta | Espresso | Espresso | Espresso |
+
+El nudo terracota es la única excepción a «la terracota solo vende»: es el guiño comercial del logotipo y no compite con el botón por tamaño. El favicon usa la versión principal sobre una baldosa Crema natural.
+
+## 5. Variables CSS
 
 ```css
 :root {
   /* Marca */
-  --color-principal: #E26A4E;        /* Cereza terracota */
-  --color-principal-hover: #EB7E60;
-  --color-secundario: #C99A3B;       /* Panela */
-  --color-acento: #7C9A62;           /* Verde hoja */
+  --color-accion: #80361E;            /* Terracota cocida */
+  --color-accion-hover: #6A2C19;
+  --color-accion-pulsado: #5E2716;
+  --color-secundario: #55612D;        /* Verde oliva */
+  --color-acento: #C99A3B;            /* Panela */
 
   /* Neutros */
-  --color-fondo: #241D18;            /* Tostado oscuro */
-  --color-superficie: #30271F;       /* Grano */
-  --color-texto: #E4D9C6;            /* Arena */
-  --color-texto-secundario: #B5A891; /* Arena apagada */
+  --color-fondo: #F3EADA;             /* Crema natural */
+  --color-superficie: #E8DAC2;        /* Crema honda */
+  --color-texto: #2B1D16;             /* Espresso */
+  --color-texto-secundario: #64503F;  /* Espresso suave */
+  --color-fondo-oscuro: #2B1D16;      /* Espresso, bandas */
+
+  /* Variantes sobre bandas espresso */
+  --color-accion-sobre-oscuro: #E59876;       /* Terracota clara */
+  --color-accion-sobre-oscuro-hover: #EAA584;
+  --color-secundario-sobre-oscuro: #A3AD6B;   /* Oliva claro */
+  --color-texto-sobre-oscuro: #F3EADA;        /* Crema natural */
 
   /* Estados */
-  --color-exito: #8DB872;            /* Brote */
-  --color-aviso: #EBC15E;            /* Maíz */
-  --color-error: #EC7F86;            /* Grosella */
+  --color-exito: #2D6544;             /* Cafetal */
+  --color-aviso: #7E520A;             /* Miel */
+  --color-error: #9A2D48;             /* Grosella */
 
   /* Botón principal */
-  --boton-fondo: var(--color-principal);
+  --boton-fondo: var(--color-accion);
   --boton-texto: var(--color-fondo);
+  --foco: var(--color-texto);
 }
 ```

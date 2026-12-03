@@ -3,26 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colores · Guadua Café</title>
+<title>Guadua Café · Colores</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --color-principal: #E26A4E;
-    --color-principal-hover: #EB7E60;
-    --color-secundario: #C99A3B;
-    --color-acento: #7C9A62;
-    --color-fondo: #241D18;
-    --color-superficie: #30271F;
-    --color-texto: #E4D9C6;
-    --color-texto-secundario: #B5A891;
-    --color-exito: #8DB872;
-    --color-aviso: #EBC15E;
-    --color-error: #EC7F86;
+    /* Marca */
+    --color-accion: #80361E;
+    --color-accion-hover: #6A2C19;
+    --color-accion-pulsado: #5E2716;
+    --color-secundario: #55612D;
+    --color-acento: #C99A3B;
 
-    --linea: rgba(228, 217, 198, 0.16);
-    --linea-fuerte: rgba(228, 217, 198, 0.28);
+    /* Neutros */
+    --color-fondo: #F3EADA;
+    --color-superficie: #E8DAC2;
+    --color-texto: #2B1D16;
+    --color-texto-secundario: #64503F;
+    --color-fondo-oscuro: #2B1D16;
+
+    /* Variantes sobre bandas espresso */
+    --color-accion-sobre-oscuro: #E59876;
+    --color-accion-sobre-oscuro-hover: #EAA584;
+    --color-secundario-sobre-oscuro: #A3AD6B;
+    --color-texto-sobre-oscuro: #F3EADA;
+
+    /* Estados */
+    --color-exito: #2D6544;
+    --color-aviso: #7E520A;
+    --color-error: #9A2D48;
+
+    /* Botón principal */
+    --boton-fondo: var(--color-accion);
+    --boton-texto: var(--color-fondo);
+    --foco: var(--color-texto);
+
+    /* Solo para esta página */
+    --linea: rgba(43, 29, 22, 0.14);
+    --linea-fuerte: rgba(43, 29, 22, 0.28);
+    --linea-banda: rgba(243, 234, 218, 0.18);
+    --linea-banda-fuerte: rgba(243, 234, 218, 0.34);
     --radio: 10px;
     --fuente-titulos: "Bricolage Grotesque", Georgia, serif;
     --fuente-texto: "Figtree", system-ui, sans-serif;
@@ -80,11 +101,55 @@
     border-top: 1px solid var(--linea);
   }
 
-  .bloque > p.intro {
+  .bloque > p.intro,
+  .banda > p.intro {
     max-width: 640px;
     color: var(--color-texto-secundario);
     margin-bottom: 40px;
   }
+
+  .nota {
+    max-width: 640px;
+    margin-top: 32px;
+    padding: 18px 22px;
+    background: var(--color-superficie);
+    border-left: 3px solid var(--color-secundario);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+  }
+  .nota strong { font-weight: 600; }
+
+  code {
+    font-family: var(--fuente-mono);
+    font-size: 0.88em;
+  }
+
+  /* ---------- Bandas espresso ---------- */
+
+  .banda {
+    background: var(--color-fondo-oscuro);
+    color: var(--color-texto-sobre-oscuro);
+    border-radius: var(--radio);
+    padding: 40px 32px;
+  }
+  .banda h3,
+  .banda > p.intro,
+  .banda .muestra__uso,
+  .banda .muestra__rol { color: var(--color-texto-sobre-oscuro); opacity: 0.82; }
+  .banda .muestra {
+    background: transparent;
+    border-color: var(--linea-banda);
+  }
+  .banda .muestra__color { border-bottom-color: var(--linea-banda); }
+  .banda .hex,
+  .banda .variante {
+    color: var(--color-texto-sobre-oscuro);
+    border-color: var(--linea-banda-fuerte);
+  }
+  .banda .hex:hover,
+  .banda .variante:hover { border-color: var(--color-secundario-sobre-oscuro); }
+  .banda .muestra__variable { color: var(--color-secundario-sobre-oscuro); }
+  .banda .aviso-copiado { color: var(--color-secundario-sobre-oscuro); }
 
   /* ---------- Muestras ---------- */
 
@@ -117,13 +182,29 @@
     gap: 6px;
   }
 
+  .muestra__rol {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-texto-secundario);
+  }
+
   .muestra__nombre {
     font-family: var(--fuente-titulos);
     font-size: 1.25rem;
     font-weight: 600;
   }
 
-  .hex {
+  .muestra__variable {
+    font-family: var(--fuente-mono);
+    font-size: 0.8rem;
+    color: var(--color-secundario);
+    word-break: break-all;
+  }
+
+  .hex,
+  .variante {
     position: relative;
     align-self: flex-start;
     font-family: var(--fuente-mono);
@@ -136,13 +217,33 @@
     cursor: pointer;
     transition: border-color 0.15s;
   }
-  .hex:hover { border-color: var(--color-secundario); }
-  .hex:focus-visible,
-  .boton:focus-visible,
-  .copiar:focus-visible {
-    outline: 2px solid var(--color-secundario);
+  .hex:hover,
+  .variante:hover { border-color: var(--color-texto); }
+
+  .variantes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .variante {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+  }
+  .variante i {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border-radius: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foco);
     outline-offset: 2px;
   }
+  .banda :focus-visible { outline-color: var(--color-texto-sobre-oscuro); }
 
   .aviso-copiado {
     position: absolute;
@@ -182,10 +283,11 @@
 
   .proporcion__leyenda {
     display: flex;
-    margin-top: 16px;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-top: 20px;
   }
   .proporcion__leyenda div {
-    padding-right: 12px;
     font-size: 0.95rem;
     color: var(--color-texto-secundario);
   }
@@ -199,6 +301,9 @@
   }
 
   /* ---------- Combinaciones ---------- */
+
+  .tabla + h3,
+  .tabla-envoltorio + h3 { margin-top: 56px; }
 
   .tabla-envoltorio { overflow-x: auto; }
 
@@ -238,9 +343,12 @@
     color: var(--color-texto-secundario);
     min-width: 180px;
   }
-  .pareja code {
-    font-family: var(--fuente-mono);
-    font-size: 0.85rem;
+  .pareja code { font-size: 0.85rem; }
+
+  .uso {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    min-width: 180px;
   }
 
   .ratio {
@@ -263,6 +371,109 @@
   .etiqueta--grande { color: var(--color-aviso); }
   .etiqueta--no { color: var(--color-error); }
 
+  /* ---------- Botón principal ---------- */
+
+  .boton {
+    align-self: flex-start;
+    font-family: var(--fuente-texto);
+    font-size: 18px;
+    font-weight: 600;
+    min-height: 52px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer;
+    background: var(--boton-fondo);
+    color: var(--boton-texto);
+    transition: background 0.15s;
+  }
+  .boton:hover, .boton.es-hover { background: var(--color-accion-hover); }
+  .boton:active, .boton.es-pulsado { background: var(--color-accion-pulsado); }
+  .boton.es-foco { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .boton:disabled {
+    background: var(--color-superficie);
+    color: var(--color-texto-secundario);
+    cursor: not-allowed;
+  }
+
+  .boton--contorno {
+    background: transparent;
+    color: var(--color-texto);
+    border: 1.5px solid var(--color-texto);
+  }
+  .boton--contorno:hover,
+  .boton--contorno:active { background: rgba(43, 29, 22, 0.06); }
+
+  .banda .boton {
+    background: var(--color-accion-sobre-oscuro);
+    color: var(--color-texto);
+  }
+  .banda .boton:hover,
+  .banda .boton.es-hover { background: var(--color-accion-sobre-oscuro-hover); }
+  .banda .boton.es-foco { outline-color: var(--color-texto-sobre-oscuro); }
+  .banda .boton--contorno {
+    background: transparent;
+    color: var(--color-texto-sobre-oscuro);
+    border-color: var(--color-texto-sobre-oscuro);
+  }
+  .banda .boton--contorno:hover { background: rgba(243, 234, 218, 0.08); }
+
+  .boton.boton--falso-banda {
+    background: var(--color-accion);
+    color: var(--color-fondo);
+  }
+
+  .fila-botones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+  .tranquilidad {
+    font-size: 14px;
+    color: var(--color-texto-secundario);
+  }
+  .banda .tranquilidad { color: var(--color-texto-sobre-oscuro); opacity: 0.82; }
+
+  .estados-boton {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .estado-boton {
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .estado-boton__muestra {
+    padding: 32px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 128px;
+    background: var(--color-fondo);
+  }
+  .estado-boton__muestra--superficie { background: var(--color-superficie); }
+  .estado-boton__muestra.banda { border-radius: 0; padding: 32px 20px; background: var(--color-fondo-oscuro); }
+  .estado-boton__texto {
+    padding: 14px 18px 18px;
+    border-top: 1px solid var(--linea);
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    background: var(--color-fondo);
+  }
+  .estado-boton__texto strong {
+    display: block;
+    color: var(--color-texto);
+    font-weight: 600;
+  }
+
+  .reglas {
+    max-width: 680px;
+    margin-top: 40px;
+    padding-left: 20px;
+  }
+  .reglas li + li { margin-top: 10px; }
+
   /* ---------- Así sí / Así no ---------- */
 
   .comparar {
@@ -276,6 +487,8 @@
     border-radius: var(--radio);
     overflow: hidden;
     background: var(--color-superficie);
+    display: flex;
+    flex-direction: column;
   }
 
   .caso__muestra {
@@ -285,7 +498,9 @@
     flex-direction: column;
     justify-content: center;
     gap: 20px;
+    background: var(--color-fondo);
   }
+  .caso__muestra.banda { border-radius: 0; background: var(--color-fondo-oscuro); }
 
   .caso__muestra p.titular {
     font-family: var(--fuente-titulos);
@@ -297,6 +512,7 @@
   .caso__texto {
     padding: 20px 24px 24px;
     border-top: 1px solid var(--linea);
+    flex: 1;
   }
 
   .caso__veredicto {
@@ -314,33 +530,82 @@
     color: var(--color-texto-secundario);
   }
 
-  .boton {
+  .sello {
     align-self: flex-start;
-    font-family: var(--fuente-texto);
-    font-size: 1.05rem;
+    display: inline-block;
+    font-size: 0.9rem;
     font-weight: 600;
-    padding: 14px 28px;
-    border-radius: 8px;
-    border: 0;
-    cursor: pointer;
-    background: var(--color-principal);
-    color: var(--color-fondo);
-    transition: background 0.15s;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--color-acento);
+    color: var(--color-texto);
   }
-  .boton:hover { background: var(--color-principal-hover); }
-
-  .boton--contorno {
+  .sello--texto-panela {
     background: transparent;
-    color: var(--color-texto);
-    border: 1.5px solid var(--color-secundario);
+    padding: 0;
+    color: var(--color-acento);
+    font-size: 1rem;
   }
-  .boton--contorno:hover { background: rgba(201, 154, 59, 0.12); }
+  .antetitulo {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-secundario);
+  }
+  .banda .antetitulo { color: var(--color-secundario-sobre-oscuro); }
+  .banda .fecha { color: var(--color-acento); font-weight: 600; }
 
-  .fila-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+  .caso--no .caso__muestra.toda-terracota {
+    background: var(--color-accion);
+    color: var(--color-fondo);
+  }
+  .toda-terracota .boton--contorno {
+    color: var(--color-fondo);
+    border-color: var(--color-fondo);
+  }
 
-  .caso--no .caso__muestra {
-    background: var(--color-principal);
-    color: var(--color-texto);
+  /* ---------- Logotipo ---------- */
+
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .logo {
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    overflow: hidden;
+    background: var(--color-superficie);
+  }
+  .logo__muestra {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 32px 24px;
+  }
+  .logo__muestra svg { width: 96px; height: auto; flex: none; }
+  .logo__nombre {
+    font-family: var(--fuente-titulos);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .logo__cuerpo {
+    padding: 18px 20px 22px;
+    border-top: 1px solid var(--linea);
+  }
+  .logo__cuerpo p.muestra__nombre { font-size: 1.1rem; margin-bottom: 10px; }
+  .logo__piezas { list-style: none; font-size: 0.9rem; color: var(--color-texto-secundario); }
+  .logo__piezas li { display: flex; align-items: center; gap: 8px; }
+  .logo__piezas li + li { margin-top: 6px; }
+  .logo__piezas i {
+    display: inline-block;
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--linea-fuerte);
   }
 
   /* ---------- Código ---------- */
@@ -375,7 +640,7 @@
     cursor: pointer;
     transition: border-color 0.15s, color 0.15s;
   }
-  .copiar:hover { border-color: var(--color-secundario); }
+  .copiar:hover { border-color: var(--color-texto); }
   .copiar.hecho { color: var(--color-exito); border-color: var(--color-exito); }
 
   pre {
@@ -387,6 +652,7 @@
     line-height: 1.75;
     color: var(--color-texto);
   }
+  pre code { font-size: inherit; }
   pre .comentario { color: var(--color-texto-secundario); }
   pre .valor { color: var(--color-secundario); }
 
@@ -404,6 +670,7 @@
     body { font-size: 16px; }
     .pagina { padding: 56px 16px 88px; }
     .bloque { margin-top: 72px; padding-top: 32px; }
+    .banda { padding: 28px 16px; }
     .muestras { grid-template-columns: 1fr 1fr; gap: 14px; }
     .muestra__color { height: 104px; }
     .muestra__cuerpo { padding: 14px 14px 18px; }
@@ -438,49 +705,125 @@
   <!-- 1. Título -->
   <header>
     <h1>Colores</h1>
-    <p class="entradilla">Una paleta oscura y cálida, de café tostado y madera, donde el color se reserva para lo que importa: la terracota solo para la acción principal, la panela para las fechas y el texto en arena para que todo se lea sin esfuerzo.</p>
+    <p class="entradilla">Una web clara y cálida: fondo crema de mesa de casa, texto en espresso y nunca blanco ni negro puro. Lo oscuro aparece en bandas espresso con intención. El color se reserva para lo que importa: la terracota para comprar, el oliva para el origen y la panela para las fechas.</p>
   </header>
 
   <!-- 2. Muestras -->
   <section class="bloque" aria-labelledby="t-muestras">
     <h2 id="t-muestras">La paleta</h2>
-    <p class="intro">Haz clic en un código para copiarlo.</p>
+    <p class="intro">Cada color tiene un rol y un nombre. La variable CSS nombra el rol, para qué sirve. La guía le da el nombre de marca. Si un tono cambia, el código no. Haz clic en un código para copiarlo.</p>
     <div id="grupos"></div>
+
+    <p class="nota"><strong>¿Por qué la panela?</strong> El diseñador no la incluía, pero separa dos cosas que la marca quiere contar por separado: <strong>cuándo</strong> se tuesta (panela) y <strong>de dónde</strong> viene (oliva). Si las dos van en oliva, la fecha de tueste, que es el mensaje más propio de Guadua, se pierde entre los datos de origen. Sobre crema, la panela es solo relleno, con texto espresso encima (<span data-ratio="#2B1D16|#C99A3B"></span>). Nunca es texto ni línea sobre crema.</p>
+
+    <p class="nota"><strong>Espresso suave</strong> (<code>#64503F</code>) no cuenta como color de la paleta. Es una variante de Espresso para texto secundario, notas, etiquetas de formulario y líneas finas.</p>
   </section>
 
-  <!-- 3. Proporción -->
-  <section class="bloque" aria-labelledby="t-proporcion">
-    <h2 id="t-proporcion">Proporción recomendada</h2>
-    <p class="intro">En cada pantalla, los neutros ocupan la mayor parte. El principal y el secundario marcan la acción y las fechas, y el acento aparece solo en detalles.</p>
-    <div class="proporcion" id="proporcion" role="img" aria-label="60 % neutros, 30 % principal y secundario, 10 % acento"></div>
-    <div class="proporcion__leyenda" id="proporcion-leyenda"></div>
-  </section>
-
-  <!-- 4. Combinaciones -->
-  <section class="bloque" aria-labelledby="t-combinaciones">
-    <h2 id="t-combinaciones">Combinaciones de texto y fondo</h2>
-    <p class="intro">Estas son las combinaciones permitidas. La ratio de contraste se calcula en la propia página con la fórmula de WCAG 2 a partir de los códigos hexadecimales.</p>
-    <div class="tabla-envoltorio">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Ejemplo</th>
-            <th scope="col">Texto / fondo</th>
-            <th scope="col">Contraste</th>
-          </tr>
-        </thead>
-        <tbody id="combinaciones"></tbody>
-      </table>
+  <!-- 3. Bandas espresso -->
+  <section class="bloque" aria-labelledby="t-bandas">
+    <h2 id="t-bandas">Variantes para bandas espresso</h2>
+    <p class="intro">Las bandas son la cabecera, el pie, la línea del mes y el bloque de suscripción. Sobre espresso, la terracota cocida y el oliva no se leen (<span data-ratio="#80361E|#2B1D16"></span> y <span data-ratio="#55612D|#2B1D16"></span>). Por eso cada rol tiene su versión sobre oscuro. No son colores nuevos, sino el mismo rol aclarado.</p>
+    <div class="banda">
+      <div id="grupos-oscuro"></div>
     </div>
   </section>
 
-  <!-- 5. Así sí / Así no -->
+  <!-- 4. Proporción -->
+  <section class="bloque" aria-labelledby="t-proporcion">
+    <h2 id="t-proporcion">Proporción recomendada</h2>
+    <p class="intro">Una pantalla es sobre todo crema. El espresso da el texto y las bandas. El oliva, la terracota y la panela aparecen poco, y por eso se ven.</p>
+    <div class="proporcion" id="proporcion" role="img" aria-label="Crema 65 %, espresso 25 %, oliva 5 %, terracota 3 %, panela 2 %"></div>
+    <div class="proporcion__leyenda" id="proporcion-leyenda"></div>
+  </section>
+
+  <!-- 5. Combinaciones -->
+  <section class="bloque" aria-labelledby="t-combinaciones">
+    <h2 id="t-combinaciones">Combinaciones de texto y fondo</h2>
+    <p class="intro">La ratio de contraste se calcula en la propia página con la fórmula de WCAG 2.1 a partir de los códigos hexadecimales. AA pide 4,5:1 para texto normal y 3:1 para texto grande y elementos de interfaz. AAA pide 7:1.</p>
+
+    <h3>Texto general</h3>
+    <div class="tabla-envoltorio"><table>
+      <thead><tr><th scope="col">Ejemplo</th><th scope="col">Texto / fondo</th><th scope="col">Contraste</th><th scope="col">Uso</th></tr></thead>
+      <tbody id="combinaciones-general"></tbody>
+    </table></div>
+
+    <h3>Sobre bandas espresso</h3>
+    <div class="tabla-envoltorio"><table>
+      <thead><tr><th scope="col">Ejemplo</th><th scope="col">Texto / fondo</th><th scope="col">Contraste</th><th scope="col">Uso</th></tr></thead>
+      <tbody id="combinaciones-bandas"></tbody>
+    </table></div>
+
+    <h3>Estados</h3>
+    <div class="tabla-envoltorio"><table>
+      <thead><tr><th scope="col">Ejemplo</th><th scope="col">Texto / fondo</th><th scope="col">Contraste</th><th scope="col">Uso</th></tr></thead>
+      <tbody id="combinaciones-estados"></tbody>
+    </table></div>
+    <p class="nota">Los mensajes de estado van como texto de color sobre la superficie, con un borde izquierdo del mismo color. No se usan cajas rellenas de color. Y nunca van solos: siempre llevan icono de línea fina y texto («Pausada hasta el 12 de enero»).</p>
+
+    <h3 style="margin-top:56px">Combinaciones que no usamos</h3>
+    <div class="tabla-envoltorio"><table>
+      <thead><tr><th scope="col">Ejemplo</th><th scope="col">Texto / fondo</th><th scope="col">Contraste</th><th scope="col">Por qué</th></tr></thead>
+      <tbody id="combinaciones-no"></tbody>
+    </table></div>
+  </section>
+
+  <!-- 6. Botón principal -->
+  <section class="bloque" aria-labelledby="t-boton">
+    <h2 id="t-boton">El botón principal</h2>
+    <p class="intro">Tiene que dar confianza antes que llamar la atención. Un rojo vivo se asocia a alerta, oferta o error, así que la terracota se «cuece»: más profunda, menos roja y con el texto crema en <span data-ratio="#F3EADA|#80361E"></span>.</p>
+
+    <div class="estados-boton">
+      <div class="estado-boton">
+        <div class="estado-boton__muestra"><button class="boton" type="button">Elige tu café</button></div>
+        <p class="estado-boton__texto"><strong>Sobre el fondo</strong>Terracota cocida sobre Crema natural · <span data-ratio="#80361E|#F3EADA"></span>. La única mancha de color intenso de la pantalla.</p>
+      </div>
+      <div class="estado-boton">
+        <div class="estado-boton__muestra estado-boton__muestra--superficie"><button class="boton" type="button">Suscribirme</button></div>
+        <p class="estado-boton__texto"><strong>Sobre una tarjeta</strong>Terracota cocida sobre Crema honda · <span data-ratio="#80361E|#E8DAC2"></span>. Destaca también en tablas de planes y fichas.</p>
+      </div>
+      <div class="estado-boton">
+        <div class="estado-boton__muestra"><button class="boton es-hover" type="button" tabindex="-1">Elige tu café</button></div>
+        <p class="estado-boton__texto"><strong>Hover</strong><code>#6A2C19</code>, texto crema · <span data-ratio="#F3EADA|#6A2C19"></span>. El botón se oscurece, nunca se aclara.</p>
+      </div>
+      <div class="estado-boton">
+        <div class="estado-boton__muestra"><button class="boton es-pulsado" type="button" tabindex="-1">Elige tu café</button></div>
+        <p class="estado-boton__texto"><strong>Pulsado</strong><code>#5E2716</code>, texto crema · <span data-ratio="#F3EADA|#5E2716"></span>.</p>
+      </div>
+      <div class="estado-boton">
+        <div class="estado-boton__muestra"><button class="boton es-foco" type="button" tabindex="-1">Elige tu café</button></div>
+        <p class="estado-boton__texto"><strong>Foco</strong>Anillo Espresso de 2 px, separado 2 px · <span data-ratio="#2B1D16|#F3EADA"></span>. Sobre bandas, el anillo es crema.</p>
+      </div>
+      <div class="estado-boton">
+        <div class="estado-boton__muestra"><button class="boton" type="button" disabled>Confirmar cambios</button></div>
+        <p class="estado-boton__texto"><strong>Desactivado</strong>Fondo Crema honda, texto Espresso suave · <span data-ratio="#64503F|#E8DAC2"></span>. Sin terracota: si no se puede pulsar, no vende.</p>
+      </div>
+      <div class="estado-boton">
+        <div class="estado-boton__muestra banda"><button class="boton" type="button">Suscribirme</button></div>
+        <p class="estado-boton__texto"><strong>En una banda</strong>Terracota clara <code>#E59876</code>, texto Espresso · <span data-ratio="#2B1D16|#E59876"></span>. Hover <code>#EAA584</code>.</p>
+      </div>
+      <div class="estado-boton">
+        <div class="estado-boton__muestra banda"><button class="boton es-foco" type="button" tabindex="-1">Suscribirme</button></div>
+        <p class="estado-boton__texto"><strong>Foco en una banda</strong>Anillo Crema natural de 2 px · <span data-ratio="#F3EADA|#2B1D16"></span>.</p>
+      </div>
+    </div>
+
+    <ul class="reglas">
+      <li>Hay <strong>un solo botón terracota por pantalla</strong>, o por bloque si la página es larga.</li>
+      <li>El <strong>botón secundario</strong> es de contorno: borde de 1,5 px en Espresso, texto Espresso y fondo transparente. En bandas, borde y texto crema.</li>
+      <li>Medidas: 52 px de alto mínimo, 28 px de margen lateral, texto que dice lo que pasa al pulsar («Suscribirme · 14 €/mes»). Figtree semibold a 18 px.</li>
+      <li>En los botones que cobran, una <strong>línea de tranquilidad</strong> debajo («Sin permanencia · pausa o cancela cuando quieras»), en Figtree 14 px y Espresso suave.</li>
+      <li>Ningún otro elemento grande usa colores vivos cerca del botón: ni fotos con rojos saturados ni etiquetas de color.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Así sí / Así no -->
   <section class="bloque" aria-labelledby="t-uso">
     <h2 id="t-uso">Así sí, así no</h2>
-    <p class="intro">La terracota funciona porque es escasa. En cuanto ocupa una superficie grande deja de señalar la acción.</p>
+    <p class="intro">La terracota funciona porque es escasa. La panela funciona porque siempre va de relleno. En cuanto cambian de papel, dejan de decir lo que tienen que decir.</p>
     <div class="comparar">
       <article class="caso caso--si">
         <div class="caso__muestra">
+          <span class="sello">Tostado el lunes 7 dic.</span>
           <p class="titular">El café de este mes ya está tostado</p>
           <div class="fila-botones">
             <button class="boton" type="button">Elige tu café</button>
@@ -489,24 +832,66 @@
         </div>
         <div class="caso__texto">
           <p class="caso__veredicto"><span aria-hidden="true">✓</span> Así sí</p>
-          <p>Un solo botón terracota sobre el fondo oscuro, con el texto en tostado oscuro (<span data-ratio="#241D18|#E26A4E"></span>). Destaca a la primera y se lee bien a cualquier tamaño. La acción secundaria va en contorno de panela.</p>
+          <p>Un solo botón terracota sobre crema, con el texto en crema (<span data-ratio="#F3EADA|#80361E"></span>). La acción secundaria va en contorno espresso y la fecha, en un sello panela con texto espresso (<span data-ratio="#2B1D16|#C99A3B"></span>).</p>
+        </div>
+      </article>
+
+      <article class="caso caso--si">
+        <div class="caso__muestra banda">
+          <span class="antetitulo">Finca La Esperanza · Huila</span>
+          <p class="titular">La línea del mes: <span class="fecha">lunes 7 dic.</span></p>
+          <button class="boton" type="button">Suscribirme</button>
+        </div>
+        <div class="caso__texto">
+          <p class="caso__veredicto"><span aria-hidden="true">✓</span> Así sí</p>
+          <p>Dentro de una banda, cada rol usa su versión sobre oscuro: botón en Terracota clara con texto espresso (<span data-ratio="#2B1D16|#E59876"></span>), origen en Oliva claro (<span data-ratio="#A3AD6B|#2B1D16"></span>) y la fecha en panela (<span data-ratio="#C99A3B|#2B1D16"></span>).</p>
         </div>
       </article>
 
       <article class="caso caso--no">
         <div class="caso__muestra">
+          <span class="sello sello--texto-panela">Tostado el lunes 7 dic.</span>
           <p class="titular">El café de este mes ya está tostado</p>
-          <p>Suscríbete y recíbelo el martes en casa.</p>
         </div>
         <div class="caso__texto">
           <p class="caso__veredicto"><span aria-hidden="true">✕</span> Así no</p>
-          <p>Una sección entera en terracota. Parece un banner de oferta, el botón principal deja de destacar y el texto en arena se queda en <span data-ratio="#E4D9C6|#E26A4E"></span>, por debajo de lo legible.</p>
+          <p>Panela como texto sobre crema. Se queda en <span data-ratio="#C99A3B|#F3EADA"></span> y no se lee. La fecha, que es lo más propio de Guadua, desaparece.</p>
+        </div>
+      </article>
+
+      <article class="caso caso--no">
+        <div class="caso__muestra toda-terracota">
+          <p class="titular">El café de este mes ya está tostado</p>
+          <p>Suscríbete y recíbelo el martes en casa.</p>
+          <button class="boton boton--contorno" type="button">Suscribirme</button>
+        </div>
+        <div class="caso__texto">
+          <p class="caso__veredicto"><span aria-hidden="true">✕</span> Así no</p>
+          <p>Una sección entera en terracota. Se lee, pero parece un banner de oferta y el botón principal deja de destacar. La terracota es solo para la acción.</p>
+        </div>
+      </article>
+
+      <article class="caso caso--no">
+        <div class="caso__muestra banda">
+          <p class="titular">Tu café, cada mes en casa</p>
+          <button class="boton boton--falso-banda" type="button">Suscribirme</button>
+        </div>
+        <div class="caso__texto">
+          <p class="caso__veredicto"><span aria-hidden="true">✕</span> Así no</p>
+          <p>Terracota cocida dentro de una banda espresso. El botón se queda en <span data-ratio="#80361E|#2B1D16"></span> frente al fondo y se pierde. En una banda va Terracota clara.</p>
         </div>
       </article>
     </div>
   </section>
 
-  <!-- 6. Variables CSS -->
+  <!-- 8. Logotipo -->
+  <section class="bloque" aria-labelledby="t-logo">
+    <h2 id="t-logo">El color en el logotipo</h2>
+    <p class="intro">El nudo terracota es la única excepción a «la terracota solo vende». Es el guiño comercial del logotipo y no compite con el botón por tamaño. El favicon usa la versión principal sobre una baldosa Crema natural.</p>
+    <div class="logos" id="logos"></div>
+  </section>
+
+  <!-- 9. Variables CSS -->
   <section class="bloque" aria-labelledby="t-codigo">
     <h2 id="t-codigo">Variables CSS</h2>
     <p class="intro">Para desarrollo. Pega este bloque en la hoja de estilos base de la web.</p>
@@ -526,49 +911,93 @@
   // ---------- Datos ----------
 
   const COLORES = {
-    principal:          { nombre: "Cereza terracota", hex: "#E26A4E", variable: "--color-principal",         uso: "Solo el botón principal de cada pantalla." },
-    secundario:         { nombre: "Panela",           hex: "#C99A3B", variable: "--color-secundario",        uso: "Fecha de tueste, sábado límite, dibujos a mano, enlaces y foco." },
-    acento:             { nombre: "Verde hoja",       hex: "#7C9A62", variable: "--color-acento",            uso: "Datos de origen y finca, en poca cantidad." },
-    fondo:              { nombre: "Tostado oscuro",   hex: "#241D18", variable: "--color-fondo",             uso: "Fondo general y texto del botón principal." },
-    superficie:         { nombre: "Grano",            hex: "#30271F", variable: "--color-superficie",        uso: "Tarjetas, tablas de planes, ficha de café y área de socio." },
-    texto:              { nombre: "Arena",            hex: "#E4D9C6", variable: "--color-texto",             uso: "Texto principal, titulares y precios. Nunca como fondo." },
-    textoSecundario:    { nombre: "Arena apagada",    hex: "#B5A891", variable: "--color-texto-secundario",  uso: "Variante del texto: notas, etiquetas y líneas finas." },
-    exito:              { nombre: "Brote",            hex: "#8DB872", variable: "--color-exito",             uso: "Suscripción activa, cambio guardado, pedido enviado." },
-    aviso:              { nombre: "Maíz",             hex: "#EBC15E", variable: "--color-aviso",             uso: "Suscripción pausada, envío saltado, plazos a punto de cerrar." },
-    error:              { nombre: "Grosella",         hex: "#EC7F86", variable: "--color-error",             uso: "Errores de formulario, pago rechazado, suscripción cancelada." }
+    accion:           { rol: "Acción",          nombre: "Terracota cocida", hex: "#80361E", variable: "--color-accion",
+                        uso: "Solo lo que lleva a comprar: el botón principal, el contador del carrito y la etiqueta «Recomendado». Nunca en precios, fechas, titulares ni textos.",
+                        variantes: [{ etiqueta: "Hover", hex: "#6A2C19" }, { etiqueta: "Pulsado", hex: "#5E2716" }] },
+    accionHover:      { nombre: "Terracota cocida · hover",   hex: "#6A2C19", variable: "--color-accion-hover" },
+    accionPulsado:    { nombre: "Terracota cocida · pulsado", hex: "#5E2716", variable: "--color-accion-pulsado" },
+    secundario:       { rol: "Secundario",      nombre: "Verde oliva",      hex: "#55612D", variable: "--color-secundario",
+                        uso: "El «de dónde»: finca y región, sello de lote, antetítulos, subrayado de enlaces y varas del logotipo. Nunca en botones ni en estados." },
+    acento:           { rol: "Acento",          nombre: "Panela",           hex: "#C99A3B", variable: "--color-acento",
+                        uso: "El «cuándo»: relleno del sello de fecha de tueste y del sábado límite, siempre con texto espresso encima. Nunca como texto ni como línea sobre crema." },
+    fondo:            { rol: "Fondo",           nombre: "Crema natural",    hex: "#F3EADA", variable: "--color-fondo",
+                        uso: "Fondo general de la web. Texto sobre el botón principal y sobre las bandas. Nunca se sustituye por blanco." },
+    superficie:       { rol: "Superficie",      nombre: "Crema honda",      hex: "#E8DAC2", variable: "--color-superficie",
+                        uso: "Tarjetas, tablas de planes, ficha de café, área de socio, formularios, menús y modales." },
+    texto:            { rol: "Texto",           nombre: "Espresso",         hex: "#2B1D16", variable: "--color-texto",
+                        uso: "Texto principal, titulares, precios, iconos, dibujos a mano, logotipo en una tinta, foco y borde del botón secundario." },
+    fondoOscuro:      { rol: "Fondo oscuro",    nombre: "Espresso",         hex: "#2B1D16", variable: "--color-fondo-oscuro",
+                        uso: "Las bandas: cabecera, pie, línea del mes y bloque de suscripción. Mismo color que el texto, con otra variable." },
+    textoSecundario:  { rol: "Apoyo del texto", nombre: "Espresso suave",   hex: "#64503F", variable: "--color-texto-secundario",
+                        uso: "Texto secundario, notas, etiquetas de formulario y líneas finas. Variante de Espresso, no un color de la paleta." },
+    accionOscuro:     { rol: "Acción sobre oscuro",     nombre: "Terracota clara", hex: "#E59876", variable: "--color-accion-sobre-oscuro",
+                        uso: "Botón principal dentro de una banda, con texto espresso.",
+                        variantes: [{ etiqueta: "Hover", hex: "#EAA584" }] },
+    accionOscuroHover:{ nombre: "Terracota clara · hover", hex: "#EAA584", variable: "--color-accion-sobre-oscuro-hover" },
+    secundarioOscuro: { rol: "Secundario sobre oscuro", nombre: "Oliva claro",     hex: "#A3AD6B", variable: "--color-secundario-sobre-oscuro",
+                        uso: "Origen, antetítulos y enlaces dentro de una banda." },
+    acentoOscuro:     { rol: "Acento sobre oscuro",     nombre: "Panela",          hex: "#C99A3B", variable: "--color-acento",
+                        uso: "La panela no cambia: sobre espresso funciona como texto. Fechas, línea del mes y dibujos a mano." },
+    textoOscuro:      { rol: "Texto sobre oscuro",      nombre: "Crema natural",   hex: "#F3EADA", variable: "--color-texto-sobre-oscuro",
+                        uso: "Texto, titulares y varas del logotipo dentro de una banda." },
+    exito:            { rol: "Éxito",           nombre: "Cafetal",          hex: "#2D6544", variable: "--color-exito",
+                        uso: "Suscripción activa, cambio guardado, pedido enviado. Más frío que el oliva, para no confundirse con el origen." },
+    aviso:            { rol: "Aviso",           nombre: "Miel",             hex: "#7E520A", variable: "--color-aviso",
+                        uso: "Suscripción pausada, envío saltado, «quedan 2 días para cambiar el café de este mes». Se lee como texto, así que no se confunde con una fecha." },
+    error:            { rol: "Error",           nombre: "Grosella",         hex: "#9A2D48", variable: "--color-error",
+                        uso: "Errores de formulario, pago rechazado, suscripción cancelada. Tira a vino y se separa de la terracota." }
   };
 
+  const BLANCO = { nombre: "Blanco", hex: "#FFFFFF" };
+
   const GRUPOS = [
-    { titulo: "Principal",  claves: ["principal"] },
-    { titulo: "Secundario", claves: ["secundario"] },
-    { titulo: "Acento",     claves: ["acento"] },
-    { titulo: "Neutros",    claves: ["fondo", "superficie", "texto", "textoSecundario"] },
-    { titulo: "Estados",    claves: ["exito", "aviso", "error"] }
+    { titulo: "Colores de marca", claves: ["accion", "secundario", "acento"] },
+    { titulo: "Neutros",          claves: ["fondo", "superficie", "texto", "fondoOscuro", "textoSecundario"] },
+    { titulo: "Estados",          claves: ["exito", "aviso", "error"] }
   ];
 
-  // Combinaciones permitidas: [texto, fondo]
-  const COMBINACIONES = [
-    ["texto", "fondo"],
-    ["texto", "superficie"],
-    ["textoSecundario", "fondo"],
-    ["textoSecundario", "superficie"],
-    ["secundario", "fondo"],
-    ["secundario", "superficie"],
-    ["acento", "fondo"],
-    ["acento", "superficie"],
-    ["fondo", "secundario"],
-    ["fondo", "principal"],
-    ["exito", "fondo"],
-    ["exito", "superficie"],
-    ["aviso", "fondo"],
-    ["aviso", "superficie"],
-    ["error", "fondo"],
-    ["error", "superficie"]
+  const GRUPOS_OSCURO = [
+    { titulo: "Sobre espresso", claves: ["accionOscuro", "secundarioOscuro", "acentoOscuro", "textoOscuro"] }
   ];
 
   const FRASE = "Tu café de especialidad, recién tostado cada lunes";
 
-  // ---------- Contraste WCAG 2 ----------
+  // Combinaciones: [texto, fondo, uso]
+  const TABLAS = {
+    "combinaciones-general": [
+      ["texto", "fondo", "Texto principal, titulares y precios."],
+      ["texto", "superficie", "Texto dentro de tarjetas y tablas."],
+      ["textoSecundario", "fondo", "Texto secundario y notas."],
+      ["textoSecundario", "superficie", "Notas en tarjetas y etiquetas de formulario."],
+      ["secundario", "fondo", "Origen, antetítulos, enlaces."],
+      ["secundario", "superficie", "Datos de origen en la ficha."],
+      ["texto", "acento", "Sello «Tostado el lunes 7 dic.» y sábado límite.", "Tostado el lunes 7 dic."]
+    ],
+    "combinaciones-bandas": [
+      ["textoOscuro", "fondoOscuro", "Texto y titulares en cabecera, pie y bandas."],
+      ["secundarioOscuro", "fondoOscuro", "Origen y antetítulos en bandas."],
+      ["acentoOscuro", "fondoOscuro", "Fechas, línea del mes y dibujos a mano en bandas."],
+      ["texto", "accionOscuro", "Texto del botón principal dentro de una banda.", "Suscribirme · 14 €/mes"]
+    ],
+    "combinaciones-estados": [
+      ["exito", "fondo", "Suscripción activa, cambio guardado."],
+      ["exito", "superficie", "Mensajes de éxito en tarjetas y formularios."],
+      ["aviso", "fondo", "Suscripción pausada, envío saltado."],
+      ["aviso", "superficie", "Avisos en tarjetas y en el área de socio."],
+      ["error", "fondo", "Pago rechazado, suscripción cancelada."],
+      ["error", "superficie", "Errores de formulario."]
+    ],
+    "combinaciones-no": [
+      ["acento", "fondo", "No se lee. La panela sobre crema es solo relleno, con texto espresso encima."],
+      ["acento", "superficie", "No se lee. La panela sobre crema es solo relleno, con texto espresso encima."],
+      ["accion", "fondoOscuro", "Dentro de una banda se usa Terracota clara."],
+      ["secundario", "fondoOscuro", "Dentro de una banda se usa Oliva claro."],
+      ["accion", "fondo", "La terracota es solo para la acción. Como texto parecería una oferta.", null, { sinRatio: true, fondoNombre: "cualquier fondo, como texto" }],
+      ["texto", BLANCO, "La marca no usa blanco. El fondo más claro es Crema natural.", null, { sinRatio: true, textoNombre: "Cualquier color" }]
+    ]
+  };
+
+  // ---------- Contraste WCAG 2.1 ----------
 
   function luminancia(hex) {
     const limpio = hex.replace("#", "");
@@ -586,11 +1015,12 @@
   }
 
   function formatoRatio(ratio) {
-    return ratio.toFixed(2).replace(".", ",") + ":1";
+    return ratio.toFixed(1).replace(".", ",") + ":1";
   }
 
   function etiqueta(ratio) {
-    if (ratio >= 4.5) return { texto: "Apto para texto", clase: "etiqueta--apto" };
+    if (ratio >= 7)   return { texto: "AAA", clase: "etiqueta--apto" };
+    if (ratio >= 4.5) return { texto: "AA", clase: "etiqueta--apto" };
     if (ratio >= 3)   return { texto: "Solo texto grande", clase: "etiqueta--grande" };
     return { texto: "No apto", clase: "etiqueta--no" };
   }
@@ -622,57 +1052,74 @@
     requestAnimationFrame(() => { anuncio.textContent = texto; });
   }
 
-  // ---------- 2. Muestras ----------
+  function activarCopia(boton, hex) {
+    const aviso = boton.querySelector(".aviso-copiado");
+    let temporizador;
+    boton.addEventListener("click", async () => {
+      const ok = await copiar(hex);
+      aviso.textContent = ok ? "Copiado" : "No se pudo copiar";
+      aviso.classList.add("visible");
+      anunciar(ok ? `${hex} copiado` : "No se pudo copiar");
+      clearTimeout(temporizador);
+      temporizador = setTimeout(() => aviso.classList.remove("visible"), 1400);
+    });
+  }
 
-  const contenedorGrupos = document.getElementById("grupos");
+  // ---------- Muestras ----------
 
-  GRUPOS.forEach(grupo => {
-    const bloque = document.createElement("div");
-    bloque.className = "grupo";
-    bloque.innerHTML = `<h3>${grupo.titulo}</h3>`;
+  function pintarGrupos(contenedor, grupos) {
+    grupos.forEach(grupo => {
+      const bloque = document.createElement("div");
+      bloque.className = "grupo";
+      bloque.innerHTML = `<h3>${grupo.titulo}</h3>`;
 
-    const rejilla = document.createElement("div");
-    rejilla.className = "muestras";
+      const rejilla = document.createElement("div");
+      rejilla.className = "muestras";
 
-    grupo.claves.forEach(clave => {
-      const c = COLORES[clave];
-      const tarjeta = document.createElement("article");
-      tarjeta.className = "muestra";
-      tarjeta.innerHTML = `
-        <div class="muestra__color" style="background:${c.hex}"></div>
-        <div class="muestra__cuerpo">
-          <p class="muestra__nombre">${c.nombre}</p>
-          <button class="hex" type="button" aria-label="Copiar ${c.hex}">
-            ${c.hex}<span class="aviso-copiado" aria-hidden="true">Copiado</span>
-          </button>
-          <p class="muestra__uso">${c.uso}</p>
-        </div>`;
+      grupo.claves.forEach(clave => {
+        const c = COLORES[clave];
+        const variantes = (c.variantes || []).map(v => `
+          <button class="variante" type="button" aria-label="Copiar ${v.hex}, ${v.etiqueta.toLowerCase()}">
+            <i style="background:${v.hex}" aria-hidden="true"></i>${v.etiqueta} ${v.hex}<span class="aviso-copiado" aria-hidden="true">Copiado</span>
+          </button>`).join("");
 
-      const boton = tarjeta.querySelector(".hex");
-      const aviso = tarjeta.querySelector(".aviso-copiado");
-      let temporizador;
-      boton.addEventListener("click", async () => {
-        const ok = await copiar(c.hex);
-        aviso.textContent = ok ? "Copiado" : "No se pudo copiar";
-        aviso.classList.add("visible");
-        anunciar(ok ? `${c.hex} copiado` : "No se pudo copiar");
-        clearTimeout(temporizador);
-        temporizador = setTimeout(() => aviso.classList.remove("visible"), 1400);
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "muestra";
+        tarjeta.innerHTML = `
+          <div class="muestra__color" style="background:${c.hex}"></div>
+          <div class="muestra__cuerpo">
+            <p class="muestra__rol">${c.rol}</p>
+            <p class="muestra__nombre">${c.nombre}</p>
+            <button class="hex" type="button" aria-label="Copiar ${c.hex}">
+              ${c.hex}<span class="aviso-copiado" aria-hidden="true">Copiado</span>
+            </button>
+            ${variantes ? `<div class="variantes">${variantes}</div>` : ""}
+            <p class="muestra__variable">${c.variable}</p>
+            <p class="muestra__uso">${c.uso}</p>
+          </div>`;
+
+        activarCopia(tarjeta.querySelector(".hex"), c.hex);
+        tarjeta.querySelectorAll(".variante").forEach((b, i) => activarCopia(b, c.variantes[i].hex));
+
+        rejilla.appendChild(tarjeta);
       });
 
-      rejilla.appendChild(tarjeta);
+      bloque.appendChild(rejilla);
+      contenedor.appendChild(bloque);
     });
+  }
 
-    bloque.appendChild(rejilla);
-    contenedorGrupos.appendChild(bloque);
-  });
+  pintarGrupos(document.getElementById("grupos"), GRUPOS);
+  pintarGrupos(document.getElementById("grupos-oscuro"), GRUPOS_OSCURO);
 
-  // ---------- 3. Proporción ----------
+  // ---------- Proporción ----------
 
   const TRAMOS = [
-    { peso: 60, titulo: "Neutros",                  claves: ["fondo", "superficie", "texto"] },
-    { peso: 30, titulo: "Principal y secundario",   claves: ["principal", "secundario"] },
-    { peso: 10, titulo: "Acento",                   claves: ["acento"] }
+    { peso: 65, titulo: "Crema",     claves: ["fondo", "superficie"] },
+    { peso: 25, titulo: "Espresso",  claves: ["texto"] },
+    { peso: 5,  titulo: "Oliva",     claves: ["secundario"] },
+    { peso: 3,  titulo: "Terracota", claves: ["accion"] },
+    { peso: 2,  titulo: "Panela",    claves: ["acento"] }
   ];
 
   const barra = document.getElementById("proporcion");
@@ -692,66 +1139,115 @@
     barra.appendChild(tramo);
 
     const item = document.createElement("div");
-    item.style.flex = `0 0 ${t.peso}%`;
     item.innerHTML = `<strong>${t.peso} %</strong>${t.titulo}`;
     leyenda.appendChild(item);
   });
 
-  // ---------- 4. Combinaciones ----------
+  // ---------- Combinaciones ----------
 
-  const cuerpoTabla = document.getElementById("combinaciones");
+  Object.entries(TABLAS).forEach(([id, filas]) => {
+    const cuerpoTabla = document.getElementById(id);
+    filas.forEach(([claveTexto, claveFondo, uso, frase, opciones = {}]) => {
+      const texto = typeof claveTexto === "string" ? COLORES[claveTexto] : claveTexto;
+      const fondo = typeof claveFondo === "string" ? COLORES[claveFondo] : claveFondo;
+      const ratio = contraste(texto.hex, fondo.hex);
+      const nivel = etiqueta(ratio);
 
-  COMBINACIONES.forEach(([claveTexto, claveFondo]) => {
-    const texto = COLORES[claveTexto];
-    const fondo = COLORES[claveFondo];
-    const ratio = contraste(texto.hex, fondo.hex);
-    const nivel = etiqueta(ratio);
+      const nombreTexto = opciones.textoNombre || `${texto.nombre} <code>${texto.hex}</code>`;
+      const nombreFondo = opciones.fondoNombre || `${fondo.nombre} <code>${fondo.hex}</code>`;
+      const resultado = opciones.sinRatio
+        ? `<span class="ratio">—</span><br><span class="etiqueta etiqueta--no">No se usa</span>`
+        : `<span class="ratio">${formatoRatio(ratio)}</span><br><span class="etiqueta ${nivel.clase}">${nivel.texto}</span>`;
 
-    const fila = document.createElement("tr");
-    fila.innerHTML = `
-      <td><div class="ejemplo" style="color:${texto.hex};background:${fondo.hex}">${FRASE}</div></td>
-      <td class="pareja">${texto.nombre} <code>${texto.hex}</code><br>sobre ${fondo.nombre} <code>${fondo.hex}</code></td>
-      <td class="celda-resultado">
-        <span class="ratio">${formatoRatio(ratio)}</span><br>
-        <span class="etiqueta ${nivel.clase}">${nivel.texto}</span>
-      </td>`;
-    cuerpoTabla.appendChild(fila);
+      const fila = document.createElement("tr");
+      fila.innerHTML = `
+        <td><div class="ejemplo" style="color:${texto.hex};background:${fondo.hex}">${frase || FRASE}</div></td>
+        <td class="pareja">${nombreTexto}<br>sobre ${nombreFondo}</td>
+        <td class="celda-resultado">${resultado}</td>
+        <td class="uso">${uso}</td>`;
+      cuerpoTabla.appendChild(fila);
+    });
   });
 
-  // Ratios citadas en el texto de «Así sí / Así no»
+  // Ratios citadas en el texto
   document.querySelectorAll("[data-ratio]").forEach(el => {
     const [a, b] = el.dataset.ratio.split("|");
     el.textContent = formatoRatio(contraste(a, b));
   });
 
-  // ---------- 6. Variables CSS ----------
+  // ---------- Logotipo ----------
 
-  const lineasCss = [":root {"];
-  const secciones = [
-    ["Marca", ["principal", "secundario", "acento"]],
-    ["Neutros", ["fondo", "superficie", "texto", "textoSecundario"]],
-    ["Estados", ["exito", "aviso", "error"]]
+  const LOGOS = [
+    { titulo: "Principal, sobre crema", fondo: "fondo",       varas: "secundario", nudo: "accion",       nombre: "texto" },
+    { titulo: "Sobre espresso",         fondo: "fondoOscuro", varas: "textoOscuro", nudo: "accionOscuro", nombre: "textoOscuro" },
+    { titulo: "Una tinta",              fondo: "fondo",       varas: "texto",      nudo: "texto",        nombre: "texto" }
   ];
-  secciones.forEach(([titulo, claves], i) => {
-    if (i > 0) lineasCss.push("");
-    lineasCss.push(`  /* ${titulo} */`);
-    claves.forEach(clave => {
-      const c = COLORES[clave];
-      lineasCss.push(`  ${c.variable}: ${c.hex}; /* ${c.nombre} */`);
-      if (clave === "principal") {
-        lineasCss.push(`  --color-principal-hover: #EB7E60;`);
-      }
-    });
+
+  const contenedorLogos = document.getElementById("logos");
+  LOGOS.forEach(l => {
+    const [fondo, varas, nudo, nombre] = [l.fondo, l.varas, l.nudo, l.nombre].map(k => COLORES[k]);
+    const pieza = (rotulo, c) => `<li><i style="background:${c.hex}" aria-hidden="true"></i>${rotulo}: ${c.nombre} <code>${c.hex}</code></li>`;
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "logo";
+    tarjeta.innerHTML = `
+      <div class="logo__muestra" style="background:${fondo.hex}">
+        <svg viewBox="0 0 835 605" aria-hidden="true" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round"><circle cx="447.25" cy="129.4" r="26.05" style="fill:${nudo.hex}" transform="translate(-30 -35)"/><path d="M467.528 87.039c1.735-1.871 3.853-3.338 5.97-4.761 5.036-3.384 10.055-6.791 15.155-10.077l.206-.137c8.117-5.491 16.187-11.052 24.128-16.796 3.217-2.327 6.27-4.941 8.667-8.106 2.248-2.968 5.016-7.786 9.057-8.748 5.455-1.299 9.738 2.067 13.135 5.929 6.207 7.059 13.013 15.543 15.852 24.639.892 2.86 1.891 5.966 2.418 8.904.574 3.203-3.583 4.872-5.928 5.769-1.457.557-2.947 1.024-4.405 1.579-5.9 2.246-11.473 5.285-16.791 8.687-6.575 4.206-12.977 8.664-19.477 12.981-5.868 3.895-11.69 7.88-17.614 11.687-1.434.923-2.857 1.889-4.426 2.557-.93-2.114-1.359-4.662-2.03-6.889-2.862-9.499-9.383-17.545-17.472-23.184-2.088-1.455-4.344-2.619-6.445-4.034M494.532 131.172c1.027.456 2.016.995 2.934 1.643 8.692 6.14 17.705 11.778 26.501 17.762 19.841 13.496 40.066 26.42 59.773 40.113 4.972 3.455 9.926 6.938 14.978 10.276l.656.429c6.153 3.995 14.641 9.16 22.057 11.885 4.325 1.589 12.278 3.374 15.338 6.695 1.234 1.339.067 2.757-.757 4.032-1.44 2.228-3.071 4.337-4.556 6.537-6.777 10.04-13.297 20.267-20.201 30.219-.985 1.419-2.121 3.362-3.882 3.914-1.695.532-3.183-1.39-4.162-2.494-2.531-2.856-3.808-4.696-6.417-7.735-3.8-4.425-9.361-8.643-14.277-12.031-8.148-5.616-16.384-11.101-24.574-16.656l-.561-.375c-6.863-4.505-13.739-8.992-20.603-13.498-10.799-7.089-21.452-14.392-32.226-21.519l-.424-.285c-2.216-1.529-4.469-3.002-6.695-4.516-5.925-4.03-12.006-7.837-17.921-11.878-2.11-1.441-4.254-2.859-6.108-4.617.966-1.181 2.072-2.238 3.222-3.24 8.463-7.37 14.543-16.457 16.697-27.579.455-2.352.742-4.733 1.208-7.082M654.119 232.403c3.237.027 6.092 4.079 7.838 6.371 4.02 5.279 7.096 9.255 12.675 13.056 5.347 3.643 10.635 7.373 16.066 10.888 12.798 8.284 25.514 16.693 38.195 25.154l.605.412c9.137 6.286 18.494 12.241 27.653 18.493 10.944 7.47 21.985 14.799 32.929 22.267 9.588 6.543 19.23 13.004 28.97 19.318l.382.245c8.354 5.28 18.141 12.335 27.428 15.463 2.561.863 5.186 1.524 7.754 2.364 4.268 1.396 6.465 2.865 6.898 7.608.53 5.811-4.851 14.955-7.966 19.736-3.664 5.624-13.248 20.063-21.783 20.154-2.715.029-5.203-2.509-6.91-4.349-1.763-1.901-3.388-3.924-5.153-5.823-2.842-3.06-6.15-5.647-9.542-8.085l-.534-.381c-1.619-1.141-3.265-2.243-4.885-3.382-10.877-7.647-22.061-14.85-32.99-22.418-5.273-3.652-10.682-7.119-15.927-10.808l-.255-.176c-4.423-3.004-8.841-6.019-13.299-8.972-7.611-5.04-15.184-10.149-22.825-15.142-6.248-4.084-12.377-8.331-18.589-12.466-15.075-10.033-30.012-20.285-45.229-30.102-5.54-3.573-13.079-8.25-19.09-10.592-2.683-1.045-6.795-2.148-9.355-3.633-3.854-2.234-3.008-4.635-.929-7.871 4.455-6.934 8.975-13.826 13.633-20.625l.65-.948c2.081-2.93 4.123-5.888 6.269-8.77 1.092-1.467 4.835-7.007 7.316-6.986M491.008 245.725a22 22 0 0 1 2.756 2.38c3.081 3.124 6.103 6.306 9.159 9.454.497.513.945 1.071 1.446 1.58 3.939 4 7.797 8.072 11.753 12.057 12.053 12.143 22.937 22.93 35.58 34.634l.423.385c4.075 3.6 7.388 6.515 11.992 9.308 2.836 1.72 10.812 5.595 12.199 8.558 1.022 2.184-4.908 8.235-6.12 9.533a649 649 0 0 1-13.424 13.935c-3.513 3.547-7.051 7.073-10.7 10.48-1.038.968-2.116 1.892-3.303 2.67-.587-.055-1.162-.196-1.746-.281-.914-.133-1.822.212-2.741.3-1.975-1.903-4.808-7.011-6.276-9.328-4.282-6.76-9.319-12.694-14.817-18.489-4.534-4.779-9.139-9.488-13.684-14.258l-.707-.732c-2.413-2.464-4.823-4.947-7.287-7.36-9.497-9.297-18.959-18.611-28.263-28.102-2.074-2.116-4.124-4.259-6.019-6.537 1.154-1.72 5.553-6.019 7.138-7.596 5.856-5.828 11.563-11.796 17.355-17.687 1.686-1.715 3.362-3.46 5.286-4.904M686.42 335.092c1.006.366 1.987.799 2.904 1.351 2.214 1.333 4.418 2.683 6.565 4.121 10.938 7.326 21.189 14.4 31.761 21.837 2.051 1.444 2.156 1.58 2.185 4.083.033 2.844-.048 5.691-.058 8.536-.133 37.608.192 75.217.065 112.826-.101 29.783-.03 59.57-.021 89.354.003 9.805-.138 19.625.005 29.429q.017 1.202.096 2.4c.334 4.954 1.537 9 2.317 13.783.711 4.368 1.363 7.835-3.442 9.656-6.096 2.311-13.605 2.99-20.087 2.868-5.361-.1-19.757-.61-23.931-4.168-2.294-1.955-1.586-5.681-1.085-8.269.572-2.952 1.396-5.849 1.972-8.799.828-4.237.935-8.578.939-12.895.024-28.54.097-57.08.179-85.62.011-3.724.152-7.5-.031-11.216-1.087-1.593-2.496-2.938-3.837-4.325-8.781-9.083-17.486-18.272-26.486-27.138-5.081-5.005-10.029-10.117-15.043-15.185-6.484-6.554-12.803-13.277-19.331-19.785-6.533-6.512-12.946-13.135-19.437-19.687-8.359-8.439-16.483-17.121-25.202-25.188-4.298-3.978-8.432-6.877-13.508-9.786-2.317-1.327-9.631-5.104-9.959-8.073-.2-1.808 5.315-7.216 6.637-8.545 2.334-2.348 4.671-4.719 7.066-7.005 4.665-4.45 9.102-9.132 13.738-13.607a126 126 0 0 1 3.693-3.46c8.029-7.154 9.043-1.23 13.352 6.794 4.049 7.542 7.363 11.282 13.117 17.267l.524.54c1.39 1.417 2.83 2.785 4.225 4.198a1814 1814 0 0 0 16.418 16.409c7.077 6.991 14.012 14.125 21.092 21.112 10.965 10.821 21.569 22.01 32.873 32.475zM748.907 504.528c1.52 1.394 2.968 2.86 4.408 4.335 2.609 2.672 5.254 5.283 7.908 7.912 12.164 12.052 24.061 24.364 36.307 36.334 7.351 7.186 15.22 14.076 24.294 19.011 3.131 1.703 7.392 3.038 8.653 6.761 2.486 7.342-12.127 21.3-16.587 25.612-4.351 4.207-8.744 8.859-14.579 10.467-1.965.542-3.926 1.11-5.926 1.511-2.915-2.42-5.181-6.307-7.221-9.494-3.624-5.661-7.553-10.597-12.161-15.495-.461-.489-.928-.972-1.38-1.468-5.506-6.044-11.295-11.82-16.954-17.72l-.352-.357c-1.657-1.662-3.357-3.279-5.01-4.944-2.045-2.06-1.947-2.44-1.952-5.441-.003-2.013.045-4.034.07-6.046.188-14.55.083-29.107.332-43.655.041-2.434-.055-4.897.15-7.323" style="fill:${varas.hex};fill-rule:nonzero" transform="translate(-30 -35)"/><path d="M467.528 87.039c1.735-1.871 3.853-3.338 5.97-4.761 5.036-3.384 10.055-6.791 15.155-10.077l.206-.137c8.117-5.491 16.187-11.052 24.128-16.796 3.217-2.327 6.27-4.941 8.667-8.106 2.248-2.968 5.016-7.786 9.057-8.748 5.455-1.299 9.738 2.067 13.135 5.929 6.207 7.059 13.013 15.543 15.852 24.639.892 2.86 1.891 5.966 2.418 8.904.574 3.203-3.583 4.872-5.928 5.769-1.457.557-2.947 1.024-4.405 1.579-5.9 2.246-11.473 5.285-16.791 8.687-6.575 4.206-12.977 8.664-19.477 12.981-5.868 3.895-11.69 7.88-17.614 11.687-1.434.923-2.857 1.889-4.426 2.557-.93-2.114-1.359-4.662-2.03-6.889-2.862-9.499-9.383-17.545-17.472-23.184-2.088-1.455-4.344-2.619-6.445-4.034M494.532 131.172c1.027.456 2.016.995 2.934 1.643 8.692 6.14 17.705 11.778 26.501 17.762 19.841 13.496 40.066 26.42 59.773 40.113 4.972 3.455 9.926 6.938 14.978 10.276l.656.429c6.153 3.995 14.641 9.16 22.057 11.885 4.325 1.589 12.278 3.374 15.338 6.695 1.234 1.339.067 2.757-.757 4.032-1.44 2.228-3.071 4.337-4.556 6.537-6.777 10.04-13.297 20.267-20.201 30.219-.985 1.419-2.121 3.362-3.882 3.914-1.695.532-3.183-1.39-4.162-2.494-2.531-2.856-3.808-4.696-6.417-7.735-3.8-4.425-9.361-8.643-14.277-12.031-8.148-5.616-16.384-11.101-24.574-16.656l-.561-.375c-6.863-4.505-13.739-8.992-20.603-13.498-10.799-7.089-21.452-14.392-32.226-21.519l-.424-.285c-2.216-1.529-4.469-3.002-6.695-4.516-5.925-4.03-12.006-7.837-17.921-11.878-2.11-1.441-4.254-2.859-6.108-4.617.966-1.181 2.072-2.238 3.222-3.24 8.463-7.37 14.543-16.457 16.697-27.579.455-2.352.742-4.733 1.208-7.082M654.119 232.403c3.237.027 6.092 4.079 7.838 6.371 4.02 5.279 7.096 9.255 12.675 13.056 5.347 3.643 10.635 7.373 16.066 10.888 12.798 8.284 25.514 16.693 38.195 25.154l.605.412c9.137 6.286 18.494 12.241 27.653 18.493 10.944 7.47 21.985 14.799 32.929 22.267 9.588 6.543 19.23 13.004 28.97 19.318l.382.245c8.354 5.28 18.141 12.335 27.428 15.463 2.561.863 5.186 1.524 7.754 2.364 4.268 1.396 6.465 2.865 6.898 7.608.53 5.811-4.851 14.955-7.966 19.736-3.664 5.624-13.248 20.063-21.783 20.154-2.715.029-5.203-2.509-6.91-4.349-1.763-1.901-3.388-3.924-5.153-5.823-2.842-3.06-6.15-5.647-9.542-8.085l-.534-.381c-1.619-1.141-3.265-2.243-4.885-3.382-10.877-7.647-22.061-14.85-32.99-22.418-5.273-3.652-10.682-7.119-15.927-10.808l-.255-.176c-4.423-3.004-8.841-6.019-13.299-8.972-7.611-5.04-15.184-10.149-22.825-15.142-6.248-4.084-12.377-8.331-18.589-12.466-15.075-10.033-30.012-20.285-45.229-30.102-5.54-3.573-13.079-8.25-19.09-10.592-2.683-1.045-6.795-2.148-9.355-3.633-3.854-2.234-3.008-4.635-.929-7.871 4.455-6.934 8.975-13.826 13.633-20.625l.65-.948c2.081-2.93 4.123-5.888 6.269-8.77 1.092-1.467 4.835-7.007 7.316-6.986M491.008 245.725a22 22 0 0 1 2.756 2.38c3.081 3.124 6.103 6.306 9.159 9.454.497.513.945 1.071 1.446 1.58 3.939 4 7.797 8.072 11.753 12.057 12.053 12.143 22.937 22.93 35.58 34.634l.423.385c4.075 3.6 7.388 6.515 11.992 9.308 2.836 1.72 10.812 5.595 12.199 8.558 1.022 2.184-4.908 8.235-6.12 9.533a649 649 0 0 1-13.424 13.935c-3.513 3.547-7.051 7.073-10.7 10.48-1.038.968-2.116 1.892-3.303 2.67-.587-.055-1.162-.196-1.746-.281-.914-.133-1.822.212-2.741.3-1.975-1.903-4.808-7.011-6.276-9.328-4.282-6.76-9.319-12.694-14.817-18.489-4.534-4.779-9.139-9.488-13.684-14.258l-.707-.732c-2.413-2.464-4.823-4.947-7.287-7.36-9.497-9.297-18.959-18.611-28.263-28.102-2.074-2.116-4.124-4.259-6.019-6.537 1.154-1.72 5.553-6.019 7.138-7.596 5.856-5.828 11.563-11.796 17.355-17.687 1.686-1.715 3.362-3.46 5.286-4.904M686.42 335.092c1.006.366 1.987.799 2.904 1.351 2.214 1.333 4.418 2.683 6.565 4.121 10.938 7.326 21.189 14.4 31.761 21.837 2.051 1.444 2.156 1.58 2.185 4.083.033 2.844-.048 5.691-.058 8.536-.133 37.608.192 75.217.065 112.826-.101 29.783-.03 59.57-.021 89.354.003 9.805-.138 19.625.005 29.429q.017 1.202.096 2.4c.334 4.954 1.537 9 2.317 13.783.711 4.368 1.363 7.835-3.442 9.656-6.096 2.311-13.605 2.99-20.087 2.868-5.361-.1-19.757-.61-23.931-4.168-2.294-1.955-1.586-5.681-1.085-8.269.572-2.952 1.396-5.849 1.972-8.799.828-4.237.935-8.578.939-12.895.024-28.54.097-57.08.179-85.62.011-3.724.152-7.5-.031-11.216-1.087-1.593-2.496-2.938-3.837-4.325-8.781-9.083-17.486-18.272-26.486-27.138-5.081-5.005-10.029-10.117-15.043-15.185-6.484-6.554-12.803-13.277-19.331-19.785-6.533-6.512-12.946-13.135-19.437-19.687-8.359-8.439-16.483-17.121-25.202-25.188-4.298-3.978-8.432-6.877-13.508-9.786-2.317-1.327-9.631-5.104-9.959-8.073-.2-1.808 5.315-7.216 6.637-8.545 2.334-2.348 4.671-4.719 7.066-7.005 4.665-4.45 9.102-9.132 13.738-13.607a126 126 0 0 1 3.693-3.46c8.029-7.154 9.043-1.23 13.352 6.794 4.049 7.542 7.363 11.282 13.117 17.267l.524.54c1.39 1.417 2.83 2.785 4.225 4.198a1814 1814 0 0 0 16.418 16.409c7.077 6.991 14.012 14.125 21.092 21.112 10.965 10.821 21.569 22.01 32.873 32.475zM748.907 504.528c1.52 1.394 2.968 2.86 4.408 4.335 2.609 2.672 5.254 5.283 7.908 7.912 12.164 12.052 24.061 24.364 36.307 36.334 7.351 7.186 15.22 14.076 24.294 19.011 3.131 1.703 7.392 3.038 8.653 6.761 2.486 7.342-12.127 21.3-16.587 25.612-4.351 4.207-8.744 8.859-14.579 10.467-1.965.542-3.926 1.11-5.926 1.511-2.915-2.42-5.181-6.307-7.221-9.494-3.624-5.661-7.553-10.597-12.161-15.495-.461-.489-.928-.972-1.38-1.468-5.506-6.044-11.295-11.82-16.954-17.72l-.352-.357c-1.657-1.662-3.357-3.279-5.01-4.944-2.045-2.06-1.947-2.44-1.952-5.441-.003-2.013.045-4.034.07-6.046.188-14.55.083-29.107.332-43.655.041-2.434-.055-4.897.15-7.323" style="fill:${varas.hex};fill-rule:nonzero" transform="matrix(-1 0 0 1 864.5 -35)"/><path d="m430.6 185.2 17.7 14.7 15.5-14.3 35.6 23.4-67.6 68.3-30.7-29.5 15.2-14.7-20.6-24.6z" style="fill:${varas.hex};fill-rule:nonzero;stroke:${varas.hex};stroke-width:3px" transform="matrix(.94463 0 0 .94895 -4.982 -23.28)"/></svg>
+        <span class="logo__nombre" style="color:${nombre.hex}">Guadua Café</span>
+      </div>
+      <div class="logo__cuerpo">
+        <p class="muestra__nombre">${l.titulo}</p>
+        <ul class="logo__piezas">
+          ${pieza("Varas", varas)}${pieza("Nudo", nudo)}${pieza("Nombre", nombre)}
+        </ul>
+      </div>`;
+    contenedorLogos.appendChild(tarjeta);
   });
-  lineasCss.push("", "  /* Botón principal */",
-                 "  --boton-fondo: var(--color-principal);",
-                 "  --boton-texto: var(--color-fondo);", "}");
-  const textoCss = lineasCss.join("\n");
+
+  // ---------- Variables CSS ----------
+
+  const v = clave => COLORES[clave];
+  const linea = (variable, hex, comentario) => {
+    const base = `  ${variable}: ${hex};`;
+    return comentario ? base.padEnd(Math.max(38, base.length + 1)) + `/* ${comentario} */` : base;
+  };
+  const textoCss = [
+    ":root {",
+    "  /* Marca */",
+    linea(v("accion").variable, v("accion").hex, v("accion").nombre),
+    linea(v("accionHover").variable, v("accionHover").hex),
+    linea(v("accionPulsado").variable, v("accionPulsado").hex),
+    linea(v("secundario").variable, v("secundario").hex, v("secundario").nombre),
+    linea(v("acento").variable, v("acento").hex, v("acento").nombre),
+    "",
+    "  /* Neutros */",
+    linea(v("fondo").variable, v("fondo").hex, v("fondo").nombre),
+    linea(v("superficie").variable, v("superficie").hex, v("superficie").nombre),
+    linea(v("texto").variable, v("texto").hex, v("texto").nombre),
+    linea(v("textoSecundario").variable, v("textoSecundario").hex, v("textoSecundario").nombre),
+    linea(v("fondoOscuro").variable, v("fondoOscuro").hex, "Espresso, bandas"),
+    "",
+    "  /* Variantes sobre bandas espresso */",
+    linea(v("accionOscuro").variable, v("accionOscuro").hex, v("accionOscuro").nombre),
+    linea(v("accionOscuroHover").variable, v("accionOscuroHover").hex),
+    linea(v("secundarioOscuro").variable, v("secundarioOscuro").hex, v("secundarioOscuro").nombre),
+    linea(v("textoOscuro").variable, v("textoOscuro").hex, v("textoOscuro").nombre),
+    "",
+    "  /* Estados */",
+    linea(v("exito").variable, v("exito").hex, v("exito").nombre),
+    linea(v("aviso").variable, v("aviso").hex, v("aviso").nombre),
+    linea(v("error").variable, v("error").hex, v("error").nombre),
+    "",
+    "  /* Botón principal */",
+    "  --boton-fondo: var(--color-accion);",
+    "  --boton-texto: var(--color-fondo);",
+    "  --foco: var(--color-texto);",
+    "}"
+  ].join("\n");
 
   const escapar = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   document.getElementById("codigo-css").innerHTML = textoCss
     .split("\n")
-    .map(linea => escapar(linea)
+    .map(l => escapar(l)
       .replace(/(\/\*.*?\*\/)/g, '<span class="comentario">$1</span>')
       .replace(/: (#[0-9A-Fa-f]{6}|var\([^)]+\));/, ': <span class="valor">$1</span>;'))
     .join("\n");
