@@ -1,0 +1,139 @@
+/* Tokens de diseño de Guadua Café · fuente: docs/guia-de-marca (paleta-de-color-web.md y tipografia-web.md) */
+
+:root {
+  /* Color · marca: terracota solo para comprar, oliva para el origen, panela para las fechas */
+  --color-accion: #80361E;            /* Terracota cocida */
+  --color-accion-hover: #6A2C19;
+  --color-accion-pulsado: #5E2716;
+  --color-secundario: #55612D;        /* Verde oliva */
+  --color-acento: #C99A3B;            /* Panela */
+
+  /* Color · neutros: fondos crema y texto espresso, nunca blanco ni negro puro */
+  --color-fondo: #F3EADA;             /* Crema natural */
+  --color-superficie: #E8DAC2;        /* Crema honda */
+  --color-texto: #2B1D16;             /* Espresso */
+  --color-texto-secundario: #64503F;  /* Espresso suave */
+  --color-fondo-oscuro: #2B1D16;      /* Espresso, bandas */
+
+  /* Color · variantes para usar dentro de las bandas espresso */
+  --color-accion-sobre-oscuro: #E59876;       /* Terracota clara */
+  --color-accion-sobre-oscuro-hover: #EAA584;
+  --color-secundario-sobre-oscuro: #A3AD6B;   /* Oliva claro */
+  --color-texto-sobre-oscuro: #F3EADA;        /* Crema natural */
+
+  /* Color · estados, siempre acompañados de icono y texto */
+  --color-exito: #2D6544;             /* Cafetal */
+  --color-aviso: #7E520A;             /* Miel */
+  --color-error: #9A2D48;             /* Grosella */
+
+  /* Color · botón principal y anillo de foco */
+  --boton-fondo: var(--color-accion);
+  --boton-texto: var(--color-fondo);
+  --foco: var(--color-texto);
+
+  /* Tipografía · familias */
+  --fuente-titulos: "Bricolage Grotesque", Georgia, serif;
+  --fuente-texto: "Figtree", system-ui, sans-serif;
+  --fuente-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* Tipografía · pesos (máximo tres por fuente, nada de 300 o menos) */
+  --peso-titulo-h3: 500;
+  --peso-titulo: 600;
+  --peso-cifra: 700;
+  --peso-texto: 400;
+  --peso-medio: 500;
+  --peso-fuerte: 600;
+  --peso-mono: 400;
+  --peso-mono-fuerte: 500;
+
+  /* Tipografía · tamaños fluidos con clamp(): valor de móvil a 375 px, de escritorio a 1280 px */
+  --texto-h1: clamp(2.5rem, 1.878rem + 2.652vw, 4rem);          /* 40 → 64 px */
+  --texto-h2: clamp(1.875rem, 1.512rem + 1.547vw, 2.75rem);     /* 30 → 44 px */
+  --texto-h3: clamp(1.375rem, 1.22rem + 0.663vw, 1.75rem);      /* 22 → 28 px */
+  --texto-cifra: clamp(2.5rem, 2.086rem + 1.768vw, 3.5rem);     /* 40 → 56 px */
+  --texto-base: clamp(1.0625rem, 1.0366rem + 0.1105vw, 1.125rem);    /* 17 → 18 px · PROPUESTA: la guía lo cambia de un salto a 1024 px */
+  --texto-pequeno: clamp(0.875rem, 0.8491rem + 0.1105vw, 0.9375rem); /* 14 → 15 px · PROPUESTA: la guía lo cambia de un salto a 1024 px */
+  --texto-dato: clamp(0.9375rem, 0.9116rem + 0.1105vw, 1rem);        /* 15 → 16 px · PROPUESTA: la guía lo cambia de un salto a 1024 px */
+  --texto-boton: 1.125rem;                                      /* 18 px fijo en móvil y escritorio */
+  --texto-antetitulo: 0.8125rem;                                /* 13 px fijo en móvil y escritorio */
+
+  /* Tipografía · alturas de línea */
+  --linea-h1: 1.05;
+  --linea-h2: 1.1;
+  --linea-h3: 1.2;
+  --linea-texto: 1.6;
+  --linea-pequeno: 1.5;
+  --linea-boton: 1.2;
+  --linea-cifra: 1;
+  --linea-antetitulo: 1.4;
+
+  /* Tipografía · espaciado entre letras */
+  --interletra-h1: -0.02em;
+  --interletra-h2: -0.01em;
+  --interletra-pequeno: 0.01em;
+  --interletra-boton: 0.01em;
+  --interletra-antetitulo: 0.12em;
+
+  /* Espaciado · escala de 8 pasos por tamaño, de 4 a 96 px · PROPUESTA */
+  --espacio-2xs: 0.25rem;  /* 4 px */
+  --espacio-xs: 0.5rem;    /* 8 px */
+  --espacio-s: 1rem;       /* 16 px */
+  --espacio-m: 1.5rem;     /* 24 px */
+  --espacio-l: 2rem;       /* 32 px */
+  --espacio-xl: 3rem;      /* 48 px */
+  --espacio-2xl: 4rem;     /* 64 px */
+  --espacio-3xl: 6rem;     /* 96 px */
+
+  /* Radios de esquina · PROPUESTA: valores sacados del CSS de guia-de-marca.html */
+  --radio-pequeno: 4px;    /* sellos de lote y de fecha, chips */
+  --radio-medio: 8px;      /* botones y mensajes de estado */
+  --radio-grande: 10px;    /* tarjetas, tablas de planes, ficha */
+
+  /* Bordes y foco */
+  --borde-fino: 1px;       /* PROPUESTA: líneas y separadores, como en guia-de-marca.html */
+  --borde-boton: 1.5px;    /* contorno del botón secundario */
+  --borde-estado: 3px;     /* PROPUESTA: borde izquierdo de los mensajes de estado, como en guia-de-marca.html */
+  --foco-grosor: 2px;      /* anillo de foco */
+  --foco-separacion: 2px;  /* separación del anillo de foco */
+
+  /* Medidas · ancho máximo del texto corrido */
+  --ancho-texto: 66ch;
+
+  /* Medidas · anchos de referencia: 375 px es el móvil de la guía, 1120 px el contenedor de guia-de-marca.html (PROPUESTA) */
+  --ancho-movil: 23.4375rem;       /* 375 px */
+  --ancho-contenedor: 70rem;       /* 1120 px · PROPUESTA */
+
+  /* Medidas · botón (52 px de alto mínimo y 28 px de margen lateral, de la paleta) */
+  --boton-alto-min: 3.25rem;       /* 52 px */
+  --boton-relleno-x: 1.75rem;      /* 28 px */
+
+  /* Medidas · piezas de los componentes · PROPUESTA */
+  --logo-ancho: 8.75rem;           /* 140 px: mínimo del imagotipo horizontal según la guía */
+  --logo-ancho-grande: 11rem;      /* 176 px: cabecera de escritorio y pie */
+  --icono: 1.5rem;                 /* 24 px: iconos de línea (menú, pregunta frecuente) */
+  --paso-numero: 3rem;             /* 48 px: círculo del paso numerado */
+  --transicion: 150ms ease;        /* cambios de color en hover y pulsado */
+
+  /* Color · líneas y velos derivados de espresso y crema (en guia-de-marca.html) · PROPUESTA */
+  --color-linea: color-mix(in srgb, var(--color-texto) 14%, transparent);
+  --color-linea-fuerte: color-mix(in srgb, var(--color-texto) 30%, transparent);
+  --color-linea-sobre-oscuro: color-mix(in srgb, var(--color-texto-sobre-oscuro) 16%, transparent);
+  --color-texto-secundario-sobre-oscuro: color-mix(in srgb, var(--color-texto-sobre-oscuro) 78%, var(--color-fondo-oscuro));
+  --color-velo: color-mix(in srgb, var(--color-texto) 6%, transparent);
+  --color-velo-pulsado: color-mix(in srgb, var(--color-texto) 12%, transparent);
+  --color-velo-sobre-oscuro: color-mix(in srgb, var(--color-texto-sobre-oscuro) 10%, transparent);
+  --color-velo-sobre-oscuro-pulsado: color-mix(in srgb, var(--color-texto-sobre-oscuro) 18%, transparent);
+  --color-superficie-pulsada: color-mix(in srgb, var(--color-superficie) 90%, var(--color-texto));
+
+  /* Color · pulsado del botón dentro de una banda: la guía no lo fija (5,8:1 con texto espresso) · PROPUESTA */
+  --color-accion-sobre-oscuro-pulsado: color-mix(in srgb, var(--color-accion-sobre-oscuro) 88%, var(--color-texto));
+}
+
+/* Bandas espresso (cabecera, pie, línea del mes, suscripción): cambian botón y foco */
+.banda {
+  background: var(--color-fondo-oscuro);
+  color: var(--color-texto-sobre-oscuro);
+  --boton-fondo: var(--color-accion-sobre-oscuro);
+  --boton-texto: var(--color-texto);
+  --foco: var(--color-texto-sobre-oscuro);
+}

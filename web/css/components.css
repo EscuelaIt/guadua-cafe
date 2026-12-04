@@ -1,0 +1,438 @@
+/* Componentes de la portada de Guadua Café · solo usa variables de tokens.css */
+/* Cada estado responde a la pseudoclase real y a una clase (.es-hover, .es-foco, .es-pulsado) para mostrarlo fijo en la guía de componentes. */
+/* Las consultas @container y @media llevan el ancho escrito: CSS no admite variables en ellas. */
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-weight: var(--peso-texto);
+  font-size: var(--texto-base);
+  line-height: var(--linea-texto);
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--fuente-titulos); color: inherit; text-wrap: balance; }
+h1 { font-size: var(--texto-h1); font-weight: var(--peso-titulo); line-height: var(--linea-h1); letter-spacing: var(--interletra-h1); }
+h2 { font-size: var(--texto-h2); font-weight: var(--peso-titulo); line-height: var(--linea-h2); letter-spacing: var(--interletra-h2); }
+h3 { font-size: var(--texto-h3); font-weight: var(--peso-titulo-h3); line-height: var(--linea-h3); }
+p { margin: 0; max-width: var(--ancho-texto); }
+strong { font-weight: var(--peso-fuerte); }
+small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); letter-spacing: var(--interletra-pequeno); }
+.dato { font-family: var(--fuente-mono); font-size: var(--texto-dato); font-weight: var(--peso-mono); line-height: var(--linea-pequeno); }
+
+/* Foco: siempre visible, anillo espresso sobre crema y crema dentro de una banda */
+:focus-visible, .es-foco {
+  outline: var(--foco-grosor) solid var(--foco);
+  outline-offset: var(--foco-separacion);
+}
+
+.visualmente-oculto {
+  position: absolute; width: var(--borde-fino); height: var(--borde-fino); margin: calc(var(--borde-fino) * -1); padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Contenedor de página: también es contenedor de consulta para que los componentes se adapten a su ancho */
+.contenedor {
+  container-type: inline-size;
+  width: 100%;
+  max-width: var(--ancho-contenedor);
+  margin-inline: auto;
+  /* Margen lateral: 16 px en móvil, crece con el ancho disponible hasta 32 px */
+  padding-inline: clamp(var(--espacio-s), 3cqi, var(--espacio-l));
+}
+
+/* Antetítulo: Figtree 600 en mayúsculas, verde oliva (oliva claro en bandas) */
+.antetitulo {
+  display: block;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-antetitulo);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--linea-antetitulo);
+  letter-spacing: var(--interletra-antetitulo);
+  text-transform: uppercase;
+  color: var(--color-secundario);
+}
+.banda .antetitulo { color: var(--color-secundario-sobre-oscuro); }
+
+/* Texto pendiente de cerrar con Guadua: se ve en la maqueta para que nadie lo dé por bueno */
+.pendiente {
+  color: var(--color-texto-secundario);
+  border: var(--borde-fino) dashed var(--color-linea-fuerte);
+  border-radius: var(--radio-pequeno);
+  padding-inline: var(--espacio-2xs);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.banda .pendiente { color: var(--color-texto-secundario-sobre-oscuro); border-color: var(--color-linea-sobre-oscuro); }
+
+/* Sello de fecha: relleno panela con texto espresso, para el día de tueste y el sábado límite */
+.sello-fecha {
+  background: var(--color-acento);
+  color: var(--color-texto);
+  font-weight: var(--peso-medio);
+  border-radius: var(--radio-pequeno);
+  padding-inline: var(--espacio-2xs);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Logotipo (imagotipo horizontal; colores por variable para crema o banda) ---------- */
+
+.logo {
+  --logo-varas: var(--color-secundario);
+  --logo-nudo: var(--color-accion);
+  --logo-nombre: var(--color-texto);
+  display: inline-flex;
+  border-radius: var(--radio-pequeno);
+  text-decoration: none;
+}
+.logo svg { display: block; width: var(--logo-ancho); height: auto; }
+.banda .logo {
+  --logo-varas: var(--color-texto-sobre-oscuro);
+  --logo-nudo: var(--color-accion-sobre-oscuro);
+  --logo-nombre: var(--color-texto-sobre-oscuro);
+}
+
+/* ---------- Enlace de navegación (cabecera y pie) ---------- */
+
+.enlace-nav {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--espacio-xl);
+  padding-inline: var(--espacio-xs);
+  border-radius: var(--radio-pequeno);
+  color: var(--color-texto-sobre-oscuro);
+  font-size: var(--texto-pequeno);
+  font-weight: var(--peso-medio);
+  line-height: var(--linea-pequeno);
+  text-decoration: none;
+  transition: background-color var(--transicion);
+}
+.enlace-nav:hover, .enlace-nav.es-hover { background: var(--color-velo-sobre-oscuro); }
+.enlace-nav:active, .enlace-nav.es-pulsado { background: var(--color-velo-sobre-oscuro-pulsado); }
+
+/* ---------- Cabecera (banda espresso) ---------- */
+
+.cabecera {
+  container: cabecera / inline-size;
+  position: relative;
+  background: var(--color-fondo-oscuro);
+  color: var(--color-texto-sobre-oscuro);
+}
+.cabecera__interior {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2xs);
+  padding-block: var(--espacio-xs);
+}
+.cabecera__logo { margin-inline-end: auto; }
+.cabecera__oficinas { text-align: end; }
+.cabecera__nav { display: none; }
+.cabecera__lista { display: flex; align-items: center; gap: var(--espacio-2xs); margin: 0; padding: 0; list-style: none; }
+
+/* Botón de menú (móvil): contorno crema, como el botón secundario dentro de una banda */
+.cabecera__menu > summary {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--espacio-xl);
+  block-size: var(--espacio-xl);
+  border: var(--borde-boton) solid var(--color-texto-sobre-oscuro);
+  border-radius: var(--radio-medio);
+  color: var(--color-texto-sobre-oscuro);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+.cabecera__menu > summary::-webkit-details-marker { display: none; }
+.cabecera__menu > summary svg { inline-size: var(--icono); block-size: var(--icono); }
+.cabecera__menu > summary:hover, .cabecera__menu > summary.es-hover { background: var(--color-velo-sobre-oscuro); }
+.cabecera__menu > summary:active, .cabecera__menu > summary.es-pulsado { background: var(--color-velo-sobre-oscuro-pulsado); }
+.cabecera__menu .icono-cerrar { display: none; }
+.cabecera__menu[open] .icono-abrir { display: none; }
+.cabecera__menu[open] .icono-cerrar { display: block; }
+
+.cabecera__panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 1;
+  background: var(--color-fondo-oscuro);
+  border-top: var(--borde-fino) solid var(--color-linea-sobre-oscuro);
+  padding: var(--espacio-xs) var(--espacio-s) var(--espacio-m);
+}
+.cabecera__panel ul { display: grid; gap: var(--espacio-2xs); margin: 0; padding: 0; list-style: none; }
+.cabecera__panel .enlace-nav { display: flex; font-size: var(--texto-base); }
+
+@container cabecera (min-width: 60rem) {
+  .cabecera__interior { padding-block: var(--espacio-s); }
+  .cabecera .logo svg { width: var(--logo-ancho-grande); }
+  .cabecera__nav { display: block; }
+  .cabecera__nav .enlace-nav { font-size: var(--texto-base); }
+  .cabecera__oficinas, .cabecera__menu { display: none; }
+}
+
+/* ---------- Pie (banda espresso) ---------- */
+
+.pie {
+  container: pie / inline-size;
+  background: var(--color-fondo-oscuro);
+  color: var(--color-texto-sobre-oscuro);
+  padding-block: var(--espacio-xl) var(--espacio-l);
+}
+.pie .logo svg { width: var(--logo-ancho-grande); }
+.pie__rejilla { display: grid; gap: var(--espacio-l); grid-template-columns: 1fr; }
+.pie__marca { display: grid; gap: var(--espacio-s); align-content: start; }
+.pie__contacto { color: var(--color-texto-secundario-sobre-oscuro); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); }
+.pie__grupo { display: grid; gap: var(--espacio-xs); align-content: start; }
+.pie__lista { display: grid; margin: 0 0 0 calc(var(--espacio-xs) * -1); padding: 0; list-style: none; }
+.pie__legal {
+  margin-top: var(--espacio-xl);
+  padding-top: var(--espacio-m);
+  border-top: var(--borde-fino) solid var(--color-linea-sobre-oscuro);
+  color: var(--color-texto-secundario-sobre-oscuro);
+  font-size: var(--texto-pequeno);
+  line-height: var(--linea-pequeno);
+}
+
+@container pie (min-width: 40rem) {
+  .pie__rejilla { grid-template-columns: repeat(2, 1fr); }
+}
+@container pie (min-width: 60rem) {
+  .pie__rejilla { grid-template-columns: 2fr repeat(3, 1fr); }
+}
+
+/* ---------- Botones ---------- */
+
+:root {
+  --boton-fondo-hover: var(--color-accion-hover);
+  --boton-fondo-pulsado: var(--color-accion-pulsado);
+  --boton-secundario-color: var(--color-texto);
+  --boton-secundario-hover: var(--color-velo);
+  --boton-secundario-pulsado: var(--color-velo-pulsado);
+}
+.banda {
+  --boton-fondo-hover: var(--color-accion-sobre-oscuro-hover);
+  --boton-fondo-pulsado: var(--color-accion-sobre-oscuro-pulsado);
+  --boton-secundario-color: var(--color-texto-sobre-oscuro);
+  --boton-secundario-hover: var(--color-velo-sobre-oscuro);
+  --boton-secundario-pulsado: var(--color-velo-sobre-oscuro-pulsado);
+}
+
+/* En móvil el botón ocupa todo el ancho; a partir de 30rem de contenedor, el de su texto */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-xs);
+  width: 100%;
+  min-height: var(--boton-alto-min);
+  padding: var(--espacio-xs) var(--boton-relleno-x);
+  border: var(--borde-boton) solid transparent;
+  border-radius: var(--radio-medio);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-boton);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--linea-boton);
+  letter-spacing: var(--interletra-boton);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+@container (min-width: 30rem) { .boton { width: auto; } }
+
+/* Principal: terracota cocida (terracota clara en bandas); se oscurece al pasar y al pulsar, nunca se aclara sobre crema */
+.boton--principal { background: var(--boton-fondo); color: var(--boton-texto); }
+.boton--principal:hover, .boton--principal.es-hover { background: var(--boton-fondo-hover); }
+.boton--principal:active, .boton--principal.es-pulsado { background: var(--boton-fondo-pulsado); }
+
+/* Secundario: contorno espresso de 1,5 px y fondo transparente (crema en bandas) */
+.boton--secundario {
+  background: transparent;
+  color: var(--boton-secundario-color);
+  border-color: var(--boton-secundario-color);
+}
+.boton--secundario:hover, .boton--secundario.es-hover { background: var(--boton-secundario-hover); }
+.boton--secundario:active, .boton--secundario.es-pulsado { background: var(--boton-secundario-pulsado); }
+
+/* ---------- Enlace (en el texto y en las tarjetas) ---------- */
+
+.enlace {
+  color: var(--color-texto);
+  font-weight: var(--peso-medio);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-secundario);
+  text-decoration-thickness: var(--borde-boton);
+  text-underline-offset: var(--espacio-2xs);
+  border-radius: var(--radio-pequeno);
+  transition: color var(--transicion), text-decoration-color var(--transicion);
+}
+.enlace:hover, .enlace.es-hover {
+  text-decoration-color: var(--color-texto);
+  text-decoration-thickness: var(--foco-grosor);
+}
+.enlace:active, .enlace.es-pulsado {
+  color: var(--color-texto-secundario);
+  text-decoration-color: var(--color-texto-secundario);
+}
+.banda .enlace { color: var(--color-texto-sobre-oscuro); text-decoration-color: var(--color-secundario-sobre-oscuro); }
+.banda .enlace:hover, .banda .enlace.es-hover { text-decoration-color: var(--color-texto-sobre-oscuro); }
+.banda .enlace:active, .banda .enlace.es-pulsado { color: var(--color-texto-secundario-sobre-oscuro); text-decoration-color: var(--color-texto-secundario-sobre-oscuro); }
+.enlace__flecha { display: inline-block; margin-inline-start: var(--espacio-2xs); }
+
+/* ---------- Tarjeta (base de la tarjeta de plan y la de café del mes) ---------- */
+/* Toda la tarjeta es pulsable: el enlace se estira sobre ella y el foco se dibuja en la tarjeta */
+
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  padding: var(--espacio-m);
+  background: var(--color-superficie);
+  border: var(--borde-fino) solid transparent;
+  border-radius: var(--radio-grande);
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+.tarjeta__enlace::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tarjeta__enlace:focus-visible { outline: none; }
+
+.tarjeta:hover, .tarjeta.es-hover { border-color: var(--color-linea-fuerte); }
+.tarjeta:hover .tarjeta__enlace, .tarjeta.es-hover .tarjeta__enlace {
+  text-decoration-color: var(--color-texto);
+  text-decoration-thickness: var(--foco-grosor);
+}
+.tarjeta:has(.tarjeta__enlace:focus-visible), .tarjeta.es-foco {
+  outline: var(--foco-grosor) solid var(--foco);
+  outline-offset: var(--foco-separacion);
+}
+.tarjeta:has(.tarjeta__enlace:active), .tarjeta.es-pulsado {
+  background: var(--color-superficie-pulsada);
+  border-color: var(--color-linea-fuerte);
+}
+.tarjeta__pie { margin-top: auto; padding-top: var(--espacio-s); border-top: var(--borde-fino) solid var(--color-linea); }
+
+/* Rejilla de tarjetas: una columna en móvil, tres en escritorio */
+.rejilla-tarjetas { display: grid; gap: var(--espacio-s); grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+@container (min-width: 56rem) {
+  .rejilla-tarjetas { grid-template-columns: repeat(3, 1fr); gap: var(--espacio-m); }
+}
+
+/* ---------- Tarjeta de plan ---------- */
+
+.tarjeta-plan__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espacio-xs); }
+.tarjeta-plan__para { color: var(--color-texto); }
+.tarjeta-plan__cafe { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espacio-2xs) var(--espacio-xs); color: var(--color-texto-secundario); }
+.tarjeta-plan__cafe .dato { color: var(--color-texto); font-weight: var(--peso-mono-fuerte); }
+
+/* Etiqueta «Para probar»: contorno espresso; la terracota queda solo para «Recomendado» */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--espacio-xs);
+  border: var(--borde-fino) solid var(--color-texto);
+  border-radius: var(--radio-pequeno);
+  color: var(--color-texto);
+  font-size: var(--texto-pequeno);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--linea-pequeno);
+}
+
+/* Precio: cifra grande en espresso, Bricolage 700; la nota en Figtree pequeño */
+.precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espacio-2xs) var(--espacio-xs); }
+.precio__cifra {
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-cifra);
+  font-weight: var(--peso-cifra);
+  line-height: var(--linea-cifra);
+  color: var(--color-texto);
+}
+.precio__nota { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); }
+
+/* ---------- Tarjeta de café del mes ---------- */
+
+.tarjeta-cafe__foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--espacio-s);
+  background: var(--color-fondo);
+  border: var(--borde-fino) dashed var(--color-linea-fuerte);
+  border-radius: var(--radio-medio);
+  color: var(--color-texto-secundario);
+  font-size: var(--texto-pequeno);
+  line-height: var(--linea-pequeno);
+  text-align: center;
+}
+.tarjeta-cafe__textos { display: grid; gap: var(--espacio-xs); }
+.tarjeta-cafe__origen { color: var(--color-secundario); }
+
+/* ---------- Paso numerado ---------- */
+
+.pasos { display: grid; gap: var(--espacio-l); margin: 0; padding: 0; list-style: none; }
+.paso {
+  display: grid;
+  grid-template-columns: var(--paso-numero) 1fr;
+  gap: var(--espacio-s);
+  align-items: start;
+  align-content: start;
+}
+.paso__numero {
+  display: grid;
+  place-items: center;
+  inline-size: var(--paso-numero);
+  aspect-ratio: 1;
+  border: var(--borde-boton) solid var(--color-texto);
+  border-radius: 50%;
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-h3);
+  font-weight: var(--peso-cifra);
+  line-height: var(--linea-cifra);
+}
+.paso__cuerpo { display: grid; gap: var(--espacio-xs); }
+.paso__cuerpo p { color: var(--color-texto-secundario); }
+
+@container (min-width: 40rem) {
+  .pasos { grid-template-columns: repeat(2, 1fr); gap: var(--espacio-l) var(--espacio-m); }
+}
+@container (min-width: 60rem) {
+  .pasos { grid-template-columns: repeat(4, 1fr); }
+  .paso { grid-template-columns: 1fr; }
+}
+
+/* ---------- Pregunta frecuente ---------- */
+
+.preguntas { margin: 0; padding: 0; list-style: none; border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.pregunta { border-bottom: var(--borde-fino) solid var(--color-linea-fuerte); }
+.pregunta__titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  min-height: var(--boton-alto-min);
+  padding: var(--espacio-s) var(--espacio-xs);
+  border-radius: var(--radio-medio);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--linea-h3);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+.pregunta__titulo::-webkit-details-marker { display: none; }
+.pregunta__titulo:hover, .pregunta__titulo.es-hover { background: var(--color-velo); }
+.pregunta__titulo:active, .pregunta__titulo.es-pulsado { background: var(--color-velo-pulsado); }
+.pregunta__icono { flex: none; inline-size: var(--icono); block-size: var(--icono); }
+.pregunta__icono .vertical { transform-box: fill-box; transform-origin: center; transition: transform var(--transicion); }
+.pregunta[open] .pregunta__icono .vertical { transform: scaleY(0); }
+.pregunta__respuesta { padding: 0 var(--espacio-xs) var(--espacio-m); }
+
+/* ---------- Movimiento reducido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
