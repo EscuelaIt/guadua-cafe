@@ -9,15 +9,15 @@
 ## 1. Primera pantalla: qué es y cuánto cuesta
 
 - **Antetítulo:** Club Guadua
-- **Titular (H1):** Tu suscripción de café, del tostadero a casa
-- **Texto:** Un envío al mes: lo tostamos el lunes y te llega esa misma semana. Desde 14 € al mes, envío incluido. Sin permanencia: te das de baja desde tu cuenta.
+- **Titular (H1):** Suscripción de café desde 14 €, envío incluido
+- **Texto:** Un envío al mes: lo tostamos el lunes y te llega esa misma semana. Sin permanencia: te das de baja desde tu cuenta, sin llamar.
 - **Botón:** Elige tu café
 - **Enlace en la cabecera:** Café para oficinas
 - **Foto:** [PENDIENTE: foto de producto de la sesión de enero de 2027. Hasta entonces, una de las fotos que ya hay del tueste]
 
 ### Por qué este texto
 
-- **El titular es el de la opción A.** Lleva la palabra clave en el H1 y dice qué se vende sin tener que pensar.
+- **El titular dice qué se vende y cuánto cuesta.** Lleva la palabra clave en el H1 y el precio con el envío en la misma frase, como pide la guía de tono. «Del tostadero a casa» era un tópico y se ha quitado.
 - **El texto junta el mes y la semana en una sola idea.** «Un envío al mes» y «el lunes» por separado no se entendían: ¿qué lunes? Ahora queda claro que cada socio recibe un envío al mes, que ese café se tuesta en lunes y que llega esa misma semana. Es la explicación de la opción B. Se habla del envío, no de cuántas veces tuesta el tostadero, porque el brief solo dice «un envío al mes. Se tuesta el lunes y se envía el martes».
 
 ### Pendiente
@@ -29,25 +29,25 @@
 ## 2. Cómo funciona el club
 
 - **Antetítulo:** Cómo funciona
-- **Titular:** Así funciona el club, mes a mes
+- **Titular:** Qué pasa después de elegir tu café
 - **Pasos:**
   1. **Eliges plan y molienda.** Te preguntamos cómo preparas el café y te proponemos la molienda: en grano, espresso, filtro, italiana o prensa francesa.
   2. **Tostamos el lunes.** Tu café se tuesta el lunes y sale el martes. El cargo se hace ese mismo lunes.
-  3. **Te llega esa semana.** Con el envío incluido, a cualquier punto de la península.
-  4. **Lo cambias o lo pausas cuando quieras.** Hasta el sábado anterior al tueste, a las 23:59, puedes saltar un envío, pausar o cambiar de plan o de molienda.
+  3. **Te llega esa semana.** Con el envío incluido. Solo enviamos a la península.
+  4. **Lo cambias o lo pausas hasta el sábado.** Hasta el sábado anterior al tueste, a las 23:59, puedes saltar un envío, pausar o cambiar de plan o de molienda.
 - **Botón:** Elige tu café
 
 ## 3. Los tres planes
 
 - **Antetítulo:** Los planes
 - **Titular:** Tres planes, todos con envío incluido
-- **Texto:** Un envío al mes y sin permanencia en los tres. Si no sabes cuál elegir, empieza por Descubre.
+- **Texto:** Si no sabes cuál elegir, empieza por Descubre.
 - **Tarjetas:**
 
 | | Descubre | Habitual | Reserva |
 |---|---|---|---|
 | Etiqueta | Para probar | — | — |
-| Para quién es | Para probar el club | Para el café de cada día | Para descubrir cafés distintos |
+| Para quién es | Para probar el club | Para el café de cada día | Para quien quiere micro-lotes |
 | Cantidad | 250 g | 500 g | 500 g |
 | Qué café trae | Blends de la casa | Orígenes que van rotando | Micro-lotes y ediciones limitadas |
 | Precio | 14 €/mes, envío incluido | 24 €/mes, envío incluido | 34 €/mes, envío incluido |
@@ -71,8 +71,8 @@
 ## 5. Tú decides cada mes
 
 - **Antetítulo:** Sin permanencia
-- **Titular:** Tú decides cada mes
-- **Texto:** Antes de cada envío te avisamos por email. Hasta el sábado anterior al tueste, a las 23:59, puedes:
+- **Titular:** Tú decides, hasta el sábado antes del tueste
+- **Texto:** Te avisamos por email antes de la fecha límite de cada envío [PENDIENTE: con cuántos días de antelación]. Hasta el sábado anterior al tueste, a las 23:59, puedes:
   - Saltar un envío.
   - Pausar hasta 2 meses.
   - Cambiar de plan o de molienda.
@@ -97,20 +97,20 @@
 - **Texto:** La guadua es el bambú del Eje Cafetero. Con ella se levantan los secaderos de las fincas a las que compramos el café.
 - **Texto sobre el tostadero y el equipo:** [PENDIENTE: dónde está el tostadero, quién tuesta y desde cuándo. Lo pasa Marta]
 - **Texto sobre las fincas:** [PENDIENTE: nombres de las fincas y de los productores. Lo pasa Marta]
-- **Enlace:** Síguenos en Instagram: @guaduacafe
+- **Enlace:** @guaduacafe en Instagram
 
 ## 8. Preguntas frecuentes y compra suelta
 
 - **Antetítulo:** Preguntas frecuentes
-- **Titular:** Lo que suele preguntarse antes de empezar
+- **Titular:** Molienda, envíos, cobro y baja
 - **Preguntas:**
   - **¿Qué molienda elijo?** Depende de tu cafetera. Te preguntamos cómo preparas el café y te proponemos la molienda. Puedes cambiarla hasta el sábado anterior al tueste, a las 23:59.
-  - **¿Cuánto me dura una bolsa?** Depende de cuántos cafés tomes al día. [PENDIENTE: gramos por taza según el método, que tiene que validar el responsable de tueste]
-  - **¿Enviáis a toda España?** Por ahora solo enviamos a la península.
+  - **¿Cuánto me dura una bolsa?** Con [PENDIENTE: cafés al día y gramos por taza según el método], 250 g te duran [PENDIENTE] y 500 g, [PENDIENTE]. Hasta tener el dato, esta pregunta no se publica.
+  - **¿Enviáis a toda España?** Solo enviamos a la península.
   - **¿Cuándo se cobra?** El lunes de tueste, una vez al mes. Hasta el sábado anterior, a las 23:59, puedes saltar ese envío o pausar.
-  - **¿Cómo me doy de baja?** Desde tu cuenta, sin llamar. No hay permanencia. Puedes hacerlo hasta el sábado anterior al tueste, a las 23:59, y ya no recibes el siguiente envío.
+  - **¿Cómo me doy de baja?** Desde tu cuenta, sin llamar. No hay permanencia. Puedes hacerlo hasta el sábado anterior al tueste, a las 23:59. [PENDIENTE: confirmar con Marta a qué envío afecta la baja hecha antes de la fecha límite]
 - **Botón:** Elige tu café
-- **Enlace secundario:** ¿Prefieres probar una sola bolsa? Comprar una bolsa suelta
+- **Enlace secundario:** Si prefieres probar una sola bolsa: Comprar una bolsa suelta
 
 ---
 
@@ -128,4 +128,6 @@
 - **Café de este mes de cada plan:** catálogo del primer trimestre, antes del 15 de enero de 2027 (bloque 4).
 - **Provincia del servicio técnico** (bloque 6).
 - **Tostadero, equipo, fincas y productores:** lo pasa Marta (bloque 7).
+- **Con cuántos días de antelación llega el aviso por email** antes de la fecha límite (bloque 5).
+- **A qué envío afecta la baja** hecha antes de la fecha límite: lo confirma Marta (bloque 8).
 - **Gramos por taza según el método,** para decir cuánto dura una bolsa: lo valida el responsable de tueste (bloque 8).
