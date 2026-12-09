@@ -110,6 +110,8 @@
   /* Medidas · piezas de los componentes · PROPUESTA */
   --logo-ancho: 8.75rem;           /* 140 px: mínimo del imagotipo horizontal según la guía */
   --logo-ancho-grande: 11rem;      /* 176 px: cabecera de escritorio y pie */
+  --logo-alto-cabecera: 2.4575rem;        /* 39,3 px de alto (127 px de ancho): 4 px menos que antes · por debajo del mínimo de 140 px de ancho de la guía */
+  --logo-alto-cabecera-grande: 3.1538rem; /* 50,5 px de alto (163 px de ancho): 4 px menos que antes, cabecera de escritorio */
   --icono: 1.5rem;                 /* 24 px: iconos de línea (menú, pregunta frecuente) */
   --paso-numero: 3rem;             /* 48 px: círculo del paso numerado */
   --transicion: 150ms ease;        /* cambios de color en hover y pulsado */

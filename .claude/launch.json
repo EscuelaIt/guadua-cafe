@@ -24,6 +24,16 @@
         "docs/guia-de-marca"
       ],
       "port": 8766
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8767"
+      ],
+      "port": 8767
     }
   ]
 }

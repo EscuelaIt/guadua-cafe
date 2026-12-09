@@ -16,9 +16,9 @@ body {
   line-height: var(--linea-texto);
 }
 
-h1, h2, h3 { margin: 0; font-family: var(--fuente-titulos); color: inherit; text-wrap: balance; }
-h1 { font-size: var(--texto-h1); font-weight: var(--peso-titulo); line-height: var(--linea-h1); letter-spacing: var(--interletra-h1); }
-h2 { font-size: var(--texto-h2); font-weight: var(--peso-titulo); line-height: var(--linea-h2); letter-spacing: var(--interletra-h2); }
+h1, .h1, h2, .h2, h3 { margin: 0; font-family: var(--fuente-titulos); color: inherit; text-wrap: balance; }
+h1, .h1 { font-size: var(--texto-h1); font-weight: var(--peso-titulo); line-height: var(--linea-h1); letter-spacing: var(--interletra-h1); }
+h2, .h2 { font-size: var(--texto-h2); font-weight: var(--peso-titulo); line-height: var(--linea-h2); letter-spacing: var(--interletra-h2); }
 h3 { font-size: var(--texto-h3); font-weight: var(--peso-titulo-h3); line-height: var(--linea-h3); }
 p { margin: 0; max-width: var(--ancho-texto); }
 strong { font-weight: var(--peso-fuerte); }
@@ -131,7 +131,7 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
   padding-block: var(--espacio-xs);
 }
 .cabecera__logo { margin-inline-end: auto; }
-.cabecera__oficinas { text-align: end; }
+.cabecera .logo svg { width: auto; height: var(--logo-alto-cabecera); }
 .cabecera__nav { display: none; }
 .cabecera__lista { display: flex; align-items: center; gap: var(--espacio-2xs); margin: 0; padding: 0; list-style: none; }
 
@@ -170,10 +170,10 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 
 @container cabecera (min-width: 60rem) {
   .cabecera__interior { padding-block: var(--espacio-s); }
-  .cabecera .logo svg { width: var(--logo-ancho-grande); }
+  .cabecera .logo svg { height: var(--logo-alto-cabecera-grande); }
   .cabecera__nav { display: block; }
   .cabecera__nav .enlace-nav { font-size: var(--texto-base); }
-  .cabecera__oficinas, .cabecera__menu { display: none; }
+  .cabecera__menu { display: none; }
 }
 
 /* ---------- Pie (banda espresso) ---------- */
@@ -191,6 +191,7 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 .pie__grupo { display: grid; gap: var(--espacio-xs); align-content: start; }
 .pie__lista { display: grid; margin: 0 0 0 calc(var(--espacio-xs) * -1); padding: 0; list-style: none; }
 .pie__legal {
+  max-width: none; /* la línea de arriba cruza todo el pie, no solo 66ch */
   margin-top: var(--espacio-xl);
   padding-top: var(--espacio-m);
   border-top: var(--borde-fino) solid var(--color-linea-sobre-oscuro);
@@ -244,7 +245,7 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
   cursor: pointer;
   transition: background-color var(--transicion), color var(--transicion);
 }
-@container (min-width: 30rem) { .boton { width: auto; } }
+@container (min-width: 30rem) { .boton { width: auto; justify-self: start; } }
 
 /* Principal: terracota cocida (terracota clara en bandas); se oscurece al pasar y al pulsar, nunca se aclara sobre crema */
 .boton--principal { background: var(--boton-fondo); color: var(--boton-texto); }
@@ -322,6 +323,10 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 @container (min-width: 56rem) {
   .rejilla-tarjetas { grid-template-columns: repeat(3, 1fr); gap: var(--espacio-m); }
 }
+/* Dos tarjetas (Plan Pro): dos columnas desde 40rem */
+@container (min-width: 40rem) {
+  .rejilla-tarjetas--dos { grid-template-columns: repeat(2, 1fr); gap: var(--espacio-m); }
+}
 
 /* ---------- Tarjeta de plan ---------- */
 
@@ -356,7 +361,8 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 
 /* ---------- Tarjeta de café del mes ---------- */
 
-.tarjeta-cafe__foto {
+/* El hueco de foto pendiente también se usa fuera de las tarjetas (.foto-pendiente) */
+.tarjeta-cafe__foto, .foto-pendiente {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
@@ -430,6 +436,89 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 .pregunta__icono .vertical { transform-box: fill-box; transform-origin: center; transition: transform var(--transicion); }
 .pregunta[open] .pregunta__icono .vertical { transform: scaleY(0); }
 .pregunta__respuesta { padding: 0 var(--espacio-xs) var(--espacio-m); }
+
+/* ---------- Primera pantalla (portada) ---------- */
+/* En móvil, sin hacer scroll: antetítulo, titular con precio y envío, texto con «sin permanencia» y botón. La foto va debajo y asoma. */
+
+.primera-pantalla { padding-block: var(--espacio-m) var(--espacio-xl); }
+.primera-pantalla__interior { display: grid; gap: var(--espacio-m); }
+.primera-pantalla__textos { display: grid; gap: var(--espacio-s); }
+.primera-pantalla__titulo { display: grid; gap: var(--espacio-xs); }
+.primera-pantalla__foto { margin: 0; }
+
+/* Desde 750 px (46.875rem): texto a la izquierda y foto a la derecha, centrados en vertical. El interior es el propio contenedor, por eso va con @media. */
+@media (min-width: 46.875rem) {
+  .primera-pantalla__interior { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; column-gap: var(--espacio-l); }
+}
+/* Escritorio: más aire alrededor y entre columnas */
+@media (min-width: 60rem) {
+  .primera-pantalla { padding-block: var(--espacio-2xl) var(--espacio-3xl); }
+  .primera-pantalla__interior { column-gap: var(--espacio-2xl); }
+  .primera-pantalla__textos { gap: var(--espacio-m); }
+}
+/* .foto: la misma foto 4:3 con esquinas de 10 px, suelta en cualquier sección (por ejemplo, «Quién tuesta») */
+.primera-pantalla__foto img, .foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radio-grande);
+  background: var(--color-superficie);
+}
+
+/* ---------- Sección de la portada ---------- */
+/* Cada bloque de la portada es una sección: fondo crema, crema honda o banda espresso. Las tarjetas (crema honda) van siempre sobre crema. */
+
+.seccion { padding-block: var(--espacio-xl); }
+.seccion--honda { background: var(--color-superficie); }
+.seccion--linea { border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.seccion__interior { display: grid; gap: var(--espacio-l); }
+
+/* Cabecera de sección: antetítulo, titular H2 y entradilla en espresso suave */
+.seccion__cabeza { display: grid; gap: var(--espacio-xs); }
+.seccion__entradilla { margin-top: var(--espacio-2xs); color: var(--color-texto-secundario); }
+.banda .seccion__entradilla { color: var(--color-texto-secundario-sobre-oscuro); }
+
+/* Pie de sección: botón y, si lo hay, un enlace o una línea final */
+.seccion__accion { display: grid; gap: var(--espacio-s); }
+.seccion__nota { color: var(--color-texto-secundario); }
+.banda .seccion__nota { color: var(--color-texto-secundario-sobre-oscuro); }
+
+.texto-corrido { display: grid; gap: var(--espacio-s); }
+
+.seccion__cabeza { max-width: 44rem; }
+
+@media (min-width: 60rem) {
+  .seccion { padding-block: var(--espacio-3xl); }
+}
+
+/* Sección dividida (escritorio): .seccion__lateral va en la columna izquierda (la cabecera o una foto) y el resto, a la derecha.
+   En móvil no cambia nada: todo sigue en una columna y en el orden del HTML. La última fila (1fr) absorbe la altura sobrante. */
+@media (min-width: 60rem) {
+  .seccion--dividida .seccion__interior {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--espacio-2xl);
+    align-items: start;
+  }
+  .seccion--dividida .seccion__interior > * { grid-column: 2; }
+  .seccion--dividida .seccion__interior > .seccion__lateral { grid-column: 1; grid-row: 1 / span 4; }
+}
+
+/* ---------- Lista de condiciones ---------- */
+/* Lo que el socio puede hacer cada mes: una condición por línea, con marca oliva (oliva claro en bandas) */
+
+.lista-condiciones { display: grid; gap: var(--espacio-xs); margin: 0; padding: 0; list-style: none; }
+.lista-condiciones li { display: grid; grid-template-columns: var(--icono) 1fr; gap: var(--espacio-xs); align-items: start; }
+.lista-condiciones svg { inline-size: var(--icono); block-size: var(--icono); margin-top: calc((1lh - var(--icono)) / 2); color: var(--color-secundario); }
+.banda .lista-condiciones svg { color: var(--color-secundario-sobre-oscuro); }
+
+/* ---------- Tarjeta informativa ---------- */
+/* Misma caja que la tarjeta, pero no es pulsable: sin cambios al pasar el ratón (Plan Pro) */
+
+.tarjeta--informativa:hover { border-color: transparent; }
+.tarjeta--informativa p { color: var(--color-texto-secundario); }
 
 /* ---------- Movimiento reducido ---------- */
 
