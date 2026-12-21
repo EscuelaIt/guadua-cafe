@@ -1,0 +1,14 @@
+/* PRUEBA · cabecera en crema (index2.html). Si se aprueba, pasa a components.css; si no, se borra junto con index2.html. */
+
+/* La cabecera deja de ser banda: las variables «sobre oscuro» que usan el menú, el panel y sus estados pasan a su valor sobre crema.
+   Sin la clase .banda, el logotipo toma solo sus colores principales: varas oliva, nudo terracota y nombre espresso. */
+.cabecera--crema {
+  --color-fondo-oscuro: var(--color-fondo);
+  --color-texto-sobre-oscuro: var(--color-texto);
+  --color-linea-sobre-oscuro: var(--color-linea);
+  --color-velo-sobre-oscuro: var(--color-velo);
+  --color-velo-sobre-oscuro-pulsado: var(--color-velo-pulsado);
+  border-bottom: var(--borde-fino) solid var(--color-linea);
+}
+/* El panel móvil es del mismo color que la página: una línea marca dónde acaba */
+.cabecera--crema .cabecera__panel { border-bottom: var(--borde-fino) solid var(--color-linea-fuerte); }

@@ -1,0 +1,108 @@
+/* Página de un plan (descubre.html) · solo usa variables de tokens.css, amplía components.css y reutiliza la ficha de planes.css */
+/* Las consultas @container y @media llevan el ancho escrito: CSS no admite variables en ellas. */
+
+/* La página cuelga de «Planes»: mismo subrayado que la página actual */
+.enlace-nav[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-secundario-sobre-oscuro);
+  text-decoration-thickness: var(--foco-grosor);
+  text-underline-offset: var(--espacio-xs);
+}
+
+/* ---------- Primera pantalla ---------- */
+
+/* Oferta: cantidad, precio y envío en una sola frase, con la cifra en grande. Siempre en espresso, nunca en terracota. */
+.oferta { font-family: var(--fuente-titulos); font-size: var(--texto-h3); font-weight: var(--peso-titulo-h3); line-height: var(--linea-h3); }
+
+/* Foto vertical: la bolsa es alta y en 4:3 se cortaría */
+.primera-pantalla--plan .primera-pantalla__foto img { aspect-ratio: 6 / 7; }
+@media (min-width: 46.875rem) {
+  .primera-pantalla--plan .primera-pantalla__interior { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .primera-pantalla--plan .primera-pantalla__foto { justify-self: end; width: 100%; max-width: 27rem; }
+}
+
+/* ---------- Qué recibes: los datos del plan, como la etiqueta de un lote ---------- */
+
+.datos-plan { width: 100%; border-collapse: collapse; border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.datos-plan tbody :is(th, td) { padding-block: var(--espacio-s); border-bottom: var(--borde-fino) solid var(--color-linea-fuerte); text-align: start; vertical-align: baseline; line-height: var(--linea-pequeno); }
+.datos-plan tbody th { width: 40%; padding-inline-end: var(--espacio-s); color: var(--color-texto-secundario); font-weight: var(--peso-texto); }
+.datos-plan td { font-family: var(--fuente-mono); font-size: var(--texto-dato); font-weight: var(--peso-mono-fuerte); }
+
+/* Foto de la italiana: 4:3 en móvil y vertical en escritorio, para que acompañe a la tabla */
+.foto-adaptable { display: block; }
+@media (min-width: 60rem) { .foto-adaptable .foto { aspect-ratio: 4 / 5; } }
+
+/* ---------- El café de este mes ---------- */
+
+.cafe-mes { display: grid; gap: var(--espacio-m); padding: var(--espacio-m); background: var(--color-superficie); border-radius: var(--radio-grande); }
+.cafe-mes__textos { display: grid; gap: var(--espacio-s); align-content: center; }
+@container (min-width: 46rem) {
+  .cafe-mes { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--espacio-xl); padding: var(--espacio-l); }
+}
+
+/* ---------- Cafeteras ---------- */
+/* Dibujos a mano en tinta espresso. Es información, no un selector: sin caja, sin borde y sin cambios al pasar el ratón. */
+
+.cafeteras { display: grid; margin: 0; padding: 0; list-style: none; border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.cafetera { display: grid; grid-template-columns: 5rem 1fr; gap: var(--espacio-m); align-items: center; padding-block: var(--espacio-s); border-bottom: var(--borde-fino) solid var(--color-linea-fuerte); }
+.cafetera__dibujo { display: block; width: 100%; height: auto; }
+.cafetera__dibujo .tinta { fill: none; stroke: var(--color-texto); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cafetera__dibujo .relleno { fill: var(--color-texto); }
+.cafetera__textos { display: grid; gap: var(--espacio-xs); margin: 0; }
+.cafetera__textos dt { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); }
+.cafetera__textos dd { margin: 0; line-height: var(--linea-h3); }
+.cafetera__nombre { font-weight: var(--peso-fuerte); }
+@container (min-width: 56rem) {
+  .cafeteras { grid-template-columns: repeat(5, 1fr); gap: var(--espacio-m); border-top: 0; }
+  .cafetera { grid-template-columns: 1fr; align-content: start; padding-block: 0; border-bottom: 0; }
+  .cafetera__dibujo { width: 7.5rem; }
+  .cafetera__textos { gap: var(--espacio-s); padding-top: var(--espacio-s); border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+}
+
+/* ---------- Línea del mes ---------- */
+/* Sábado límite → lunes de tueste → martes de envío. En vertical en móvil; en horizontal desde 46rem. */
+
+.linea-mes { --punto: 1.25rem; display: grid; margin: 0; padding: 0; list-style: none; }
+.linea-mes__dia { position: relative; display: grid; gap: var(--espacio-xs); align-content: start; padding-inline-start: calc(var(--punto) + var(--espacio-m)); padding-block-end: var(--espacio-l); }
+.linea-mes__dia:last-child { padding-block-end: 0; }
+.linea-mes__dia p { color: var(--color-texto-secundario-sobre-oscuro); }
+.linea-mes__dia h3 { font-weight: var(--peso-cifra); }
+.linea-mes .sello-fecha { font-weight: inherit; padding-inline: var(--espacio-xs); margin-inline-start: calc(var(--espacio-xs) * -1); }
+.linea-mes__dia::before, .linea-mes__dia:not(:last-child)::after { content: ""; position: absolute; }
+/* Punto del día; el de tueste, relleno de panela */
+.linea-mes__dia::before { z-index: 1; inset-block-start: 0.25rem; inset-inline-start: 0; inline-size: var(--punto); block-size: var(--punto); border: var(--foco-grosor) solid var(--color-texto-sobre-oscuro); border-radius: 50%; background: var(--color-fondo-oscuro); }
+.linea-mes__dia--tueste::before { border-color: var(--color-acento); background: var(--color-acento); }
+/* Tramo hasta el día siguiente */
+.linea-mes__dia:not(:last-child)::after { inset-block: 0.25rem -0.25rem; inset-inline-start: calc(var(--punto) / 2 - var(--borde-fino)); inline-size: var(--foco-grosor); background: var(--color-linea-sobre-oscuro); }
+@container (min-width: 46rem) {
+  .linea-mes { grid-template-columns: repeat(3, 1fr); }
+  .linea-mes__dia { padding-block: calc(var(--punto) + var(--espacio-m)) 0; padding-inline: 0 var(--espacio-l); }
+  .linea-mes__dia:last-child { padding-inline-end: 0; }
+  .linea-mes .sello-fecha { margin-inline-start: 0; }
+  .linea-mes__dia::before { inset-block-start: 0; }
+  .linea-mes__dia:not(:last-child)::after { inset-inline: 0; inset-block: calc(var(--punto) / 2 - var(--borde-fino)) auto; inline-size: auto; block-size: var(--foco-grosor); }
+}
+
+/* ---------- Barra de compra (móvil y tableta) ---------- */
+
+.barra-compra {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-s);
+  padding: var(--espacio-xs) var(--espacio-s) max(var(--espacio-xs), env(safe-area-inset-bottom));
+  background: var(--color-fondo);
+  border-top: var(--borde-fino) solid var(--color-linea-fuerte);
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform var(--transicion-cerrar), visibility var(--transicion-cerrar);
+}
+.barra-compra.es-visible { visibility: visible; transform: none; }
+.barra-compra__precio { display: grid; line-height: var(--linea-h3); }
+.barra-compra__precio span { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); }
+.barra-compra .boton { width: auto; padding-inline: var(--espacio-m); white-space: nowrap; }
+@media (min-width: 60rem) { .barra-compra { display: none; } }
+@media (max-width: 59.99rem) { html:has(.barra-compra.es-visible) { scroll-padding-bottom: 5.5rem; } }

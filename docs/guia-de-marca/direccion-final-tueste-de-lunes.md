@@ -31,7 +31,7 @@ La marca sigue hablando como la etiqueta de un lote recién tostado: fecha, peso
 | Texto | Espresso | `#2B1D16` | Texto, titulares y precios. También las bandas oscuras. |
 | Acción | Terracota cocida | `#80361E` | **Solo** la acción de comprar («Elige tu café», «Suscribirme»), con texto crema. |
 | Secundario | Verde oliva | `#55612D` | Origen, sello de lote, antetítulos, enlaces y varas del logotipo. |
-| Acento | Panela | `#C99A3B` | Sello de la fecha de tueste y del sábado límite, con texto espresso. |
+| Acento | Panela | `#E2B95C` | Sello de la fecha de tueste y del sábado límite, con texto espresso. |
 
 Texto secundario en Espresso suave (`#64503F`). Estados, variantes para bandas y contrastes en la [paleta de color para web](paleta-de-color-web.md). Contrastes clave sobre crema: espresso 13,6:1, espresso suave 6,4:1, oliva 5,6:1 y el botón terracota con texto crema 7,1:1 (AAA).
 

@@ -6,7 +6,7 @@
   --color-accion-hover: #6A2C19;
   --color-accion-pulsado: #5E2716;
   --color-secundario: #55612D;        /* Verde oliva */
-  --color-acento: #C99A3B;            /* Panela */
+  --color-acento: #E2B95C;            /* Panela (aclarada: 8,8:1 con texto espresso; antes #C99A3B, 6,3:1) */
 
   /* Color · neutros: fondos crema y texto espresso, nunca blanco ni negro puro */
   --color-fondo: #F3EADA;             /* Crema natural */
@@ -115,6 +115,9 @@
   --icono: 1.5rem;                 /* 24 px: iconos de línea (menú, pregunta frecuente) */
   --paso-numero: 3rem;             /* 48 px: círculo del paso numerado */
   --transicion: 150ms ease;        /* cambios de color en hover y pulsado */
+  --transicion-abrir: 420ms cubic-bezier(0.22, 1, 0.36, 1); /* apertura del menú móvil: arranca rápido y frena suave · PROPUESTA */
+  --transicion-cerrar: 220ms ease-in-out;                   /* cierre del menú móvil, más breve que la apertura · PROPUESTA */
+  --escalon: 45ms;                 /* retardo entre un enlace y el siguiente al abrir el menú · PROPUESTA */
 
   /* Color · líneas y velos derivados de espresso y crema (en guia-de-marca.html) · PROPUESTA */
   --color-linea: color-mix(in srgb, var(--color-texto) 14%, transparent);

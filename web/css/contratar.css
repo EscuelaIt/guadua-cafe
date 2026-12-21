@@ -1,0 +1,86 @@
+/* Pasos 2 y 3 de la contratación (molienda.html y resumen.html) · solo usa variables de tokens.css.
+   Reutiliza el progreso de planes.css y los dibujos, la oferta y la línea del mes de pagina-plan.css. */
+/* Las consultas @container llevan el ancho escrito: CSS no admite variables en ellas. */
+
+[hidden] { display: none !important; }
+
+.paso-cabecera--contratar { padding-bottom: var(--espacio-m); }
+.contratar { padding-block: 0 var(--espacio-xl); }
+.contratar__interior { display: grid; gap: var(--espacio-m); }
+@media (min-width: 60rem) {
+  .paso-cabecera--contratar { padding-block: var(--espacio-xl) var(--espacio-l); }
+  .contratar { padding-bottom: var(--espacio-3xl); }
+  .paso-cabecera--contratar .paso-cabecera__interior > p { max-width: 50ch; } /* el texto no llega a la rama */
+}
+
+/* Paso hecho: enlace para volver, con marca en lugar de número */
+.es-hecho a { display: inline-flex; align-items: center; gap: var(--espacio-xs); min-height: var(--espacio-xl); }
+.es-hecho svg { inline-size: 1.25em; block-size: 1.25em; }
+
+/* El enlace va junto a los datos, no a la derecha: ahí queda la rama de guadua y no se leería bien */
+.plan-elegido { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espacio-2xs) var(--espacio-m); max-width: none; padding-block: var(--espacio-s); border-block: var(--borde-fino) solid var(--color-linea-fuerte); }
+
+/* ---------- Cafeteras para elegir ---------- */
+/* Toda la tarjeta es la opción. Elegida: borde espresso y marca, nunca terracota: aún no es comprar. */
+
+.contratar fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.elecciones { display: grid; gap: var(--espacio-xs); }
+.eleccion {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: var(--espacio-s);
+  padding: var(--espacio-xs) var(--espacio-s);
+  background: var(--color-superficie);
+  border: var(--foco-grosor) solid transparent;
+  border-radius: var(--radio-grande);
+  cursor: pointer;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+.eleccion:hover { border-color: var(--color-linea-fuerte); }
+.eleccion:active { background: var(--color-superficie-pulsada); }
+.eleccion:has(:checked) { border-color: var(--color-texto); }
+.eleccion:has(:focus-visible), .extra:has(:focus-visible) { outline: var(--foco-grosor) solid var(--foco); outline-offset: var(--foco-separacion); }
+.eleccion input, .extra input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.eleccion__textos { display: grid; line-height: var(--linea-h3); gap: var(--espacio-2xs); }
+.eleccion__textos > span { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); }
+.eleccion__marca, .extra__caja { display: grid; place-items: center; flex: none; inline-size: var(--icono); block-size: var(--icono); border: var(--borde-boton) solid var(--color-texto-secundario); color: transparent; }
+.eleccion__marca { border-radius: 50%; }
+.extra__caja { border-radius: var(--radio-pequeno); }
+:checked ~ .eleccion__marca, :checked + .extra__caja { background: var(--color-texto); border-color: var(--color-texto); color: var(--color-fondo); }
+.eleccion__marca svg, .extra__caja svg { inline-size: 1rem; block-size: 1rem; }
+@container (min-width: 56rem) {
+  .elecciones { grid-template-columns: repeat(5, 1fr); gap: var(--espacio-s); }
+  .eleccion { grid-template-columns: 1fr; align-content: start; padding: var(--espacio-m) var(--espacio-s); }
+  .eleccion .cafetera__dibujo { width: 7rem; }
+  .eleccion__marca { position: absolute; inset-block-start: var(--espacio-s); inset-inline-end: var(--espacio-s); }
+}
+
+.contratar__respuesta { font-weight: var(--peso-fuerte); }
+.contratar__respuesta:empty { display: none; }
+.mensaje { display: flex; align-items: center; gap: var(--espacio-xs); padding: var(--espacio-xs) var(--espacio-s); border-inline-start: var(--borde-estado) solid currentColor; background: var(--color-superficie); font-weight: var(--peso-medio); }
+.mensaje--error { color: var(--color-error); }
+.mensaje svg { flex: none; inline-size: var(--icono); block-size: var(--icono); }
+
+.ayuda-cafetera { border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.ayuda-cafetera ul { display: grid; gap: var(--espacio-xs); margin: 0 0 var(--espacio-s); padding: 0; list-style: none; }
+
+/* ---------- Extras ---------- */
+
+.extras { display: grid; gap: var(--espacio-xs); }
+.extras legend { padding: 0; margin-bottom: var(--espacio-2xs); font-family: var(--fuente-titulos); font-size: var(--texto-h3); font-weight: var(--peso-titulo-h3); line-height: var(--linea-h3); }
+.extra { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-2xs) var(--espacio-s); min-height: var(--espacio-xl); border-radius: var(--radio-pequeno); cursor: pointer; }
+
+/* ---------- Resumen ---------- */
+
+.resumen { display: grid; gap: var(--espacio-l); align-items: start; }
+.resumen__datos { margin: 0; border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.resumen__datos > div { display: grid; grid-template-columns: 1fr auto; gap: var(--espacio-2xs) var(--espacio-s); padding-block: var(--espacio-s); border-bottom: var(--borde-fino) solid var(--color-linea-fuerte); }
+.resumen__datos dt { grid-column: 1 / -1; color: var(--color-texto-secundario); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); }
+.resumen__datos dd { margin: 0; }
+.resumen__datos dd:not(.resumen__cambiar) > * { display: block; width: fit-content; }
+.resumen__pago .oferta, .resumen__pago .boton { color: var(--color-texto); }
+.resumen__pago .boton { width: 100%; color: var(--boton-texto); }
+.resumen__pago [data-aviso-pago]:empty { display: none; }
+@media (min-width: 60rem) { .resumen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--espacio-2xl); } }

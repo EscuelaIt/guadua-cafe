@@ -12,7 +12,9 @@
 - **Titular (H1):** Suscripción de café desde 14 €, envío incluido
 - **Texto:** Un envío al mes: lo tostamos el lunes y te llega esa misma semana. Sin permanencia: te das de baja desde tu cuenta, sin llamar.
 - **Botón:** Elige tu café
+- **Línea bajo el botón:** Puedes saltar un envío o pausar hasta 2 meses. Solo península.
 - **Enlace en la cabecera:** Café para oficinas
+- **Etiqueta sobre la foto:** Lunes, día de tueste
 - **Foto:** [PENDIENTE: foto de producto de la sesión de enero de 2027. Hasta entonces, una de las fotos que ya hay del tueste]
 
 ### Por qué este texto

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe Mi cuenta · Guadua Café</title>
+<style>
+  :root {
+    --negro: #222;
+    --gris-oscuro: #555;
+    --gris: #999;
+    --gris-claro: #ccc;
+    --gris-fondo: #eee;
+    --blanco: #fff;
+    --texto: 16px;
+    --titular: 24px;
+    --ancho: 1120px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: var(--texto);
+    line-height: 1.5;
+    color: var(--negro);
+    background: var(--blanco);
+  }
+  h1, h2, h3 { font-size: var(--titular); line-height: 1.25; font-weight: 700; }
+  h3 { font-size: var(--texto); }
+  a { color: inherit; }
+  ul, ol { list-style: none; }
+
+  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 16px; }
+
+  /* Bloques numerados */
+  .bloque {
+    position: relative;
+    border-bottom: 1px dashed var(--gris);
+    padding: 48px 0;
+  }
+  .bloque:nth-of-type(even) { background: var(--gris-fondo); }
+  .numero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--negro);
+    color: var(--blanco);
+    font-weight: 700;
+  }
+  .bloque > .contenedor > h2 { margin-bottom: 8px; }
+  .bloque > .contenedor > h2 + .nota { margin-bottom: 24px; }
+
+  /* Imagen de relleno */
+  .img {
+    position: relative;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 1px), var(--gris) calc(50% - 1px), var(--gris) calc(50% + 1px), transparent calc(50% + 1px)),
+      linear-gradient(to bottom right, transparent calc(50% - 1px), var(--gris) calc(50% - 1px), var(--gris) calc(50% + 1px), transparent calc(50% + 1px)),
+      var(--gris-claro);
+    border: 1px solid var(--gris);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    padding: 8px;
+  }
+  .img span { background: var(--blanco); border: 1px solid var(--gris); padding: 2px 8px; text-align: center; font-size: 14px; }
+
+  /* Botones y enlaces */
+  .boton, .boton-sec {
+    display: inline-block;
+    padding: 12px 24px;
+    text-decoration: none;
+    text-align: center;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .boton { background: var(--negro); color: var(--blanco); border: 2px solid var(--negro); }
+  .boton-sec { background: var(--blanco); color: var(--negro); border: 2px solid var(--negro); }
+  .enlace { text-decoration: underline; }
+  .nota { color: var(--gris-oscuro); }
+  .botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Rejillas y tarjetas */
+  .rejilla { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .tarjeta {
+    border: 1px solid var(--gris);
+    background: var(--blanco);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tarjeta.actual { border: 3px solid var(--negro); }
+  .etiqueta { align-self: flex-start; background: var(--negro); color: var(--blanco); padding: 2px 8px; }
+  .etiqueta-sec { align-self: flex-start; border: 2px solid var(--negro); padding: 0 8px; font-weight: 700; }
+  .datos { display: grid; gap: 8px; }
+  .datos div { border-top: 1px solid var(--gris-claro); padding-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+  .datos dt { color: var(--gris-oscuro); }
+  .precio { font-weight: 700; }
+
+  /* Cabecera */
+  .cabecera { border-bottom: 1px solid var(--gris); padding: 12px 0; }
+  .cabecera .contenedor { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { border: 1px solid var(--gris); background: var(--gris-claro); padding: 4px 12px; text-decoration: none; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .nav .solo-escritorio { display: none; }
+  .nav .oficinas { border: 2px solid var(--negro); padding: 4px 8px; text-decoration: none; font-weight: 700; }
+  .nav .activo { border-bottom: 3px solid var(--negro); }
+  .menu { border: 1px solid var(--gris); padding: 4px 8px; }
+
+  /* Bloque 1: menú de la cuenta */
+  .menu-cuenta { display: flex; gap: 8px; overflow-x: auto; margin-top: 16px; padding-bottom: 4px; }
+  .menu-cuenta a { white-space: nowrap; border: 1px solid var(--gris); background: var(--blanco); padding: 8px 12px; text-decoration: none; }
+  .menu-cuenta a.activo { background: var(--negro); color: var(--blanco); border-color: var(--negro); font-weight: 700; }
+
+  /* Bloque 2: próximo envío */
+  .envio { display: grid; gap: 16px; }
+  .limite { border-left: 6px solid var(--negro); background: var(--gris-fondo); padding: 12px 16px; }
+  .limite strong { display: block; }
+  .cafe { display: grid; grid-template-columns: 96px 1fr; gap: 12px; border: 1px dashed var(--gris); padding: 12px; }
+  .cafe > div { display: flex; flex-direction: column; gap: 4px; }
+  .linea-cambiar { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--gris-claro); padding-top: 8px; }
+  .baja { margin-top: 8px; }
+
+  /* Bloque 3: estados */
+  .estado { border-left: 6px solid var(--gris); }
+  .estado.aviso { border-left-color: var(--negro); }
+
+  /* Bloque 5: patrón de panel */
+  .panel-marco { border: 2px dashed var(--gris); padding: 16px; background: var(--gris-claro); }
+  .panel {
+    background: var(--blanco);
+    border: 1px solid var(--negro);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 480px;
+    margin-left: auto;
+  }
+  .panel-cab { display: flex; justify-content: space-between; gap: 12px; }
+  .cerrar { border: 1px solid var(--gris); padding: 0 8px; white-space: nowrap; align-self: flex-start; }
+  .afecta { border: 2px solid var(--negro); padding: 8px 12px; background: var(--gris-fondo); }
+  .confirmado { border-left: 6px solid var(--negro); background: var(--blanco); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .pasos { display: grid; gap: 8px; counter-reset: paso; }
+  .pasos li { counter-increment: paso; display: grid; grid-template-columns: 32px 1fr; gap: 8px; align-items: start; }
+  .pasos li::before { content: counter(paso); border: 2px solid var(--negro); text-align: center; font-weight: 700; }
+
+  /* Opciones */
+  .opciones { display: grid; gap: 8px; }
+  .opcion { border: 1px solid var(--negro); padding: 12px 16px; background: var(--blanco); display: flex; justify-content: space-between; gap: 12px; }
+  .opcion.marcada { border-width: 3px; font-weight: 700; }
+  .resultado { border-left: 4px solid var(--negro); padding: 8px 12px; background: var(--gris-fondo); }
+
+  /* Tablas */
+  .tabla { width: 100%; border-collapse: collapse; background: var(--blanco); }
+  .tabla th, .tabla td { text-align: left; padding: 8px; border-bottom: 1px solid var(--gris-claro); vertical-align: top; }
+  .tabla th { border-bottom: 2px solid var(--negro); }
+  .scroll-x { overflow-x: auto; }
+
+  /* Formularios */
+  .campo { display: flex; flex-direction: column; gap: 4px; }
+  .input { border: 1px solid var(--gris); background: var(--blanco); padding: 8px 12px; color: var(--gris-oscuro); }
+
+  /* Pie */
+  .pie { padding: 32px 0; background: var(--gris-claro); }
+  .pie .rejilla { gap: 8px; }
+
+  @media (min-width: 768px) {
+    .nav .solo-escritorio { display: inline; }
+    .menu { display: none; }
+    .rejilla-2 { grid-template-columns: repeat(2, 1fr); }
+    .rejilla-3 { grid-template-columns: repeat(3, 1fr); }
+    .bloque { padding: 64px 0; }
+    .pie .rejilla { grid-template-columns: repeat(4, 1fr); }
+    .envio { grid-template-columns: 3fr 2fr; align-items: start; }
+    .cafe { grid-template-columns: 140px 1fr; }
+    .menu-cuenta { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="home.html">[Logo Guadua Café]</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="solo-escritorio" href="planes.html">[Planes]</a>
+      <a class="solo-escritorio" href="home.html#b2">[Cómo funciona]</a>
+      <a class="solo-escritorio" href="home.html#b8">[Tienda]</a>
+      <a class="oficinas" href="home.html#b6">[Café para oficinas]</a>
+      <a class="solo-escritorio activo" href="#b1"><strong>[Mi cuenta]</strong></a>
+      <span class="menu">[☰ Menú]</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. Cabecera y menú de la cuenta -->
+  <section class="bloque" id="b1">
+    <span class="numero">1</span>
+    <div class="contenedor">
+      <h1>[Saludo: Hola, nombre]</h1>
+      <nav class="menu-cuenta" aria-label="Mi cuenta">
+        <a class="activo" href="#b2">[Mi suscripción]</a>
+        <a href="#b10">[Pedidos y facturas]</a>
+        <a href="#b10">[Pago]</a>
+        <a href="#b10">[Direcciones]</a>
+        <a href="#b10">[Datos de la cuenta]</a>
+        <a href="#">[Salir]</a>
+      </nav>
+      <p class="nota" style="margin-top:8px">[Móvil: el menú es una fila con scroll horizontal]</p>
+    </div>
+  </section>
+
+  <!-- 2. Mi suscripción -->
+  <section class="bloque" id="b2">
+    <span class="numero">2</span>
+    <div class="contenedor">
+      <div class="botones" style="align-items:center">
+        <h2>[Titular: Mi suscripción]</h2>
+        <span class="etiqueta">[Estado de la suscripción: Activa / Pausada hasta… / Dada de baja]</span>
+      </div>
+      <p class="nota" style="margin:8px 0 24px">[Portada de la cuenta: solo lo esencial a la vista. El resto de opciones se abre desde tres botones, cada uno con su panel aparte. El estado de la suscripción va junto al título; el de un envío (saltado), dentro de «Tu próximo envío»]</p>
+
+      <div class="envio">
+        <article class="tarjeta">
+          <div class="botones" style="justify-content:space-between;align-items:center"><h3>[Tu próximo envío]</h3><span class="etiqueta-sec">[Solo si está saltado: Saltado]</span></div>
+          <dl class="datos">
+            <div><dt>[Te llega]</dt><dd class="precio">[Semana del 6 de abril · sale el martes 6]</dd></div>
+            <div><dt>[Precio]</dt><dd class="precio">[14 € · envío incluido · se cobra el lunes 5]</dd></div>
+            <div><dt>[Cambios hasta]</dt><dd class="limite"><strong>[sábado 3 de abril, 23:59]</strong></dd></div>
+          </dl>
+          <div class="cafe">
+            <div class="img"><span>[Miniatura]</span></div>
+            <div><p>[Café del envío · sabor · Ver el café]</p></div>
+          </div>
+          <a class="boton-sec" href="#b5">[Botón: Gestionar el envío → panel con Saltar este envío · Añadir extras]</a>
+        </article>
+
+        <article class="tarjeta">
+          <h3>[Tu plan]</h3>
+          <h2>[Descubre]</h2>
+          <p>[250 g de blends de la casa · 14 € al mes, envío incluido · molienda]</p>
+          <a class="boton-sec" href="#b6">[Botón: Editar el plan → panel con Cambiar de plan · Cambiar la molienda]</a>
+        </article>
+      </div>
+      <div class="linea-cambiar" style="margin-top:24px;border-top:1px dashed var(--gris);padding-top:16px;align-items:center;flex-wrap:wrap">
+        <span class="nota">[Pausar, cambiar la dirección o la tarjeta, o darte de baja]</span>
+        <a class="boton-sec" href="#b9">[Botón: Gestionar la suscripción → panel con Pausar · Dirección · Tarjeta · y, al final y separado, Darme de baja]</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Estados de la suscripción -->
+  <section class="bloque" id="b3">
+    <span class="numero">3</span>
+    <div class="contenedor">
+      <h2>[Variantes del bloque 2 según el estado]</h2>
+      <p class="nota">[Cargo fallido: aviso y botón de pago estándar de WooCommerce Subscriptions]</p>
+      <div class="rejilla rejilla-2">
+        <article class="tarjeta estado aviso">
+          <span class="etiqueta">[Suscripción: Activa · próximo envío: fecha límite pasada]</span>
+          <p>[El envío del martes 6 de abril ya está en marcha. Los cambios que hagas ahora valen para el del martes 4 de mayo.]</p>
+        </article>
+        <article class="tarjeta estado">
+          <span class="etiqueta">[Suscripción: Activa · próximo envío: Saltado]</span>
+          <p>[Te saltas el envío del martes 6 de abril. No te cobraremos el lunes 5. Tu próximo envío es el martes 4 de mayo.]</p>
+        </article>
+        <article class="tarjeta estado">
+          <span class="etiqueta">[Suscripción: Pausada hasta el 8 de junio]</span>
+          <p>[En «Tu próximo envío»: no hay envíos ni cargos hasta el martes 8 de junio, que volvemos a enviarte.]</p>
+        </article>
+        <article class="tarjeta estado">
+          <span class="etiqueta">[Suscripción: Dada de baja]</span>
+          <p>[Te diste de baja el 2 de abril. No hay más envíos ni cargos.]</p>
+          <a class="enlace" href="planes.html">[Enlace: Elige tu café]</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Patrón de panel de acción -->
+  <section class="bloque" id="b4">
+    <span class="numero">4</span>
+    <div class="contenedor">
+      <h2>[Patrón común de todas las acciones]</h2>
+      <p class="nota">[Escritorio: panel lateral sobre la cuenta. Móvil: pantalla completa]</p>
+      <div class="rejilla rejilla-2">
+        <ol class="pasos">
+          <li><span>[Panel con la opción que hay que elegir]</span></li>
+          <li><span>[Antes de confirmar: a qué envío afecta y cómo cambia el cargo]</span></li>
+          <li><span>[Botón con el verbo de la acción · «Volver» sin cambiar nada]</span></li>
+          <li><span>[Confirmación en la tarjeta del bloque 2 + el mismo texto por email]</span></li>
+        </ol>
+        <div class="panel-marco">
+          <aside class="panel" aria-label="Panel de acción">
+            <div class="panel-cab">
+              <h3>[Título de la acción]</h3>
+              <span class="cerrar">[✕ Cerrar]</span>
+            </div>
+            <div class="opciones">
+              <span class="opcion marcada"><span>[Opción elegida]</span><span>[✓]</span></span>
+              <span class="opcion"><span>[Otra opción]</span></span>
+            </div>
+            <p class="afecta">[Se aplica al envío del martes 6 de abril. El cargo del lunes 5 pasa de X € a Y €.]</p>
+            <a class="boton" href="#">[Botón: verbo de la acción]</a>
+            <a class="enlace" href="#">[Volver]</a>
+          </aside>
+        </div>
+      </div>
+      <div class="confirmado" style="margin-top:24px">
+        <strong>[Mensaje de confirmación en la tarjeta del bloque 2]</strong>
+        <span>[Qué ha cambiado · a qué envío afecta · próximo cargo]</span>
+        <span class="nota">[Ver tabla de mensajes en docs/contenido-mi-cuenta.md]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Saltar y pausar -->
+  <section class="bloque" id="b5">
+    <span class="numero">5</span>
+    <div class="contenedor">
+      <h2>[Saltar y pausar]</h2>
+      <p class="nota">[Diego: «me quedan bolsas abiertas»]</p>
+      <div class="rejilla rejilla-2">
+        <aside class="panel" aria-label="Saltar este envío" style="margin-left:0">
+          <div class="panel-cab">
+            <h3>[Saltar este envío]</h3>
+            <span class="cerrar">[✕ Cerrar]</span>
+          </div>
+          <p class="afecta">[Te saltas el envío del martes 6 de abril. No te cobraremos el lunes 5. Tu próximo envío es el martes 4 de mayo.]</p>
+          <a class="boton" href="#">[Botón: Saltar este envío]</a>
+          <a class="enlace" href="#">[Volver]</a>
+        </aside>
+        <aside class="panel" aria-label="Pausar" style="margin-left:0">
+          <div class="panel-cab">
+            <h3>[Pausar tu suscripción]</h3>
+            <span class="cerrar">[✕ Cerrar]</span>
+          </div>
+          <div class="opciones">
+            <span class="opcion marcada"><span>[1 mes]</span><span>[Vuelve el martes 4 de mayo]</span></span>
+            <span class="opcion"><span>[2 meses]</span><span>[Vuelve el martes 8 de junio]</span></span>
+          </div>
+          <p class="afecta">[No hay envíos ni cargos hasta el martes 4 de mayo, que volvemos a enviarte.]</p>
+          <a class="boton" href="#">[Botón: Pausar 1 mes]</a>
+          <a class="enlace" href="#">[Volver]</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Cambiar plan -->
+  <section class="bloque" id="b6">
+    <span class="numero">6</span>
+    <div class="contenedor">
+      <h2>[Cambiar de plan]</h2>
+      <p class="nota">[Laura: pasar de Descubre a Habitual]</p>
+      <div class="rejilla rejilla-3">
+        <article class="tarjeta actual">
+          <span class="etiqueta">[Tu plan]</span>
+          <h3>[Descubre]</h3>
+          <p>[250 g · blends de la casa]</p>
+          <p class="precio">[14 €/mes · envío incluido]</p>
+        </article>
+        <article class="tarjeta">
+          <h3>[Habitual]</h3>
+          <p>[500 g · orígenes que van rotando]</p>
+          <p class="precio">[24 €/mes · envío incluido]</p>
+          <a class="boton-sec" href="#">[Botón: Cambiar a Habitual]</a>
+        </article>
+        <article class="tarjeta">
+          <h3>[Reserva]</h3>
+          <p>[500 g · micro-lotes y ediciones limitadas]</p>
+          <p class="precio">[34 €/mes · envío incluido]</p>
+          <a class="boton-sec" href="#">[Botón: Cambiar a Reserva]</a>
+        </article>
+      </div>
+      <p class="afecta" style="margin-top:16px">[Al elegir: desde el envío del martes 6 de abril recibes Habitual. El cargo del lunes 5 pasa de 14 € a 24 €.]</p>
+    </div>
+  </section>
+
+  <!-- 7. Cambiar molienda -->
+  <section class="bloque" id="b7">
+    <span class="numero">7</span>
+    <div class="contenedor">
+      <h2>[¿Cómo preparas el café?]</h2>
+      <p class="nota">[La molienda actual, marcada]</p>
+      <div class="rejilla rejilla-3">
+        <span class="opcion marcada"><span>[Cafetera italiana]</span><span>[✓ Ahora]</span></span>
+        <span class="opcion"><span>[Espresso]</span></span>
+        <span class="opcion"><span>[Filtro]</span></span>
+        <span class="opcion"><span>[Prensa francesa]</span></span>
+        <span class="opcion"><span>[En grano]</span></span>
+      </div>
+      <p class="afecta" style="margin-top:16px">[Desde el envío del martes 6 de abril te lo mandamos molido para filtro.]</p>
+    </div>
+  </section>
+
+  <!-- 8. Extras -->
+  <section class="bloque" id="b8">
+    <span class="numero">8</span>
+    <div class="contenedor">
+      <h2>[Añadir al próximo envío]</h2>
+      <p class="nota">[Van en tu próximo envío, sin coste de envío]</p>
+      <div class="rejilla rejilla-2">
+        <article class="tarjeta">
+          <h3>[Bolsa extra del café del mes]</h3>
+          <p>[Cantidad · precio]</p>
+          <div class="botones"><span class="opcion">[− 1 +]</span><a class="boton-sec" href="#">[Botón: Añadir]</a></div>
+        </article>
+        <article class="tarjeta">
+          <h3>[Filtros]</h3>
+          <p>[Tipo · cantidad · precio]</p>
+          <div class="botones"><span class="opcion">[− 1 +]</span><a class="boton-sec" href="#">[Botón: Añadir]</a></div>
+        </article>
+      </div>
+      <p class="afecta" style="margin-top:16px">[Añadida una bolsa extra al envío del martes 6 de abril. El cargo del lunes 5 será de X €.]</p>
+      <p class="nota" style="margin-top:8px">[Lo añadido sale en el bloque 2 con «Quitar» hasta la fecha límite]</p>
+    </div>
+  </section>
+
+  <!-- 9. Darse de baja -->
+  <section class="bloque" id="b9">
+    <span class="numero">9</span>
+    <div class="contenedor">
+      <h2>[Darte de baja]</h2>
+      <p class="nota">[Una sola pantalla, sin pasos extra]</p>
+      <div class="rejilla rejilla-2">
+        <article class="tarjeta">
+          <h3>[Qué pasa si te das de baja]</h3>
+          <p class="afecta">[Antes de la fecha límite: no recibirás el envío del martes 6 de abril y no te cobraremos nada más.]</p>
+          <p class="nota">[Después de la fecha límite: recibirás el del martes 6 de abril, que ya está pagado, y no habrá más.]</p>
+          <a class="boton" href="#">[Botón: Darme de baja]</a>
+          <a class="enlace" href="#b2">[Volver a mi cuenta]</a>
+        </article>
+        <article class="tarjeta">
+          <div class="confirmado">
+            <strong>[Te has dado de baja.]</strong>
+            <span>[No recibirás el envío del martes 6 de abril y no te cobraremos nada más. Gracias por estos meses de café. Si vuelves, tu cuenta sigue aquí.]</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Secciones estándar de WooCommerce -->
+  <section class="bloque" id="b10">
+    <span class="numero">10</span>
+    <div class="contenedor">
+      <h2>[Pedidos y facturas · Pago · Direcciones · Datos de la cuenta]</h2>
+      <p class="nota">[Secciones estándar de WooCommerce, con los textos del club]</p>
+      <div class="rejilla rejilla-2">
+        <article class="tarjeta">
+          <h3>[Pedidos y facturas]</h3>
+          <div class="scroll-x">
+            <table class="tabla">
+              <thead><tr><th>[Fecha]</th><th>[Importe]</th><th>[Estado]</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>[5 abr]</td><td>[24 €]</td><td>[Pagado]</td><td><a class="enlace" href="#">[PDF]</a></td></tr>
+                <tr><td>[1 mar]</td><td>[24 €]</td><td>[Pagado]</td><td><a class="enlace" href="#">[PDF]</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <h3>[Pago]</h3>
+          <p>[Visa ···· 4242]</p>
+          <p class="nota">[Te cobramos el lunes de tueste. Si saltas o pausas, ese mes no hay cargo.]</p>
+          <a class="boton-sec" href="#">[Botón: Cambiar tarjeta]</a>
+        </article>
+        <article class="tarjeta">
+          <h3>[Dirección de envío]</h3>
+          <div class="campo"><span>[Dirección]</span><span class="input">[calle, número, piso]</span></div>
+          <div class="campo"><span>[Código postal]</span><span class="input">[CP]</span></div>
+          <p class="resultado">[Fuera de la península: por ahora solo enviamos a la península]</p>
+          <p class="afecta">[La usaremos desde el envío del martes 6 de abril]</p>
+          <a class="boton-sec" href="#">[Botón: Guardar dirección]</a>
+        </article>
+        <article class="tarjeta">
+          <h3>[Datos de la cuenta]</h3>
+          <div class="campo"><span>[Nombre]</span><span class="input">[nombre]</span></div>
+          <div class="campo"><span>[Email]</span><span class="input">[email]</span></div>
+          <a class="enlace" href="#">[Cambiar contraseña]</a>
+          <a class="boton-sec" href="#">[Botón: Guardar]</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Cuenta Pro -->
+  <section class="bloque" id="b11">
+    <span class="numero">11</span>
+    <div class="contenedor">
+      <h2>[Cuenta Pro: pedidos y facturas]</h2>
+      <p class="nota">[Nuria. Sin saltar, pausar ni baja. Menú: Pedidos y facturas · Datos de facturación · Salir]</p>
+      <div class="rejilla rejilla-2">
+        <article class="tarjeta">
+          <h3>[Pedidos y facturas]</h3>
+          <div class="scroll-x">
+            <table class="tabla">
+              <thead><tr><th>[Fecha]</th><th>[Concepto]</th><th>[Importe]</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>[1 abr]</td><td>[Cuota abril]</td><td>[X €]</td><td><a class="enlace" href="#">[PDF]</a></td></tr>
+                <tr><td>[1 mar]</td><td>[Cuota marzo]</td><td>[X €]</td><td><a class="enlace" href="#">[PDF]</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="enlace" href="#">[Datos de facturación de la empresa]</a>
+        </article>
+        <article class="tarjeta">
+          <h3>[¿Cambios en el contrato o una avería?]</h3>
+          <p>[Llámanos o escríbenos: teléfono · email]</p>
+          <p class="precio">[Asistencia técnica en 48 horas laborables]</p>
+          <p class="nota">[La línea de asistencia, solo en Pro con máquina]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <ul class="rejilla">
+      <li>[Logo y contacto]</li>
+      <li>[Enlaces: planes, oficinas, tienda, mi cuenta]</li>
+      <li>[Enlaces legales: condiciones de suscripción, del Pro, envíos y devoluciones]</li>
+      <li>[Instagram @guaduacafe]</li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -58,6 +58,18 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
   color: var(--color-secundario);
 }
 .banda .antetitulo { color: var(--color-secundario-sobre-oscuro); }
+/* Grano de café: firma de los antetítulos que abren sección, siempre del color del texto. Los del pie y los de las tarjetas no lo llevan. */
+.primera-pantalla__titulo > .antetitulo, .seccion__cabeza > .antetitulo { display: flex; align-items: center; gap: var(--espacio-xs); }
+.primera-pantalla__titulo > .antetitulo::before, .seccion__cabeza > .antetitulo::before {
+  content: "";
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  background: currentColor;
+  --grano-forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cmask id='m'%3E%3Cpath fill='%23fff' d='M0 0h24v24H0z'/%3E%3Cpath d='M12.5 1.500c-3.500 4-3 7-.5 10.500s3 6.500-.5 10.500' fill='none' stroke='%23000' stroke-width='2.400'/%3E%3C/mask%3E%3Cg transform='rotate(35 12 12)'%3E%3Cellipse cx='12' cy='12' rx='7.500' ry='11' mask='url(%23m)'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask: var(--grano-forma) center / contain no-repeat;
+  mask: var(--grano-forma) center / contain no-repeat;
+}
 
 /* Texto pendiente de cerrar con Guadua: se ve en la maqueta para que nadie lo dé por bueno */
 .pendiente {
@@ -103,6 +115,7 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 .enlace-nav {
   display: inline-flex;
   align-items: center;
+  gap: var(--espacio-xs);
   min-height: var(--espacio-xl);
   padding-inline: var(--espacio-xs);
   border-radius: var(--radio-pequeno);
@@ -115,6 +128,16 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 }
 .enlace-nav:hover, .enlace-nav.es-hover { background: var(--color-velo-sobre-oscuro); }
 .enlace-nav:active, .enlace-nav.es-pulsado { background: var(--color-velo-sobre-oscuro-pulsado); }
+/* Destacado: contorno crema, solo para «Café para oficinas» en la cabecera. Sin relleno, para no competir con el botón principal. */
+.enlace-nav--destacado {
+  padding-inline: var(--espacio-s);
+  border: var(--borde-boton) solid var(--color-texto-sobre-oscuro);
+  border-radius: var(--radio-medio);
+  font-weight: var(--peso-fuerte);
+}
+
+/* Icono del enlace («Mi cuenta»): decorativo, siempre junto a su texto */
+.enlace-nav__icono { flex: none; inline-size: 1.25em; block-size: 1.25em; }
 
 /* ---------- Cabecera (banda espresso) ---------- */
 
@@ -133,7 +156,7 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 .cabecera__logo { margin-inline-end: auto; }
 .cabecera .logo svg { width: auto; height: var(--logo-alto-cabecera); }
 .cabecera__nav { display: none; }
-.cabecera__lista { display: flex; align-items: center; gap: var(--espacio-2xs); margin: 0; padding: 0; list-style: none; }
+.cabecera__lista { display: flex; align-items: center; gap: var(--espacio-s); margin: 0; padding: 0; list-style: none; }
 
 /* Botón de menú (móvil): contorno crema, como el botón secundario dentro de una banda */
 .cabecera__menu > summary {
@@ -152,9 +175,11 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 .cabecera__menu > summary svg { inline-size: var(--icono); block-size: var(--icono); }
 .cabecera__menu > summary:hover, .cabecera__menu > summary.es-hover { background: var(--color-velo-sobre-oscuro); }
 .cabecera__menu > summary:active, .cabecera__menu > summary.es-pulsado { background: var(--color-velo-sobre-oscuro-pulsado); }
-.cabecera__menu .icono-cerrar { display: none; }
-.cabecera__menu[open] .icono-abrir { display: none; }
-.cabecera__menu[open] .icono-cerrar { display: block; }
+/* Los dos iconos comparten celda: uno gira y se desvanece mientras entra el otro */
+.cabecera__menu > summary svg { grid-area: 1 / 1; transition: opacity var(--transicion-cerrar), transform var(--transicion-abrir); }
+.cabecera__menu .icono-cerrar { opacity: 0; transform: rotate(-90deg); }
+.cabecera__menu[open] .icono-abrir { opacity: 0; transform: rotate(90deg); }
+.cabecera__menu[open] .icono-cerrar { opacity: 1; transform: none; }
 
 .cabecera__panel {
   position: absolute;
@@ -167,6 +192,31 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 }
 .cabecera__panel ul { display: grid; gap: var(--espacio-2xs); margin: 0; padding: 0; list-style: none; }
 .cabecera__panel .enlace-nav { display: flex; font-size: var(--texto-base); }
+.cabecera__panel .enlace-nav--destacado { inline-size: fit-content; padding-inline: var(--espacio-xs); }
+.cabecera__panel .enlace-nav__icono { order: 1; } /* detrás del texto, para que todos los enlaces empiecen a la misma altura */
+
+/* Apertura del panel: se despliega hacia abajo como una persiana y los enlaces entran escalonados. Al cerrar se recoge de una vez, más rápido.
+   El panel se oculta con visibility, que espera al final del cierre, y no con el ocultado propio de <details>, que Safari no anima.
+   Si el navegador no conoce ::details-content, el menú se cierra sin animación. */
+.cabecera__menu::details-content { content-visibility: visible; }
+.cabecera__panel { visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path var(--transicion-cerrar), visibility var(--transicion-cerrar); }
+.cabecera__panel li { opacity: 0; transform: translateY(calc(var(--espacio-s) * -1)); transition: opacity var(--transicion-cerrar), transform var(--transicion-cerrar); }
+.cabecera__menu:not([open]) .cabecera__panel { pointer-events: none; }
+.cabecera__menu[open] .cabecera__panel { visibility: visible; clip-path: inset(0); transition: clip-path var(--transicion-abrir); }
+.cabecera__menu[open] .cabecera__panel li {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--transicion-abrir), transform var(--transicion-abrir);
+  transition-delay: calc(var(--escalon) * var(--orden, 1));
+}
+.cabecera__panel li:nth-child(2) { --orden: 2; }
+.cabecera__panel li:nth-child(3) { --orden: 3; }
+.cabecera__panel li:nth-child(4) { --orden: 4; }
+.cabecera__panel li:nth-child(5) { --orden: 5; }
+@starting-style {
+  .cabecera__menu[open] .cabecera__panel { clip-path: inset(0 0 100% 0); }
+  .cabecera__menu[open] .cabecera__panel li { opacity: 0; transform: translateY(calc(var(--espacio-s) * -1)); }
+}
 
 @container cabecera (min-width: 60rem) {
   .cabecera__interior { padding-block: var(--espacio-s); }
@@ -260,6 +310,10 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 }
 .boton--secundario:hover, .boton--secundario.es-hover { background: var(--boton-secundario-hover); }
 .boton--secundario:active, .boton--secundario.es-pulsado { background: var(--boton-secundario-pulsado); }
+
+/* Flecha de «Elige tu café»: avanza un poco al pasar el ratón */
+.boton__flecha { transition: transform var(--transicion); }
+.boton:hover .boton__flecha, .boton.es-hover .boton__flecha { transform: translateX(var(--espacio-2xs)); }
 
 /* ---------- Enlace (en el texto y en las tarjetas) ---------- */
 
@@ -444,7 +498,25 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
 .primera-pantalla__interior { display: grid; gap: var(--espacio-m); }
 .primera-pantalla__textos { display: grid; gap: var(--espacio-s); }
 .primera-pantalla__titulo { display: grid; gap: var(--espacio-xs); }
-.primera-pantalla__foto { margin: 0; }
+.primera-pantalla__foto { position: relative; margin: 0; }
+.primera-pantalla__accion { display: grid; gap: var(--espacio-s); }
+.primera-pantalla__nota { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); letter-spacing: var(--interletra-pequeno); }
+
+/* Trazo de pincel panela bajo «envío incluido». Excepción a la regla de la panela (paleta-de-color-web.md): solo en este titular.
+   La forma es una máscara y el color sale del token. Las medidas van en em para que crezca con el titular. */
+.trazo { position: relative; display: inline-block; isolation: isolate; }
+.trazo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: -0.03em -0.12em;
+  bottom: -0.08em;
+  block-size: 0.24em;
+  background: var(--color-acento);
+  --trazo-forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M3 29C90 15 230 6 380 6c90 0 160 4 217 10-36 4-76 5-127 6C330 24 150 28 40 38 18 40-2 36 3 29Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--trazo-forma) center / 100% 100% no-repeat;
+  mask: var(--trazo-forma) center / 100% 100% no-repeat;
+}
 
 /* Desde 750 px (46.875rem): texto a la izquierda y foto a la derecha, centrados en vertical. El interior es el propio contenedor, por eso va con @media. */
 @media (min-width: 46.875rem) {
@@ -456,6 +528,43 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
   .primera-pantalla__interior { column-gap: var(--espacio-2xl); }
   .primera-pantalla__textos { gap: var(--espacio-m); }
 }
+/* Etiqueta del día de tueste: panela con texto espresso, inclinada como si estuviera pegada a mano.
+   Va a caballo del borde inferior izquierdo de la foto: ahí no tapa la bolsa ni choca con las ramas. */
+.etiqueta-tueste {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: var(--espacio-s);
+  max-inline-size: calc(100% - 2 * var(--espacio-s));
+  padding: var(--espacio-xs) var(--espacio-s);
+  border-radius: var(--radio-pequeno);
+  background: var(--color-acento);
+  color: var(--color-texto);
+  font-family: var(--fuente-titulos);
+  font-size: var(--texto-h3);
+  font-weight: var(--peso-titulo);
+  line-height: var(--linea-h3);
+  transform: translateY(45%) rotate(-4deg);
+}
+@media (min-width: 46.875rem) { .etiqueta-tueste { inset-inline-start: var(--espacio-m); } }
+
+/* Ramas de guadua como marco de la foto, solo en escritorio: por debajo no hay margen libre, y el dibujo tampoco se descarga.
+   img/hojas-guadua-arena.svg es hojas-guadua.svg aligerado y en tono arena (#D0C1AA: crema honda con un 18 % de espresso suave). */
+@media (min-width: 60rem) {
+  .primera-pantalla { overflow: clip; }
+  .primera-pantalla__foto { isolation: isolate; }
+  .primera-pantalla__foto::before, .primera-pantalla__foto::after {
+    content: "";
+    position: absolute;
+    z-index: -1; /* detrás de la foto: solo asoman por los bordes */
+    aspect-ratio: 2 / 3;
+    background: url("../img/hojas-guadua-arena.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+  /* Rama pequeña, en espejo, por la esquina superior izquierda */
+  .primera-pantalla__foto::before { block-size: 20rem; inset-inline-start: -3.5rem; inset-block-start: -5rem; transform: scaleX(-1); }
+  /* Rama grande: sube por la derecha y el borde de la sección corta el tallo */
+  .primera-pantalla__foto::after { block-size: 34rem; inset-inline-end: -6.5rem; inset-block-end: -11rem; }
+}
 /* .foto: la misma foto 4:3 con esquinas de 10 px, suelta en cualquier sección (por ejemplo, «Quién tuesta») */
 .primera-pantalla__foto img, .foto {
   display: block;
@@ -465,6 +574,11 @@ small, .texto-pequeno { font-size: var(--texto-pequeno); line-height: var(--line
   object-fit: cover;
   border-radius: var(--radio-grande);
   background: var(--color-superficie);
+}
+/* Entre móvil y dos columnas (480 a 749 px): la foto va más pequeña, centrada sobre crema honda, para que no ocupe toda la pantalla */
+@media (min-width: 30rem) and (max-width: 46.8125rem) {
+  .primera-pantalla__foto { padding: var(--espacio-s); border-radius: var(--radio-grande); background: var(--color-superficie); }
+  .primera-pantalla__foto img { max-width: 22rem; margin-inline: auto; border-radius: var(--radio-medio); }
 }
 
 /* ---------- Sección de la portada ---------- */

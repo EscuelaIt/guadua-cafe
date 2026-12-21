@@ -38,7 +38,7 @@ Restricciones:
 
 ### Cuidada
 
-- **Color:** contraste medido. Panela (`#C99A3B`), un ocre mate, solo en el sello de la fecha de tueste, sin degradados ni brillos.
+- **Color:** contraste medido. Panela (`#E2B95C`), un ocre mate, solo en el sello de la fecha de tueste, sin degradados ni brillos.
 - **Formas:** mucho espacio negativo crema (el «aire Aesop»), con márgenes generosos y una sola idea por bloque. Las bandas espresso marcan el ritmo de la página.
 - **Tipografía:** una monoespaciada fina para los datos técnicos de la ficha (origen, proceso, tueste, fecha), al estilo de una etiqueta de lote. Pensada para el perfil explorador (Diego).
 - **Fotografía:** bodegones de producto sobre lino crudo, kraft claro o cerámica mate, con luz lateral y sombras presentes. La bolsa y el café son la mancha oscura. El tueste en primer plano, con humo y luz rasante, dentro de bandas espresso.

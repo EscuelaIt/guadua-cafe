@@ -20,7 +20,9 @@ Proporción aproximada en una pantalla: **crema 65 %** (natural y honda), **espr
 |---|---|---|---|
 | **Acción** | Terracota cocida | `#80361E` | **Solo** lo que lleva a comprar: el botón principal de cada pantalla («Elige tu café», «Suscribirme», «Confirmar cambios»), el contador del carrito y la etiqueta «Recomendado». Nunca en precios, fechas, titulares ni textos. Hover `#6A2C19`, pulsado `#5E2716`. |
 | **Secundario** | Verde oliva | `#55612D` | El «de dónde»: datos de finca y región, sello de lote, antetítulos, subrayado de enlaces y varas del logotipo. Nunca en botones ni en mensajes de estado. |
-| **Acento** | Panela | `#C99A3B` | El «cuándo»: **relleno** del sello de fecha de tueste y del sábado límite, siempre con texto espresso encima. Sobre bandas espresso, también fechas, punto activo de la línea del mes y dibujos a mano. **Nunca como texto ni como línea sobre crema.** |
+| **Acento** | Panela | `#E2B95C` | El «cuándo»: **relleno** del sello de fecha de tueste y del sábado límite, siempre con texto espresso encima. Sobre bandas espresso, también fechas, punto activo de la línea del mes y dibujos a mano. **Nunca como texto ni como línea sobre crema.** Única excepción: el trazo de pincel bajo «envío incluido», en el titular de la portada. |
+
+**Diciembre de 2026:** la panela se aclara de `#C99A3B` a `#E2B95C`. Con el tono anterior, el texto espresso del sello de fecha y del trazo no contrastaba lo suficiente (6,3:1). El nuevo tono mantiene el amarillo y sube a 8,8:1.
 
 ¿Por qué la panela, si el diseñador no la incluía? Porque separa dos cosas que la marca quiere contar por separado: **cuándo** se tuesta (panela) y **de dónde** viene (oliva). Si las dos van en oliva, la fecha de tueste, que es el mensaje más propio de Guadua, se pierde entre los datos de origen.
 
@@ -43,7 +45,7 @@ Sobre espresso, la terracota cocida y el oliva no se leen (1,9:1 y 2,4:1). Por e
 |---|---|---|---|
 | Acción sobre oscuro | Terracota clara | `#E59876` | Botón principal dentro de una banda, con texto espresso. Hover `#EAA584`. |
 | Secundario sobre oscuro | Oliva claro | `#A3AD6B` | Origen, antetítulos y enlaces dentro de una banda. |
-| Acento sobre oscuro | Panela | `#C99A3B` | La panela no cambia: sobre espresso funciona como texto (6,3:1). |
+| Acento sobre oscuro | Panela | `#E2B95C` | La panela no cambia: sobre espresso funciona como texto (8,8:1). |
 | Texto sobre oscuro | Crema natural | `#F3EADA` | Texto, titulares y varas del logotipo dentro de una banda. |
 
 ### Estados
@@ -75,7 +77,7 @@ Ratios calculados con la fórmula de contraste de WCAG 2.1. Referencias: **AA** 
 | Espresso suave `#64503F` | Crema honda | 5,5:1 | AA | Notas en tarjetas y etiquetas de formulario |
 | Verde oliva `#55612D` | Crema natural | 5,6:1 | AA | Origen, antetítulos, enlaces |
 | Verde oliva `#55612D` | Crema honda | 4,9:1 | AA | Datos de origen en la ficha |
-| Espresso `#2B1D16` | Panela `#C99A3B` | 6,3:1 | AA | Sello «Tostado el lunes 7 dic.» y sábado límite |
+| Espresso `#2B1D16` | Panela `#E2B95C` | 8,8:1 | AAA | Sello «Tostado el lunes 7 dic.» y sábado límite |
 
 ### Sobre bandas espresso
 
@@ -83,7 +85,7 @@ Ratios calculados con la fórmula de contraste de WCAG 2.1. Referencias: **AA** 
 |---|---|---|---|---|
 | Crema natural `#F3EADA` | Espresso `#2B1D16` | 13,6:1 | AAA | Texto y titulares en cabecera, pie y bandas |
 | Oliva claro `#A3AD6B` | Espresso | 6,8:1 | AA | Origen y antetítulos en bandas |
-| Panela `#C99A3B` | Espresso | 6,3:1 | AA | Fechas, línea del mes y dibujos a mano en bandas |
+| Panela `#E2B95C` | Espresso | 8,8:1 | AAA | Fechas, línea del mes y dibujos a mano en bandas |
 | Espresso | Terracota clara `#E59876` | 7,0:1 | AAA | Texto del botón principal dentro de una banda |
 
 ### Estados
@@ -100,7 +102,7 @@ Los mensajes de estado van como texto de color sobre la superficie, con un borde
 
 | Texto | Fondo | Contraste | Por qué |
 |---|---|---|---|
-| Panela | Crema natural / Crema honda | 2,2:1 / 1,9:1 | No se lee. La panela sobre crema es solo relleno, con texto espresso encima. |
+| Panela | Crema natural / Crema honda | 1,6:1 / 1,4:1 | No se lee. La panela sobre crema es solo relleno, con texto espresso encima. |
 | Terracota cocida | Espresso | 1,9:1 | Dentro de una banda se usa Terracota clara. |
 | Verde oliva | Espresso | 2,4:1 | Dentro de una banda se usa Oliva claro. |
 | Terracota cocida | Cualquier fondo, como texto | — | La terracota es solo para la acción. Como texto parecería una oferta. |
@@ -147,7 +149,7 @@ El nudo terracota es la única excepción a «la terracota solo vende»: es el g
   --color-accion-hover: #6A2C19;
   --color-accion-pulsado: #5E2716;
   --color-secundario: #55612D;        /* Verde oliva */
-  --color-acento: #C99A3B;            /* Panela */
+  --color-acento: #E2B95C;            /* Panela */
 
   /* Neutros */
   --color-fondo: #F3EADA;             /* Crema natural */

@@ -1,0 +1,332 @@
+/* Mi cuenta: área de socio (mi-cuenta.html) y cuenta Pro (mi-cuenta-pro.html) · solo usa variables de tokens.css.
+   Reutiliza de components.css la tarjeta, los botones, el enlace y el sello de fecha; de planes.css la cabecera con rama
+   y el enlace-botón; de contratar.css la lista de datos del resumen y el mensaje de estado. */
+/* Las consultas @container y @media llevan el ancho escrito: CSS no admite variables en ellas. */
+
+.h3 { margin: 0; font-family: var(--fuente-titulos); font-size: var(--texto-h3); font-weight: var(--peso-titulo-h3); line-height: var(--linea-h3); }
+
+/* Tarjeta fija: la caja de la tarjeta, sin cambios al pasar el ratón porque no es pulsable entera.
+   No se usa .tarjeta--informativa porque pone todo el texto en espresso suave, y aquí el texto principal manda. */
+.tarjeta--fija:hover { border-color: transparent; }
+
+/* ---------- Cabecera de la cuenta y menú ---------- */
+
+.cuenta-cabecera { padding-bottom: var(--espacio-m); }
+.cuenta-cabecera .paso-cabecera__interior { gap: var(--espacio-l); }
+@media (min-width: 60rem) { .cuenta-cabecera { padding-block: var(--espacio-xl) var(--espacio-l); } }
+
+/* Menú de la cuenta: fila de pastillas con scroll horizontal en móvil. La sección actual, en espresso relleno (como el paso actual): no es comprar. */
+.cuenta-menu { margin-inline: calc(clamp(var(--espacio-s), 3cqi, var(--espacio-l)) * -1); overflow-x: auto; scrollbar-width: none; }
+.cuenta-menu::-webkit-scrollbar { display: none; }
+.cuenta-menu ul { display: flex; gap: var(--espacio-xs); margin: 0; padding: var(--espacio-2xs) clamp(var(--espacio-s), 3cqi, var(--espacio-l)); list-style: none; }
+.cuenta-menu__enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--espacio-xl);
+  padding-inline: var(--espacio-s);
+  border: var(--borde-boton) solid var(--color-linea-fuerte);
+  border-radius: var(--radio-medio);
+  color: var(--color-texto);
+  font-size: var(--texto-pequeno);
+  font-weight: var(--peso-medio);
+  line-height: var(--linea-pequeno);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+.cuenta-menu__enlace:hover { background: var(--color-velo); border-color: var(--color-texto); }
+.cuenta-menu__enlace:active { background: var(--color-velo-pulsado); }
+.cuenta-menu__enlace[aria-current="page"] { background: var(--color-texto); border-color: var(--color-texto); color: var(--color-fondo); font-weight: var(--peso-fuerte); }
+@container (min-width: 46rem) { .cuenta-menu ul { flex-wrap: wrap; } }
+
+/* ---------- Suscripción: tarjeta del próximo envío + acciones ---------- */
+
+.cuenta { padding-block: 0 var(--espacio-xl); scroll-margin-top: var(--espacio-l); }
+.cuenta__interior { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espacio-m); align-items: start; }
+@media (min-width: 60rem) {
+  .cuenta { padding-bottom: var(--espacio-2xl); }
+  .cuenta__interior { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--espacio-l); align-items: stretch; }
+  .suscripcion__mensaje, .suscripcion__cabeza { align-self: start; }
+}
+
+/* Estados: [data-estado] en el contenedor decide qué elementos con [data-solo] se ven */
+[data-estado="activa"]  [data-solo]:not([data-solo~="activa"]),
+[data-estado="pasada"]  [data-solo]:not([data-solo~="pasada"]),
+[data-estado="saltado"] [data-solo]:not([data-solo~="saltado"]),
+[data-estado="pausada"] [data-solo]:not([data-solo~="pausada"]),
+[data-estado="baja"]    [data-solo]:not([data-solo~="baja"]) { display: none; }
+@media (min-width: 60rem) { [data-estado="baja"] { grid-template-columns: minmax(0, 7fr); } }
+
+/* Cabecera del bloque: «Mi suscripción» con el estado de la suscripción al lado. El estado de un envío va dentro de su tarjeta. */
+.suscripcion__cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-xs) var(--espacio-s); }
+.suscripcion__cabeza .estado { font-size: var(--texto-base); padding-inline: var(--espacio-xs); }
+@media (min-width: 60rem) {
+  .suscripcion__cabeza, .suscripcion__mensaje { grid-column: 1 / -1; }
+}
+
+.envio { gap: var(--espacio-m); }
+.envio__cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espacio-xs) var(--espacio-s); }
+
+/* Etiqueta de estado: icono y texto del color del estado, nunca solo color */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2xs);
+  max-width: none;
+  padding-inline: var(--espacio-xs);
+  border: var(--borde-fino) solid currentColor;
+  border-radius: var(--radio-pequeno);
+  font-size: var(--texto-pequeno);
+  font-weight: var(--peso-fuerte);
+  line-height: var(--linea-texto);
+  white-space: nowrap;
+}
+.estado svg { flex: none; inline-size: 1.15em; block-size: 1.15em; }
+.estado--exito { color: var(--color-exito); }
+.estado--aviso { color: var(--color-aviso); }
+.estado--error { color: var(--color-error); }
+
+/* Mensajes de estado: texto de color con borde izquierdo. Dentro de una tarjeta, sobre crema para que se separen del fondo. */
+.mensaje { max-width: none; border-radius: 0 var(--radio-pequeno) var(--radio-pequeno) 0; }
+.mensaje > span { color: var(--color-texto); }
+.tarjeta .mensaje { background: var(--color-fondo); }
+.mensaje--exito { color: var(--color-exito); }
+.mensaje--aviso { color: var(--color-aviso); }
+.mensaje[data-mensaje] { color: var(--color-texto); border-inline-start-color: var(--color-exito); font-weight: var(--peso-medio); }
+.mensaje[data-mensaje]:focus { outline: none; }
+.mensaje[data-mensaje]:focus-visible { outline: var(--foco-grosor) solid var(--foco); }
+
+.estado-texto { display: grid; gap: var(--espacio-xs); font-weight: var(--peso-medio); }
+
+/* Tres datos clave del próximo envío, grandes y a la vista: cuándo llega, cuánto cuesta y hasta cuándo se cambia */
+.claves { display: grid; gap: var(--espacio-s); margin: 0; }
+.clave { display: grid; gap: var(--espacio-2xs); padding-top: var(--espacio-s); border-top: var(--borde-fino) solid var(--color-linea); }
+.clave dt { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); }
+.clave dd { display: grid; gap: var(--espacio-2xs); margin: 0; }
+.clave dd > span { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); }
+.clave__valor { font-family: var(--fuente-titulos); font-size: clamp(1.375rem, 1.3rem + 0.3vw, 1.5rem); font-weight: var(--peso-titulo); line-height: var(--linea-h3); }
+.clave__valor .sello-fecha { font-weight: inherit; }
+@container (min-width: 46rem) {
+  .claves { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--espacio-m); }
+}
+
+/* Café del envío: una línea con miniatura, sin competir con los datos clave */
+.envio__cafe { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--espacio-s); align-items: center; padding-top: var(--espacio-s); border-top: var(--borde-fino) solid var(--color-linea); }
+.envio__cafe-foto { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radio-pequeno); background: var(--color-fondo); }
+.envio__cafe p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--espacio-xs); max-width: none; }
+.envio__cafe-nombre { font-weight: var(--peso-fuerte); }
+.envio__cafe p > span:not(.envio__cafe-nombre) { color: var(--color-texto-secundario); }
+
+/* Tu plan: el nombre del plan, grande; debajo, lo que incluye */
+.plan-actual__datos { display: grid; gap: var(--espacio-2xs); }
+.plan-actual__nombre { font-family: var(--fuente-titulos); font-size: var(--texto-h2); font-weight: var(--peso-titulo); line-height: var(--linea-h2); letter-spacing: var(--interletra-h2); }
+.plan-actual__molienda { margin-top: var(--espacio-xs); color: var(--color-texto-secundario); }
+
+.tarjeta--fija .tarjeta__pie { margin-top: auto; }
+.tarjeta--fija .tarjeta__pie .boton { width: 100%; }
+@container (min-width: 30rem) { .tarjeta--fija .tarjeta__pie .boton { width: auto; } }
+
+/* Gestionar la suscripción: una línea discreta bajo las tarjetas, que nombra lo que hay dentro (también la baja) */
+.gestionar { display: grid; gap: var(--espacio-s); align-items: center; padding-top: var(--espacio-m); border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.gestionar p { color: var(--color-texto-secundario); }
+@media (min-width: 60rem) {
+  .gestionar { grid-column: 1 / -1; grid-template-columns: 1fr auto; }
+  .gestionar .boton { width: auto; }
+}
+
+/* ---------- Panel de acción (<dialog>) ---------- */
+/* Móvil: pantalla completa. Escritorio: panel lateral a la derecha, sobre la cuenta con un velo espresso. */
+
+html:has(.panel[open]) { overflow: hidden; }
+.panel {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+.panel::backdrop { background: color-mix(in srgb, var(--color-fondo-oscuro) 55%, transparent); }
+.panel__form { container-type: inline-size; display: flex; flex-direction: column; gap: var(--espacio-m); min-block-size: 100%; padding: var(--espacio-m) clamp(var(--espacio-s), 6cqi, var(--espacio-l)); }
+.panel__cabeza { display: flex; align-items: start; justify-content: space-between; gap: var(--espacio-s); }
+.panel__cerrar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--espacio-xl);
+  block-size: var(--espacio-xl);
+  margin: calc(var(--espacio-xs) * -1) calc(var(--espacio-xs) * -1) 0 0;
+  border: 0;
+  border-radius: var(--radio-medio);
+  background: transparent;
+  color: var(--color-texto);
+  cursor: pointer;
+  transition: background-color var(--transicion);
+}
+.panel__cerrar:hover { background: var(--color-velo); }
+.panel__cerrar svg { inline-size: var(--icono); block-size: var(--icono); }
+.panel__nota { color: var(--color-texto-secundario); }
+.panel__pie { display: grid; gap: var(--espacio-xs); margin-top: auto; padding-top: var(--espacio-s); }
+.panel__pie .boton { width: 100%; }
+.panel__pie .boton:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (min-width: 46.875rem) {
+  .panel { inline-size: 30rem; margin-inline-start: auto; box-shadow: calc(var(--espacio-xs) * -1) 0 var(--espacio-l) color-mix(in srgb, var(--color-fondo-oscuro) 25%, transparent); }
+}
+/* Entrada del panel: desde la derecha en escritorio, desde abajo en móvil */
+.panel[open] { animation: panel-entra var(--transicion-abrir); }
+.panel[open]::backdrop { animation: velo-entra var(--transicion-abrir); }
+@keyframes panel-entra { from { transform: translateY(var(--espacio-l)); opacity: 0; } }
+@media (min-width: 46.875rem) { @keyframes panel-entra { from { transform: translateX(var(--espacio-xl)); opacity: 0; } } }
+@keyframes velo-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .panel[open], .panel[open]::backdrop { animation: none; } }
+
+/* Menú dentro de un panel: cada opción es una fila grande con lo que hace y cómo está ahora */
+.menu-panel { display: grid; gap: var(--espacio-xs); margin: 0; padding: 0; list-style: none; }
+.menu-panel [hidden] { display: none; }
+.menu-panel__opcion {
+  display: grid;
+  grid-template-columns: 1fr var(--icono);
+  align-items: center;
+  gap: var(--espacio-s);
+  inline-size: 100%;
+  padding: var(--espacio-s);
+  border: var(--borde-fino) solid transparent;
+  border-radius: var(--radio-grande);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+.menu-panel__opcion:hover { border-color: var(--color-linea-fuerte); }
+.menu-panel__opcion:active { background: var(--color-superficie-pulsada); }
+.menu-panel__opcion > span { display: grid; gap: var(--espacio-2xs); line-height: var(--linea-h3); }
+.menu-panel__opcion > span > span { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); line-height: var(--linea-pequeno); }
+.menu-panel__opcion svg { inline-size: var(--icono); block-size: var(--icono); }
+/* La baja, al final y separada: se encuentra, pero no compite con las demás opciones */
+.menu-panel__baja { display: grid; gap: var(--espacio-2xs); justify-items: start; margin-top: auto; padding-top: var(--espacio-m); border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+.menu-panel__baja p { color: var(--color-texto-secundario); }
+.menu-panel__baja .enlace { padding-block: var(--espacio-2xs); }
+
+/* A qué envío afecta: siempre a la vista antes de confirmar */
+.afecta { max-width: none; padding: var(--espacio-s); border-inline-start: var(--borde-estado) solid var(--color-texto); border-radius: 0 var(--radio-pequeno) var(--radio-pequeno) 0; background: var(--color-superficie); font-weight: var(--peso-medio); }
+
+/* Opciones del panel: toda la fila es la opción; elegida, con borde espresso y marca (como las cafeteras del paso 2) */
+.opciones-panel { display: grid; gap: var(--espacio-xs); min-width: 0; margin: 0; padding: 0; border: 0; }
+.opcion-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--espacio-s);
+  padding: var(--espacio-s);
+  background: var(--color-superficie);
+  border: var(--foco-grosor) solid transparent;
+  border-radius: var(--radio-grande);
+  cursor: pointer;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+.opcion-panel--corta { padding-block: var(--espacio-xs); min-height: var(--boton-alto-min); }
+.opcion-panel:hover { border-color: var(--color-linea-fuerte); }
+.opcion-panel:active { background: var(--color-superficie-pulsada); }
+.opcion-panel:has(:checked) { border-color: var(--color-texto); }
+.opcion-panel:has(:focus-visible) { outline: var(--foco-grosor) solid var(--foco); outline-offset: var(--foco-separacion); }
+.opcion-panel input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcion-panel__textos { display: grid; gap: var(--espacio-2xs); line-height: var(--linea-h3); }
+.opcion-panel__textos > strong { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-xs); }
+.opcion-panel__textos > span { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); }
+.opcion-panel__textos > span strong { color: var(--color-texto); }
+.opcion-panel__marca { display: grid; place-items: center; inline-size: var(--icono); block-size: var(--icono); border: var(--borde-boton) solid var(--color-texto-secundario); border-radius: 50%; }
+.opcion-panel__marca--caja { border-radius: var(--radio-pequeno); }
+:checked ~ .opcion-panel__marca { border-color: var(--color-texto); background: var(--color-texto); box-shadow: inset 0 0 0 0.3rem var(--color-superficie); }
+:checked ~ .opcion-panel__marca--caja {
+  box-shadow: none;
+  background: var(--color-texto) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3EADA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.500 4 4L18 8'/%3E%3C/svg%3E") center / 80% no-repeat;
+}
+.opcion-panel .etiqueta { font-weight: var(--peso-medio); }
+
+/* ---------- Secciones de WooCommerce: pedidos, pago, dirección y datos ---------- */
+
+.cuenta-seccion { scroll-margin-top: var(--espacio-l); }
+.cuenta-seccion .seccion__interior { gap: var(--espacio-m); grid-template-columns: minmax(0, 1fr); } /* la tabla hace scroll dentro, no ensancha la página */
+@media (min-width: 60rem) { .cuenta-seccion { padding-block: var(--espacio-2xl); } }
+
+/* position: relative para que los textos .visualmente-oculto (absolutos) de las celdas no se salgan del scroll y ensanchen la página */
+.tabla-contenedor { position: relative; overflow-x: auto; border-radius: var(--radio-pequeno); }
+.tabla-cuenta { width: 100%; min-width: 34rem; border-collapse: collapse; }
+.tabla-cuenta th, .tabla-cuenta td { padding: var(--espacio-s) var(--espacio-s) var(--espacio-s) 0; border-bottom: var(--borde-fino) solid var(--color-linea-fuerte); text-align: start; vertical-align: middle; }
+.tabla-cuenta thead th { padding-top: 0; color: var(--color-texto-secundario); font-size: var(--texto-pequeno); font-weight: var(--peso-medio); }
+.tabla-cuenta td:last-child { text-align: end; padding-inline-end: 0; white-space: nowrap; }
+.tarjeta .tabla-cuenta th, .tarjeta .tabla-cuenta td { border-bottom-color: var(--color-linea); }
+
+/* Pantallas estrechas: cada pedido deja de ser una fila de tabla y se apila, sin scroll lateral.
+     1 de marzo            14 €
+     #1042           ✓ Entregado
+     Factura (PDF)
+   La cabecera se oculta solo a la vista: los lectores de pantalla siguen leyendo la tabla. */
+@container (max-width: 39.99rem) {
+  .tabla-cuenta { min-width: 0; }
+  .tabla-cuenta thead { position: absolute; width: var(--borde-fino); height: var(--borde-fino); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tabla-cuenta tbody, .tabla-cuenta tr { display: block; }
+  .tabla-cuenta tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--espacio-2xs) var(--espacio-s);
+    padding-block: var(--espacio-s);
+    border-bottom: var(--borde-fino) solid var(--color-linea-fuerte);
+  }
+  .tarjeta .tabla-cuenta tr { border-bottom-color: var(--color-linea); }
+  .tabla-cuenta tbody tr:first-child { border-top: var(--borde-fino) solid var(--color-linea-fuerte); }
+  .tarjeta .tabla-cuenta tbody tr:first-child { border-top-color: var(--color-linea); }
+  .tabla-cuenta td { display: block; padding: 0; border: 0; text-align: start; }
+  .tabla-cuenta .tabla-cuenta__fecha { grid-column: 1; grid-row: 1; font-weight: var(--peso-fuerte); }
+  .tabla-cuenta .tabla-cuenta__importe { grid-column: 2; grid-row: 1; text-align: end; font-weight: var(--peso-fuerte); }
+  .tabla-cuenta .tabla-cuenta__ref { grid-column: 1; grid-row: 2; color: var(--color-texto-secundario); }
+  .tabla-cuenta .tabla-cuenta__estado { grid-column: 2; grid-row: 2; justify-self: end; }
+  .tabla-cuenta td.tabla-cuenta__accion { grid-column: 1 / -1; grid-row: 3; text-align: start; padding-top: var(--espacio-2xs); }
+  .tabla-cuenta .tabla-cuenta__accion .enlace { display: inline-block; padding-block: var(--espacio-2xs); }
+}
+
+.rejilla-cuenta { display: grid; gap: var(--espacio-m); align-items: stretch; }
+.rejilla-cuenta > * { scroll-margin-top: var(--espacio-l); }
+@container (min-width: 46rem) { .rejilla-cuenta { grid-template-columns: repeat(2, 1fr); } }
+@container (min-width: 64rem) { .rejilla-cuenta { grid-template-columns: repeat(3, 1fr); } }
+
+.tarjeta-dato { display: flex; align-items: center; gap: var(--espacio-xs); font-weight: var(--peso-medio); }
+.tarjeta-dato svg, .contacto svg { flex: none; inline-size: var(--icono); block-size: var(--icono); }
+
+/* Formularios: campos sobre crema dentro de la tarjeta crema honda */
+.formulario { margin: 0; }
+.formulario--ancho { max-width: 46rem; }
+.campo { display: grid; gap: var(--espacio-2xs); }
+.campo label { color: var(--color-texto-secundario); font-size: var(--texto-pequeno); font-weight: var(--peso-medio); line-height: var(--linea-pequeno); }
+.campo input {
+  inline-size: 100%;
+  min-height: var(--boton-alto-min);
+  padding: var(--espacio-xs) var(--espacio-s);
+  border: var(--borde-fino) solid var(--color-linea-fuerte);
+  border-radius: var(--radio-medio);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: inherit;
+  transition: border-color var(--transicion);
+}
+.campo input:hover { border-color: var(--color-texto-secundario); }
+.campo input:focus-visible { border-color: var(--color-texto); }
+.campo input[aria-invalid="true"] { border-color: var(--color-error); }
+.campos-fila { display: grid; gap: var(--espacio-s); }
+@container (min-width: 22rem) { .campos-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tarjeta__pie { max-width: none; }
+.formulario .tarjeta__pie .boton, #pago .tarjeta__pie .boton { width: auto; }
+
+/* ---------- Cuenta Pro ---------- */
+
+.contacto { display: grid; gap: var(--espacio-xs); margin: 0; padding: 0; list-style: none; }
+.contacto li { display: flex; align-items: center; gap: var(--espacio-xs); font-weight: var(--peso-medio); }

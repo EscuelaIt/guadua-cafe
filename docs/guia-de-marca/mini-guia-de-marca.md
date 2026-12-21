@@ -33,7 +33,7 @@ Riesgo principal: parecer una cafetería nórdica y blanca. Se evita con crema c
 |---|---|---|---|
 | **Acción** | Terracota cocida | `#80361E` | **Solo** lo que lleva a comprar: botón principal, contador del carrito, «Recomendado». Hover `#6A2C19`, pulsado `#5E2716`. |
 | **Secundario** | Verde oliva | `#55612D` | Origen, sello de lote, antetítulos, subrayado de enlaces, varas del logo. Nunca en botones ni estados. |
-| **Acento** | Panela | `#C99A3B` | Relleno del sello de fecha de tueste y del sábado límite, con texto espresso. En bandas, fechas y dibujos. Nunca texto sobre crema. |
+| **Acento** | Panela | `#E2B95C` | Relleno del sello de fecha de tueste y del sábado límite, con texto espresso. En bandas, fechas y dibujos. Nunca texto sobre crema. |
 | **Fondo** | Crema natural | `#F3EADA` | Fondo general. Texto sobre el botón y sobre las bandas. Nunca se sustituye por blanco. |
 | **Superficie** | Crema honda | `#E8DAC2` | Tarjetas, tablas de planes, ficha de café, formularios. |
 | **Texto** | Espresso | `#2B1D16` | Texto, titulares, precios, iconos, dibujos, foco. También las bandas: cabecera, pie, línea del mes. |
@@ -46,7 +46,7 @@ Riesgo principal: parecer una cafetería nórdica y blanca. Se evita con crema c
 
 Proporción aproximada: crema 65 % · espresso 25 % · oliva 5 % · terracota 3 % · panela 2 %.
 
-**Contrastes clave (WCAG 2.1):** Espresso/Crema 13,6:1 · Espresso suave/Crema 6,4:1 · Oliva/Crema 5,6:1 · Crema/Terracota cocida (botón) 7,1:1 · Espresso/Panela (sello) 6,3:1 · Espresso/Terracota clara 7,0:1. **No usar:** panela como texto sobre crema (2,2:1), terracota cocida u oliva sobre espresso (1,9:1 y 2,4:1).
+**Contrastes clave (WCAG 2.1):** Espresso/Crema 13,6:1 · Espresso suave/Crema 6,4:1 · Oliva/Crema 5,6:1 · Crema/Terracota cocida (botón) 7,1:1 · Espresso/Panela (sello) 8,8:1 · Espresso/Terracota clara 7,0:1. **No usar:** panela como texto sobre crema (1,6:1), terracota cocida u oliva sobre espresso (1,9:1 y 2,4:1).
 
 Los estados siempre van con icono y texto, nunca solo con color.
 
